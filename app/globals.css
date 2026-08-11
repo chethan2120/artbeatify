@@ -1,0 +1,1089 @@
+/* ARTbeatify — visual system
+   Tokens are the single source of truth. Components never hardcode a hex. */
+
+:root {
+  /* Palette */
+  --paper: #f4f0e8;
+  --paper-deep: #ebe4d8;
+  --ink: #181716;
+  --indigo: #24334a;
+  --vermilion: #b64a35;
+  --gold: #b28a51;
+  --green: #536451;
+
+  --ink-60: rgba(24, 23, 22, 0.6);
+  --ink-40: rgba(24, 23, 22, 0.4);
+  --ink-12: rgba(24, 23, 22, 0.12);
+  --paper-70: rgba(244, 240, 232, 0.7);
+
+  /* Type */
+  --display: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
+  --script: var(--font-parisienne), 'Parisienne', cursive;
+  --ui: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --step--1: clamp(0.78rem, 0.76rem + 0.1vw, 0.84rem);
+  --step-0: clamp(0.95rem, 0.92rem + 0.16vw, 1.05rem);
+  --step-1: clamp(1.3rem, 1.15rem + 0.7vw, 1.75rem);
+  /* Steps 2–4 carry the script face, whose small x-height needs the extra size. */
+  --step-2: clamp(2.1rem, 1.6rem + 1.9vw, 3.35rem);
+  --step-3: clamp(2.7rem, 1.7rem + 4.1vw, 5.6rem);
+  --step-4: clamp(3.2rem, 1.5rem + 7.6vw, 8.5rem);
+
+  /* Space */
+  --header-h: 6.25rem;
+  --gutter: clamp(1.25rem, 4vw, 4.5rem);
+  --section: clamp(4.5rem, 10vw, 10rem);
+  --maxw: 82rem;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@media (max-width: 900px) {
+  :root {
+    --header-h: 5.25rem;
+  }
+}
+
+@media (max-width: 620px) {
+  :root {
+    --header-h: 4.5rem;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--ui);
+  font-size: var(--step-0);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+/* Headings are set in the script face. The accent inside a heading flips to
+   italic Cormorant, so the two faces trade places rather than compete. */
+h1,
+h2,
+h3 {
+  font-family: var(--script);
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: 0.005em;
+  margin: 0;
+  /* Parisienne descenders sit low; keep them off whatever follows. */
+  padding-bottom: 0.06em;
+}
+
+h1 .script,
+h2 .script,
+h3 .script {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 0.92em;
+  color: var(--vermilion);
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 2px solid var(--vermilion);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--vermilion);
+  color: var(--paper);
+}
+
+/* ---------- primitives ---------- */
+
+/* The header is fixed, so the page starts below it. */
+#main {
+  padding-top: var(--header-h);
+}
+
+.wrap {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section);
+}
+
+.eyebrow {
+  font-family: var(--ui);
+  font-size: var(--step--1);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-40);
+  margin: 0 0 1.5rem;
+}
+
+.script {
+  font-family: var(--script);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--vermilion);
+}
+
+.lede {
+  font-family: var(--display);
+  font-size: var(--step-1);
+  line-height: 1.4;
+  max-width: 34ch;
+}
+
+.prose p + p {
+  margin-top: 1.1em;
+}
+
+.prose {
+  max-width: 62ch;
+  color: var(--ink-60);
+}
+
+.link {
+  font-size: var(--step--1);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--ink-12);
+  transition: border-color 0.4s var(--ease), color 0.4s var(--ease);
+  display: inline-block;
+}
+
+.link:hover {
+  color: var(--vermilion);
+  border-color: var(--vermilion);
+}
+
+.btn {
+  font-family: var(--ui);
+  font-size: var(--step--1);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--ink);
+  padding: 1rem 2rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.4s var(--ease), color 0.4s var(--ease);
+}
+
+.btn:hover {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---------- the pulse (signature) ---------- */
+
+.pulse {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.pulse path {
+  fill: none;
+  stroke: var(--vermilion);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rule {
+  border: 0;
+  height: 1px;
+  background: var(--ink-12);
+  margin: 0;
+}
+
+/* ---------- header ---------- */
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background: var(--paper-70);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.4s var(--ease);
+}
+
+.header[data-scrolled='true'] {
+  border-bottom-color: var(--ink-12);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: var(--header-h);
+}
+
+.nav {
+  display: flex;
+  gap: clamp(1rem, 2.2vw, 2.25rem);
+  align-items: center;
+}
+
+.nav a {
+  font-size: var(--step--1);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink-60);
+  transition: color 0.3s var(--ease);
+  position: relative;
+}
+
+.nav a:hover,
+.nav a[aria-current='page'] {
+  color: var(--ink);
+}
+
+.nav a[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.4rem;
+  height: 1px;
+  background: var(--vermilion);
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  font-family: var(--ui);
+  font-size: var(--step--1);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+  padding: 0.5rem 0;
+}
+
+@media (max-width: 900px) {
+  .nav-toggle {
+    display: block;
+  }
+  .nav {
+    position: fixed;
+    inset: var(--header-h) 0 auto;
+    background: var(--paper);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: var(--gutter);
+    border-bottom: 1px solid var(--ink-12);
+    transform: translateY(-120%);
+    transition: transform 0.5s var(--ease);
+  }
+  .nav[data-open='true'] {
+    transform: translateY(0);
+  }
+  .nav a {
+    font-family: var(--display);
+    font-size: var(--step-2);
+    text-transform: none;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    padding-block: 0.35rem;
+  }
+  .nav a[aria-current='page']::after {
+    display: none;
+  }
+  .nav a[aria-current='page'] {
+    color: var(--vermilion);
+  }
+}
+
+/* ---------- wordmark ---------- */
+
+.wordmark {
+  display: inline-block;
+  flex: 0 0 auto;
+  line-height: 0;
+}
+
+.wordmark img {
+  width: auto;
+  height: var(--mark-h, 3.25rem);
+  transition: opacity 0.35s var(--ease);
+}
+
+.wordmark:hover img {
+  opacity: 0.72;
+}
+
+.wordmark--footer {
+  --mark-h: 6rem;
+}
+
+@media (max-width: 1100px) {
+  .header .wordmark {
+    --mark-h: 2.8rem;
+  }
+}
+
+@media (max-width: 620px) {
+  .header .wordmark {
+    --mark-h: 2.4rem;
+  }
+  .wordmark--footer {
+    --mark-h: 4.25rem;
+  }
+}
+
+/* A cursive phrase sitting next to a cursive heading flattens both. Where the
+   accent stands alone above or below a heading, it takes the italic serif. */
+.coll-body .script,
+.pagehead p.script {
+  font-family: var(--display);
+  font-style: italic;
+}
+
+/* ---------- hero ---------- */
+
+.hero {
+  position: relative;
+  min-height: calc(100svh - var(--header-h));
+  display: grid;
+  align-items: end;
+  overflow: hidden;
+}
+
+.hero-media {
+  position: absolute;
+  inset: -8% 0 -8%;
+  z-index: 0;
+}
+
+.hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(24, 23, 22, 0.82) 0%,
+    rgba(24, 23, 22, 0.35) 45%,
+    rgba(24, 23, 22, 0.12) 100%
+  );
+}
+
+.hero-body {
+  position: relative;
+  z-index: 1;
+  color: var(--paper);
+  padding-block: clamp(3rem, 8vh, 7rem);
+}
+
+.hero h1 {
+  font-size: var(--step-4);
+  max-width: 13ch;
+}
+
+/* Each line rises out of its own mask; the padding keeps script descenders
+   inside the mask instead of clipping them. */
+.hero-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.hero-line > span {
+  display: block;
+}
+
+.hero h1 .script {
+  color: var(--paper);
+  font-size: 1.05em;
+}
+
+.hero p {
+  margin-top: 1.75rem;
+  max-width: 46ch;
+  color: rgba(244, 240, 232, 0.78);
+}
+
+.hero-caption {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(3rem, 8vh, 7rem);
+  z-index: 1;
+  text-align: right;
+  font-size: var(--step--1);
+  color: rgba(244, 240, 232, 0.6);
+  letter-spacing: 0.06em;
+  max-width: 16ch;
+}
+
+@media (max-width: 700px) {
+  .hero-caption {
+    display: none;
+  }
+}
+
+/* ---------- gallery grid ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(1.5rem, 3.5vw, 3.5rem);
+}
+
+.card {
+  text-decoration: none;
+  display: block;
+  grid-column: span 4;
+}
+
+.card[data-o='landscape'] {
+  grid-column: span 6;
+}
+
+.card[data-o='portrait'] {
+  grid-column: span 4;
+}
+
+.card[data-o='square'] {
+  grid-column: span 4;
+}
+
+@media (max-width: 1000px) {
+  .card,
+  .card[data-o='landscape'],
+  .card[data-o='portrait'],
+  .card[data-o='square'] {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 620px) {
+  .card,
+  .card[data-o='landscape'],
+  .card[data-o='portrait'],
+  .card[data-o='square'] {
+    grid-column: span 12;
+  }
+}
+
+.card-frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper-deep);
+}
+
+.card-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.1s var(--ease), filter 0.6s var(--ease);
+}
+
+.card:hover .card-frame img {
+  transform: scale(1.035);
+}
+
+.card-frame[data-o='portrait'] {
+  aspect-ratio: 3 / 4;
+}
+.card-frame[data-o='landscape'] {
+  aspect-ratio: 3 / 2;
+}
+.card-frame[data-o='square'] {
+  aspect-ratio: 1;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-top: 1rem;
+  border-top: 1px solid var(--ink-12);
+  padding-top: 0.75rem;
+  transition: border-color 0.5s var(--ease);
+}
+
+.card:hover .card-meta {
+  border-top-color: var(--vermilion);
+}
+
+.card-title {
+  font-family: var(--script);
+  font-size: var(--step-1);
+  line-height: 1.1;
+}
+
+.card-sub {
+  font-size: var(--step--1);
+  color: var(--ink-40);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tag-sold {
+  color: var(--vermilion);
+}
+
+/* ---------- collections ---------- */
+
+.coll {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+@media (max-width: 780px) {
+  .coll {
+    grid-template-columns: 1fr;
+  }
+}
+
+.coll-card {
+  position: relative;
+  display: block;
+  text-decoration: none;
+  color: var(--paper);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+.coll-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+
+.coll-card:hover img {
+  transform: scale(1.05);
+}
+
+.coll-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(24, 23, 22, 0.78), rgba(24, 23, 22, 0.05));
+}
+
+.coll-body {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.coll-body h3 {
+  font-size: var(--step-2);
+}
+
+.coll-body .script {
+  color: var(--paper);
+  opacity: 0.75;
+  font-size: var(--step-1);
+}
+
+.coll-body p {
+  font-size: var(--step--1);
+  color: rgba(244, 240, 232, 0.7);
+  margin-top: 0.5rem;
+  max-width: 40ch;
+}
+
+/* ---------- split (about / commission invite) ---------- */
+
+.split {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+}
+
+@media (max-width: 860px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Figures are cropped to a fixed shape so a tall canvas can never tower over
+   the column beside it. The painting's own page shows it uncropped. */
+.figure img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.figure--portrait img {
+  aspect-ratio: 4 / 5;
+  max-height: 34rem;
+}
+
+.figure--wide img {
+  aspect-ratio: 16 / 9;
+  max-height: 32rem;
+}
+
+@media (max-width: 860px) {
+  .figure--portrait img {
+    aspect-ratio: 3 / 2;
+    max-height: 22rem;
+  }
+}
+
+.figure figcaption {
+  font-size: var(--step--1);
+  color: var(--ink-40);
+  margin-top: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+/* ---------- testimonials ---------- */
+
+.quotes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+.quote {
+  border-top: 1px solid var(--ink-12);
+  padding-top: 1.5rem;
+}
+
+.quote blockquote {
+  margin: 0;
+  font-family: var(--display);
+  font-size: var(--step-1);
+  line-height: 1.45;
+}
+
+.quote figcaption {
+  margin-top: 1.25rem;
+  font-size: var(--step--1);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-40);
+}
+
+.quote figcaption strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.quote-art {
+  margin-top: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  text-decoration: none;
+}
+
+.quote-art img {
+  width: 3.5rem;
+  height: 3.5rem;
+  object-fit: cover;
+}
+
+.quote-art span {
+  font-family: var(--script);
+  font-size: 1.15rem;
+  color: var(--ink-60);
+}
+
+.quote-art:hover span {
+  color: var(--vermilion);
+}
+
+/* ---------- forms ---------- */
+
+.form {
+  display: grid;
+  gap: 1.75rem;
+  max-width: 40rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.75rem;
+}
+
+@media (max-width: 620px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.field label {
+  font-size: var(--step--1);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+}
+
+.field .hint {
+  font-size: var(--step--1);
+  color: var(--ink-40);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.field input,
+.field select,
+.field textarea {
+  font-family: var(--ui);
+  font-size: var(--step-0);
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--ink-12);
+  padding: 0.65rem 0;
+  border-radius: 0;
+  transition: border-color 0.35s var(--ease);
+  width: 100%;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 7rem;
+  line-height: 1.6;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-bottom-color: var(--vermilion);
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--vermilion);
+  outline-offset: 4px;
+}
+
+.field select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-40) 50%),
+    linear-gradient(135deg, var(--ink-40) 50%, transparent 50%);
+  background-position: right 0.6rem center, right 0.25rem center;
+  background-size: 0.35rem 0.35rem;
+  background-repeat: no-repeat;
+}
+
+.form-error {
+  color: var(--vermilion);
+  font-size: var(--step--1);
+}
+
+.form-done {
+  border-left: 2px solid var(--vermilion);
+  padding-left: 1.5rem;
+  max-width: 40rem;
+}
+
+.form-done h3 {
+  font-size: var(--step-2);
+}
+
+.form-done p {
+  color: var(--ink-60);
+  margin-top: 0.75rem;
+}
+
+/* ---------- newsletter ---------- */
+
+.letters {
+  background: var(--indigo);
+  color: var(--paper);
+}
+
+.letters .eyebrow {
+  color: rgba(244, 240, 232, 0.45);
+}
+
+.letters h2 {
+  font-size: var(--step-3);
+}
+
+.letters p {
+  color: rgba(244, 240, 232, 0.7);
+  max-width: 40ch;
+  margin-top: 1rem;
+}
+
+.letters .field label {
+  color: rgba(244, 240, 232, 0.6);
+}
+
+.letters .field input {
+  color: var(--paper);
+  border-bottom-color: rgba(244, 240, 232, 0.25);
+}
+
+.letters .btn {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--paper);
+}
+
+.letters .btn:hover {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+  color: var(--paper);
+}
+
+.letters .pulse path {
+  stroke: var(--gold);
+}
+
+.letters .form-done {
+  border-left-color: var(--gold);
+}
+
+.letters .form-done p {
+  color: rgba(244, 240, 232, 0.7);
+}
+
+/* ---------- artwork detail ---------- */
+
+.detail {
+  display: grid;
+  grid-template-columns: 7fr 4fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .detail {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* No sticky column here: ScrollSmoother transforms the page, and a sticky
+   child of a transformed ancestor stops tracking the scroll. */
+
+.spec {
+  margin: 2rem 0 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.spec div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--ink-12);
+  padding-bottom: 0.85rem;
+  font-size: var(--step--1);
+}
+
+.spec dt {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-40);
+}
+
+.spec dd {
+  margin: 0;
+  text-align: right;
+}
+
+/* ---------- footer ---------- */
+
+.footer {
+  border-top: 1px solid var(--ink-12);
+  padding-block: clamp(3rem, 6vw, 5rem) 2.5rem;
+}
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem;
+  justify-content: space-between;
+}
+
+.footer nav {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.footer nav a,
+.footer-legal a {
+  font-size: var(--step--1);
+  text-decoration: none;
+  color: var(--ink-60);
+}
+
+.footer nav a:hover,
+.footer-legal a:hover {
+  color: var(--vermilion);
+}
+
+.footer-credit a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--ink-12);
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.footer-credit a:hover {
+  color: var(--vermilion);
+  border-bottom-color: var(--vermilion);
+}
+
+.footer-legal {
+  margin-top: 3.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ink-12);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  justify-content: space-between;
+  font-size: var(--step--1);
+  color: var(--ink-40);
+}
+
+/* ---------- page head ---------- */
+
+.pagehead {
+  padding-block: clamp(3.5rem, 8vw, 7rem) clamp(2rem, 4vw, 3.5rem);
+}
+
+.pagehead h1 {
+  font-size: var(--step-3);
+  max-width: 16ch;
+}
+
+.pagehead .lede {
+  margin-top: 1.5rem;
+  color: var(--ink-60);
+}
+
+/* ---------- filters ---------- */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--ink-12);
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.filters button {
+  background: none;
+  border: 0;
+  padding: 0.25rem 0;
+  font-family: var(--ui);
+  font-size: var(--step--1);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-40);
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.filters button:hover {
+  color: var(--ink);
+}
+
+.filters button[aria-pressed='true'] {
+  color: var(--ink);
+  border-bottom-color: var(--vermilion);
+}
+
+/* ---------- motion ---------- */
+
+/* Hidden only where scripts run — a page without JS must not stay blank. */
+@media (scripting: enabled) {
+  .reveal {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip:focus {
+  left: var(--gutter);
+  top: 0.75rem;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.75rem 1.25rem;
+}
