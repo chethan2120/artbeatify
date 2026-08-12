@@ -474,25 +474,26 @@ p {
 /* ---------- gallery grid ---------- */
 
 .grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(1.5rem, 3.5vw, 3.5rem);
+  columns: 3;
+  column-gap: clamp(1.5rem, 3.5vw, 3.5rem);
 }
 
 .card {
   text-decoration: none;
   display: block;
+  break-inside: avoid;
+  margin-bottom: clamp(1.5rem, 3.5vw, 3.5rem);
 }
 
 @media (max-width: 1000px) {
   .grid {
-    grid-template-columns: repeat(2, 1fr);
+    columns: 2;
   }
 }
 
 @media (max-width: 620px) {
   .grid {
-    grid-template-columns: 1fr;
+    columns: 1;
   }
 }
 
@@ -500,7 +501,16 @@ p {
   position: relative;
   overflow: hidden;
   background: var(--paper-deep);
+}
+
+.card-frame[data-o='portrait'] {
+  aspect-ratio: 3 / 4;
+}
+.card-frame[data-o='landscape'] {
   aspect-ratio: 4 / 3;
+}
+.card-frame[data-o='square'] {
+  aspect-ratio: 1;
 }
 
 .card-frame img {
