@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Cormorant_Garamond, Manrope, Parisienne } from 'next/font/google';
+import { Cormorant_Garamond, Manrope } from 'next/font/google';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Motion from '@/components/Motion';
@@ -9,13 +9,6 @@ const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
   weight: ['300', '400', '500'],
   variable: '--font-cormorant',
-  display: 'swap',
-});
-
-const parisienne = Parisienne({
-  subsets: ['latin'],
-  weight: '400',
-  variable: '--font-parisienne',
   display: 'swap',
 });
 
@@ -35,14 +28,15 @@ export const metadata: Metadata = {
     'Original paintings by Manamita Datta, made from memory, nature and the quiet emotions between moments. Collections, commissions and collector stories.',
   openGraph: {
     title: 'ARTbeatify — paintings by Manamita Datta',
-    description: 'Art with a pulse. Original paintings from a studio in Kolkata.',
+    description:
+      'Heart beats ART. Semi-realism and contemporary painting in oil and acrylic, from a studio in Kolkata.',
     type: 'website',
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${parisienne.variable} ${manrope.variable}`}>
+    <html lang="en" className={`${cormorant.variable} ${manrope.variable}`}>
       <body>
         <a className="skip" href="#main">
           Skip to content

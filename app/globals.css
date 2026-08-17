@@ -2,23 +2,26 @@
    Tokens are the single source of truth. Components never hardcode a hex. */
 
 :root {
-  /* Palette */
-  --paper: #f4f0e8;
-  --paper-deep: #ebe4d8;
-  --ink: #181716;
-  --indigo: #24334a;
-  --vermilion: #b64a35;
-  --gold: #b28a51;
-  --green: #536451;
+  /* Palette — dark indigo. "paper" is the page ground, "ink" the text on it. */
+  --paper: #0c1420;
+  --paper-deep: #141f31;
+  --ink: #eef1f6;
+  --indigo: #16233a;
+  --vermilion: #d4674f;
+  --gold: #c9a469;
+  --green: #7f9179;
 
-  --ink-60: rgba(24, 23, 22, 0.6);
-  --ink-40: rgba(24, 23, 22, 0.4);
-  --ink-12: rgba(24, 23, 22, 0.12);
-  --paper-70: rgba(244, 240, 232, 0.7);
+  --ink-60: rgba(238, 241, 246, 0.62);
+  --ink-40: rgba(238, 241, 246, 0.44);
+  --ink-12: rgba(238, 241, 246, 0.16);
+  --paper-70: rgba(12, 20, 32, 0.72);
+
+  /* Light text sitting on an image or overlay, regardless of the page ground. */
+  --light: #f4f0e8;
 
   /* Type */
   --display: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
-  --script: var(--font-parisienne), 'Parisienne', cursive;
+  --script: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
   --ui: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 
   --step--1: clamp(0.78rem, 0.76rem + 0.1vw, 0.84rem);
@@ -350,6 +353,9 @@ p {
   width: auto;
   height: var(--mark-h, 3.25rem);
   transition: opacity 0.35s var(--ease);
+  /* The mark is drawn dark-on-transparent; invert + hue-rotate lifts it onto
+     the dark ground while keeping the pulse red rather than cyan. */
+  filter: invert(1) hue-rotate(180deg);
 }
 
 .wordmark:hover img {
@@ -411,16 +417,16 @@ p {
   inset: 0;
   background: linear-gradient(
     to top,
-    rgba(24, 23, 22, 0.82) 0%,
-    rgba(24, 23, 22, 0.35) 45%,
-    rgba(24, 23, 22, 0.12) 100%
+    rgba(8, 13, 21, 0.88) 0%,
+    rgba(8, 13, 21, 0.45) 45%,
+    rgba(8, 13, 21, 0.18) 100%
   );
 }
 
 .hero-body {
   position: relative;
   z-index: 1;
-  color: var(--paper);
+  color: var(--light);
   padding-block: clamp(3rem, 8vh, 7rem);
 }
 
@@ -443,7 +449,7 @@ p {
 }
 
 .hero h1 .script {
-  color: var(--paper);
+  color: var(--light);
   font-size: 1.05em;
 }
 
@@ -575,7 +581,7 @@ p {
   position: relative;
   display: block;
   text-decoration: none;
-  color: var(--paper);
+  color: var(--light);
   overflow: hidden;
   aspect-ratio: 4 / 3;
 }
@@ -597,7 +603,7 @@ p {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(24, 23, 22, 0.78), rgba(24, 23, 22, 0.05));
+  background: linear-gradient(to top, rgba(8, 13, 21, 0.82), rgba(8, 13, 21, 0.08));
 }
 
 .coll-body {
@@ -612,7 +618,7 @@ p {
 }
 
 .coll-body .script {
-  color: var(--paper);
+  color: var(--light);
   opacity: 0.75;
   font-size: var(--step-1);
 }
@@ -835,7 +841,7 @@ p {
 
 .letters {
   background: var(--indigo);
-  color: var(--paper);
+  color: var(--light);
 }
 
 .letters .eyebrow {
@@ -857,20 +863,8 @@ p {
 }
 
 .letters .field input {
-  color: var(--paper);
+  color: var(--light);
   border-bottom-color: rgba(244, 240, 232, 0.25);
-}
-
-.letters .btn {
-  background: var(--paper);
-  color: var(--ink);
-  border-color: var(--paper);
-}
-
-.letters .btn:hover {
-  background: var(--vermilion);
-  border-color: var(--vermilion);
-  color: var(--paper);
 }
 
 .letters .pulse path {

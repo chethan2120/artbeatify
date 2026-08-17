@@ -5,9 +5,8 @@ import { collections } from '@/lib/collections';
 import ArtworkCard from '@/components/ArtworkCard';
 import Testimonials from '@/components/Testimonials';
 import Newsletter from '@/components/Newsletter';
-import Pulse from '@/components/Pulse';
 
-const hero = bySlug('after-the-first-thunder')!;
+const hero = bySlug('midnight-river')!;
 const portrait = bySlug('reading-by-the-window')!;
 
 export default function Home() {
@@ -21,21 +20,21 @@ export default function Home() {
         <div className="wrap hero-body">
           <h1>
             <span className="hero-line">
-              <span data-hero-line>Art with</span>
+              <span data-hero-line>Heart beats</span>
             </span>
             <span className="hero-line">
               <span data-hero-line>
-                a <span className="script">pulse.</span>
+                <span className="script">ART.</span>
               </span>
             </span>
           </h1>
           <p>
-            Original paintings by Manamita Datta, created from memory, nature and the quiet emotions
-            between moments.
+            Original paintings by Manamita Datta — a mixture of semi-realism and contemporary art,
+            created with oil and acrylic.
           </p>
           <p style={{ marginTop: '2.5rem' }}>
-            <Link className="link" href="/artworks" style={{ color: 'var(--paper)' }}>
-              See the work
+            <Link className="btn" href="/artworks">
+              Shop now
             </Link>
           </p>
         </div>
@@ -44,31 +43,8 @@ export default function Home() {
         </p>
       </section>
 
-      {/* Statement */}
-      <section className="section" aria-labelledby="statement">
-        <div className="wrap">
-          <p className="eyebrow reveal" data-reveal>
-            The studio
-          </p>
-          <h2 id="statement" className="reveal" data-reveal style={{ fontSize: 'var(--step-2)', maxWidth: '22ch' }}>
-            I paint the minute before the rain and the minute after — never the storm.
-          </h2>
-          <div className="prose reveal" data-reveal style={{ marginTop: '2rem' }}>
-            <p>
-              Everything here is made by hand in a small Kolkata studio: oil, acrylic and mixed media
-              on canvas, worked from memory rather than photographs. Bengal shows up constantly —
-              its monsoon, its short golden hour, its plants, its women — but the subject is usually
-              a feeling that arrived first and found a place to live afterwards.
-            </p>
-          </div>
-          <div style={{ marginTop: '3rem', maxWidth: 220 }}>
-            <Pulse />
-          </div>
-        </div>
-      </section>
-
-      {/* Selected artworks */}
-      <section className="section" style={{ paddingTop: 0 }} aria-labelledby="selected">
+      {/* Featured collection */}
+      <section className="section" aria-labelledby="selected">
         <div className="wrap">
           <div
             style={{
@@ -81,7 +57,7 @@ export default function Home() {
             }}
           >
             <h2 id="selected" className="reveal" data-reveal style={{ fontSize: 'var(--step-2)' }}>
-              Selected <span className="script">work</span>
+              Featured <span className="script">collection</span>
             </h2>
             <Link className="link" href="/artworks">
               All 36 paintings
@@ -146,14 +122,15 @@ export default function Home() {
             </h2>
             <div className="prose reveal" data-reveal style={{ marginTop: '1.5rem' }}>
               <p>
-                I have been painting since I was old enough to be trusted with my mother’s sewing
-                scissors and a jar of water. The work has stayed close to home: the light on our
-                terrace, the plants my grandmother grew because they were useful, the women in my
-                family who said very little and meant a great deal.
+                I’m a self-taught artist, zoology postgraduate and lifelong science enthusiast based
+                in Kolkata, India. My work sits at the intersection of observation and imagination —
+                rooted in realism, yet always evolving through contemporary art, textured pieces,
+                semi-abstract forms, colour and experimentation.
               </p>
               <p>
-                I work slowly, in layers, usually on two or three canvases at once so one can dry
-                while another argues with me.
+                I work primarily in oil and acrylic, with occasional forays into watercolour, across
+                realistic and semi-realistic works, moody landscapes, outer space scenes, and
+                increasingly art about human nature, psychology and emotion.
               </p>
             </div>
             <p style={{ marginTop: '2rem' }}>

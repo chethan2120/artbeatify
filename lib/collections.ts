@@ -1,5 +1,15 @@
+/** The three groups collections are sorted into on /collections. */
+export const categories = [
+  { id: 'original', title: 'Original works' },
+  { id: 'commissioned', title: 'Commissioned works' },
+  { id: 'book-cover', title: 'Book cover art' },
+] as const;
+
+export type CategoryId = (typeof categories)[number]['id'];
+
 export type Collection = {
   id: string;
+  category: CategoryId;
   title: string;
   script: string;
   years: string;
@@ -11,6 +21,7 @@ export type Collection = {
 export const collections: Collection[] = [
   {
     id: 'monsoon-reveries',
+    category: 'original',
     title: 'Monsoon Reveries',
     script: 'the rain years',
     years: '2023 — 2025',
@@ -21,6 +32,7 @@ export const collections: Collection[] = [
   },
   {
     id: 'bengal-light',
+    category: 'original',
     title: 'Bengal Light',
     script: 'a city at golden hour',
     years: '2023 — 2025',
@@ -31,6 +43,7 @@ export const collections: Collection[] = [
   },
   {
     id: 'botanical-pulse',
+    category: 'original',
     title: 'Botanical Pulse',
     script: 'plants, up close',
     years: '2023 — 2025',
@@ -41,6 +54,7 @@ export const collections: Collection[] = [
   },
   {
     id: 'women-and-inner-worlds',
+    category: 'commissioned',
     title: 'Women & Inner Worlds',
     script: 'interior weather',
     years: '2023 — 2025',
@@ -51,6 +65,7 @@ export const collections: Collection[] = [
   },
   {
     id: 'indigo-nocturnes',
+    category: 'book-cover',
     title: 'Indigo Nocturnes',
     script: 'after dark',
     years: '2023 — 2025',
@@ -61,6 +76,7 @@ export const collections: Collection[] = [
   },
   {
     id: 'small-joys',
+    category: 'original',
     title: 'Small Joys & Still Lifes',
     script: 'ordinary afternoons',
     years: '2023 — 2025',
@@ -70,5 +86,8 @@ export const collections: Collection[] = [
     cover: '/art/small-joys/06-studio-table.webp',
   },
 ];
+
+export const byCategory = (category: CategoryId) =>
+  collections.filter((c) => c.category === category);
 
 export const collectionById = (id: string) => collections.find((c) => c.id === id);
