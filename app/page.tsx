@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { collections } from '@/lib/collections';
-import Marquee from '@/components/Marquee';
 import FeaturedTrack from '@/components/FeaturedTrack';
 import Testimonials from '@/components/Testimonials';
 import Newsletter from '@/components/Newsletter';
@@ -41,7 +40,6 @@ export default function Home() {
         </div>
       </section>
 
-      <Marquee />
 
       {/* Selected works — pinned horizontal rail on desktop */}
       <FeaturedTrack />

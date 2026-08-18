@@ -1229,62 +1229,6 @@ p {
   }
 }
 
-/* ---------- marquee ---------- */
-
-.marquee {
-  overflow: hidden;
-  border-block: 1px solid var(--ink-12);
-  background: var(--paper-deep);
-  padding-block: 1.1rem;
-}
-
-.marquee-run {
-  display: flex;
-  width: max-content;
-  animation: marquee 38s linear infinite;
-}
-
-.marquee-run ul {
-  display: flex;
-  align-items: center;
-  gap: 3.5rem;
-  margin: 0;
-  padding: 0 1.75rem 0 0;
-  list-style: none;
-}
-
-.marquee-run li {
-  font-size: var(--step--1);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--ink-60);
-  white-space: nowrap;
-}
-
-/* The vermilion dot between items carries the accent through the strip. */
-.marquee-run li::after {
-  content: '';
-  display: inline-block;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--vermilion);
-  margin-left: 3.5rem;
-  vertical-align: middle;
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-run {
-    animation: none;
-  }
-}
-
 /* ---------- selected works rail ---------- */
 
 .track {
@@ -2172,9 +2116,7 @@ p {
 body:has(.collector-ledger) .wa-fab,
 body:has(.origin-story) .wa-fab,
 body:has(.artworks-cinema) .wa-fab,
-body:has(.museum-detail) .wa-fab,
-body:has(.track) .wa-fab,
-body:has(form) .wa-fab {
+body:has(.museum-detail) .wa-fab {
   display: none;
 }
 
