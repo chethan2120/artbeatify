@@ -16,7 +16,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = collectionById((await params).slug);
   if (!c) return {};
-  return { title: c.title, description: c.blurb, openGraph: { images: [c.cover] } };
+  return {
+    title: c.title,
+    description: c.blurb,
+    alternates: { canonical: `/collections/${c.id}` },
+    openGraph: { images: [c.cover] },
+  };
 }
 
 export default async function CollectionPage({ params }: Props) {

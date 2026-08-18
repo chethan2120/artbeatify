@@ -30,6 +30,10 @@ export default function Newsletter() {
           </div>
         ) : (
           <form className="form" onSubmit={submit} noValidate>
+            <div className="hp" aria-hidden="true">
+              <label htmlFor="n-company">Company</label>
+              <input id="n-company" name="company" tabIndex={-1} autoComplete="off" />
+            </div>
             <div className="field">
               <label htmlFor="letters-email">Email address</label>
               <input

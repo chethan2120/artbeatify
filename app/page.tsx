@@ -38,7 +38,6 @@ export default function Home() {
             </Link>
           </p>
         </div>
-        <p className="hero-caption">Oil and acrylic on canvas — from the studio</p>
       </section>
 
       {/* Featured collection */}
@@ -109,7 +108,6 @@ export default function Home() {
               height={1200}
               sizes="(max-width: 860px) 100vw, 40vw"
             />
-            <figcaption>From the studio</figcaption>
           </figure>
           <div>
             <p className="eyebrow reveal" data-reveal>

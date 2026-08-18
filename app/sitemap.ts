@@ -4,6 +4,8 @@ import { collections } from '@/lib/collections';
 
 const base = 'https://artbeatify.com';
 
+export const dynamic = 'force-static';
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = ['', '/artworks', '/collections', '/about', '/commissions', '/testimonials', '/contact'];
   return [

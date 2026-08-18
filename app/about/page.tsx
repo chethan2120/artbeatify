@@ -5,6 +5,7 @@ import Newsletter from '@/components/Newsletter';
 import Pulse from '@/components/Pulse';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/about' },
   title: 'About Manamita',
   description:
     'Manamita Datta — self-taught artist and zoology postgraduate in Kolkata, working in oil and acrylic across realism, contemporary and semi-abstract painting.',
@@ -36,7 +37,6 @@ export default function AboutPage() {
             height={1000}
             sizes="(max-width: 860px) 100vw, 40vw"
           />
-          <figcaption>In the studio</figcaption>
         </figure>
 
         <div className="prose reveal" data-reveal>
@@ -63,12 +63,11 @@ export default function AboutPage() {
           <figure className="figure figure--wide reveal" data-reveal="image" style={{ margin: 0 }}>
             <Image
               src={studio}
-              alt="Studio Table — brushes, pigments and gathered leaves"
+              alt=""
               width={1600}
               height={1000}
               sizes="100vw"
             />
-            <figcaption>The studio table, painted at the end of a working day.</figcaption>
           </figure>
 
           <div className="split" style={{ marginTop: 'clamp(3rem, 6vw, 5rem)' }}>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEnquiry } from '@/lib/useEnquiry';
+import { cleanName, useEnquiry } from '@/lib/useEnquiry';
 
 export default function ContactForm() {
   const { state, error, submit } = useEnquiry('contact');
@@ -18,10 +18,21 @@ export default function ContactForm() {
 
   return (
     <form className="form" onSubmit={submit} noValidate>
+      <div className="hp" aria-hidden="true">
+        <label htmlFor="k-company">Company</label>
+        <input id="k-company" name="company" tabIndex={-1} autoComplete="off" />
+      </div>
+
       <div className="row">
         <div className="field">
           <label htmlFor="k-name">Your name</label>
-          <input id="k-name" name="name" autoComplete="name" required />
+          <input
+            id="k-name"
+            name="name"
+            autoComplete="name"
+            required
+            onInput={(e) => (e.currentTarget.value = cleanName(e.currentTarget.value))}
+          />
         </div>
         <div className="field">
           <label htmlFor="k-email">Email</label>

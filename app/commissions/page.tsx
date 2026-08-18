@@ -5,6 +5,7 @@ import Newsletter from '@/components/Newsletter';
 import Pulse from '@/components/Pulse';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/commissions' },
   title: 'Commissions',
   description:
     'Commission an original painting from Manamita Datta. Describe the work in a few sentences — she replies personally.',
@@ -36,10 +37,6 @@ export default function CommissionsPage() {
               height={1200}
               sizes="(max-width: 860px) 100vw, 40vw"
             />
-            <figcaption>
-              “My grandmother’s courtyard, without being a picture of it.” — the whole brief for this
-              painting.
-            </figcaption>
           </figure>
           <div style={{ marginTop: '2.5rem', maxWidth: 200 }}>
             <Pulse />

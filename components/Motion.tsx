@@ -64,8 +64,7 @@ export default function Motion() {
                 hero.querySelectorAll('[data-hero-line]'),
                 { yPercent: 110, opacity: 0, duration: 1.2, stagger: 0.12 },
                 0.35,
-              )
-              .from(hero.querySelector('.hero-caption'), { opacity: 0, duration: 1 }, 1);
+              );
           }
 
           gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {

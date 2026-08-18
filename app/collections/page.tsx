@@ -5,6 +5,7 @@ import { categories, byCategory } from '@/lib/collections';
 import Newsletter from '@/components/Newsletter';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/collections' },
   title: 'Collections',
   description:
     'Collections by Manamita Datta, grouped into original works, commissioned works and book cover art.',

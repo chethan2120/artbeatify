@@ -1,6 +1,6 @@
 'use client';
 
-import { useEnquiry } from '@/lib/useEnquiry';
+import { cleanName, cleanPhone, useEnquiry } from '@/lib/useEnquiry';
 
 const sizes = [
   'Not sure yet — help me choose',
@@ -30,10 +30,21 @@ export default function CommissionForm() {
 
   return (
     <form className="form" onSubmit={submit} noValidate>
+      <div className="hp" aria-hidden="true">
+        <label htmlFor="c-company">Company</label>
+        <input id="c-company" name="company" tabIndex={-1} autoComplete="off" />
+      </div>
+
       <div className="row">
         <div className="field">
           <label htmlFor="c-name">Your name</label>
-          <input id="c-name" name="name" autoComplete="name" required />
+          <input
+            id="c-name"
+            name="name"
+            autoComplete="name"
+            required
+            onInput={(e) => (e.currentTarget.value = cleanName(e.currentTarget.value))}
+          />
         </div>
         <div className="field">
           <label htmlFor="c-email">Email</label>
@@ -43,8 +54,15 @@ export default function CommissionForm() {
 
       <div className="field">
         <label htmlFor="c-whatsapp">WhatsApp number</label>
-        <input id="c-whatsapp" name="whatsapp" type="tel" autoComplete="tel" />
-        <span className="hint">Optional. Include the country code if you are outside India.</span>
+        <input
+          id="c-whatsapp"
+          name="whatsapp"
+          type="tel"
+          inputMode="numeric"
+          autoComplete="tel"
+          onInput={(e) => (e.currentTarget.value = cleanPhone(e.currentTarget.value))}
+        />
+        <span className="hint">Optional. 10 digits, numbers only.</span>
       </div>
 
       <div className="field">

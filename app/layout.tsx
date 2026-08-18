@@ -26,6 +26,7 @@ export const metadata: Metadata = {
   },
   description:
     'Original paintings by Manamita Datta, made from memory, nature and the quiet emotions between moments. Collections, commissions and collector stories.',
+  alternates: { canonical: '/' },
   openGraph: {
     title: 'ARTbeatify — paintings by Manamita Datta',
     description:
@@ -51,6 +52,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </div>
         <Motion />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'WebSite',
+              name: 'ARTbeatify',
+              url: 'https://artbeatify.com',
+              author: {
+                '@type': 'Person',
+                name: 'Manamita Datta',
+                jobTitle: 'Artist',
+                email: 'hello@artbeatify.com',
+              },
+            }),
+          }}
+        />
       </body>
     </html>
   );

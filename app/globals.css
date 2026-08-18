@@ -459,24 +459,6 @@ p {
   color: rgba(244, 240, 232, 0.78);
 }
 
-.hero-caption {
-  position: absolute;
-  right: var(--gutter);
-  bottom: clamp(3rem, 8vh, 7rem);
-  z-index: 1;
-  text-align: right;
-  font-size: var(--step--1);
-  color: rgba(244, 240, 232, 0.6);
-  letter-spacing: 0.06em;
-  max-width: 16ch;
-}
-
-@media (max-width: 700px) {
-  .hero-caption {
-    display: none;
-  }
-}
-
 /* ---------- gallery grid ---------- */
 
 .grid {
@@ -1058,6 +1040,12 @@ p {
 }
 
 .skip {
+  position: absolute;
+  left: -9999px;
+}
+
+/* Honeypot: off-screen for people, fillable for bots. */
+.hp {
   position: absolute;
   left: -9999px;
 }
