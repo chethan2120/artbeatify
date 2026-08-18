@@ -2159,12 +2159,6 @@ p {
   color: var(--vermilion);
 }
 
-body:has(.collector-ledger) .wa-fab,
-body:has(.origin-story) .wa-fab,
-body:has(.artworks-cinema) .wa-fab,
-body:has(.museum-detail) .wa-fab {
-  display: none;
-}
 
 @media (max-width: 1100px) {
   .collector-ledger {
