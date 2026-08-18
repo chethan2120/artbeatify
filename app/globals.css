@@ -209,6 +209,18 @@ p {
   border-color: var(--vermilion);
 }
 
+.btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink-12);
+}
+
+.btn--ghost:hover {
+  background: transparent;
+  border-color: var(--vermilion);
+  color: var(--vermilion);
+}
+
 .btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
@@ -2000,6 +2012,40 @@ p {
   margin: 0;
   color: var(--ink);
   text-align: right;
+}
+
+/* Price is the row that has to land, so it gets the weight the rest don't. */
+.museum-price dd {
+  font-family: var(--display);
+  font-size: 1.5em;
+  line-height: 1.2;
+}
+
+.museum-actions {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1.6rem;
+}
+
+.museum-actions .btn {
+  padding: 0.9rem 1.25rem;
+  text-align: center;
+}
+
+.museum-buy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+  color: var(--light);
+}
+
+.museum-buy:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
 }
 
 .museum-enquire {

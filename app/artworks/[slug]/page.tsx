@@ -2,7 +2,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { artworks, bySlug, byCollection, enquiryUrl } from '@/lib/artworks';
+import { artworks, bySlug, byCollection, buyUrl, enquiryUrl } from '@/lib/artworks';
+import { inr } from '@/lib/site';
 import { collectionById } from '@/lib/collections';
 import ArtworkCard from '@/components/ArtworkCard';
 
@@ -77,7 +78,19 @@ export default async function ArtworkPage({ params }: Props) {
             {art.medium && <div><dt>Medium</dt><dd>{art.medium}</dd></div>}
             {art.size && <div><dt>Dimensions</dt><dd>{art.size}</dd></div>}
             <div><dt>Status</dt><dd className={art.status === 'sold' ? 'tag-sold' : undefined}>{statusCopy[art.status]}</dd></div>
+            <div className="museum-price"><dt>Price</dt><dd>{inr(art.price)}</dd></div>
           </dl>
+
+          <div className="museum-actions">
+            {art.status === 'available' && (
+              <a className="btn museum-buy" href={buyUrl(art)} target="_blank" rel="noreferrer">
+                Buy now <span aria-hidden="true">→</span>
+              </a>
+            )}
+            <Link className="btn btn--ghost" href="/commissions">
+              Commission something similar
+            </Link>
+          </div>
 
           <a className="museum-enquire" href={enquiryUrl(art)} target="_blank" rel="noreferrer">
             {art.status === 'available' ? 'Enquire about this artwork' : 'Ask about something similar'} <span aria-hidden="true">→</span>

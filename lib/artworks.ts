@@ -114,6 +114,13 @@ export const featured = () =>
     .filter(Boolean);
 
 /** Pre-typed WhatsApp enquiry for one painting. */
+/** Buy now: the same channel as an enquiry, but the message commits. */
+export const buyUrl = (a: Artwork) =>
+  whatsappUrl(
+    `Hi Manamita! I'd like to buy "${a.title}"${a.size ? ` (${a.size})` : ''} for ${inr(a.price)}. How do we go ahead?
+https://artbeatify.com/artworks/${a.slug}/`,
+  );
+
 export const enquiryUrl = (a: Artwork) =>
   whatsappUrl(
     `Hi Manamita! I'm interested in "${a.title}"${a.size ? ` (${a.size})` : ''} — ${inr(a.price)}. Is it still available?
