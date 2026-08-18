@@ -3,6 +3,8 @@ import { Cormorant_Garamond, Manrope } from 'next/font/google';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Motion from '@/components/Motion';
+import WhatsAppFab from '@/components/WhatsAppFab';
+import { EMAIL } from '@/lib/site';
 import './globals.css';
 
 const cormorant = Cormorant_Garamond({
@@ -51,6 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Footer />
           </div>
         </div>
+        <WhatsAppFab />
         <Motion />
         <script
           type="application/ld+json"
@@ -64,7 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 '@type': 'Person',
                 name: 'Manamita Datta',
                 jobTitle: 'Artist',
-                email: 'hello@artbeatify.com',
+                email: EMAIL,
               },
             }),
           }}

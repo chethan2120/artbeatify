@@ -9,3 +9,13 @@
 - Added `robots.txt` route referencing the sitemap.
 - Added canonical URLs to every page and WebSite/Person structured data.
 - Added `.env.example` for `NEXT_PUBLIC_ENQUIRY_ENDPOINT`.
+- Added floating WhatsApp button with logo on every page.
+- Added placeholder INR prices per artwork, shown on cards and detail pages.
+- Artwork CTA now opens WhatsApp with the painting, size and price pre-typed.
+- Reworked page heroes: title/lede two-column masthead with hairline and staggered reveal.
+- Home: added editorial marquee strip under the hero.
+- Home: featured works became a pinned horizontal rail (snap-scroller on mobile).
+- Home: about block gained a pull quote, fact list and portrait parallax.
+- Home: commissions became a full-bleed band with a four-step process list.
+- Replaced page heroes with a shared PageHead masthead (meta bar, oversized ghost word, ruled standfirst).
+- Rebuilt collectors, About story, Artworks hero and artwork details from the selected editorial concepts.

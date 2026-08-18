@@ -10,6 +10,8 @@
   --vermilion: #d4674f;
   --gold: #c9a469;
   --green: #7f9179;
+  --wa: #1fa855;
+  --wa-deep: #17864a;
 
   --ink-60: rgba(238, 241, 246, 0.62);
   --ink-40: rgba(238, 241, 246, 0.44);
@@ -384,7 +386,7 @@ p {
 /* A cursive phrase sitting next to a cursive heading flattens both. Where the
    accent stands alone above or below a heading, it takes the italic serif. */
 .coll-body .script,
-.pagehead p.script {
+.masthead .lede {
   font-family: var(--display);
   font-style: italic;
 }
@@ -969,18 +971,87 @@ p {
 
 /* ---------- page head ---------- */
 
-.pagehead {
-  padding-block: clamp(3.5rem, 8vw, 7rem) clamp(2rem, 4vw, 3.5rem);
+/* ---------- page masthead ---------- */
+
+/* A magazine flag: hairline meta bar, oversized title with a ghosted word
+   behind it, standfirst pulled right onto its own rule. */
+.masthead {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(2.5rem, 5vw, 4rem) clamp(2.5rem, 5vw, 4.5rem);
+  overflow: hidden;
 }
 
-.pagehead h1 {
+.masthead-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--ink-12);
+}
+
+.masthead-bar .eyebrow {
+  margin: 0;
+}
+
+.masthead-meta {
+  font-size: var(--step--1);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-40);
+  text-align: right;
+}
+
+.masthead-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  column-gap: clamp(2rem, 6vw, 5rem);
+  align-items: end;
+  padding-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+.masthead-title {
+  position: relative;
+  z-index: 1;
   font-size: var(--step-3);
-  max-width: 16ch;
+  max-width: 15ch;
 }
 
-.pagehead .lede {
-  margin-top: 1.5rem;
+.masthead-lede {
+  position: relative;
+  z-index: 1;
+  align-self: end;
+  margin: 0 0 0.5rem;
+  max-width: 40ch;
+  padding-top: 1rem;
+  border-top: 2px solid var(--vermilion);
+  font-size: var(--step-0);
   color: var(--ink-60);
+}
+
+.masthead-note {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.masthead-pulse {
+  margin-top: 2.5rem;
+  max-width: 220px;
+}
+
+@media (max-width: 900px) {
+  .masthead-body {
+    grid-template-columns: 1fr;
+    row-gap: 1.75rem;
+  }
+
+  .masthead-title {
+    max-width: 100%;
+  }
+
+  .masthead-lede {
+    margin-bottom: 0;
+  }
 }
 
 /* ---------- filters ---------- */
@@ -1057,4 +1128,1314 @@ p {
   background: var(--ink);
   color: var(--paper);
   padding: 0.75rem 1.25rem;
+}
+
+/* ---------- prices ---------- */
+
+.card-price {
+  flex-basis: 100%;
+  font-size: var(--step--1);
+  letter-spacing: 0.08em;
+  color: var(--ink-60);
+}
+
+.card-meta {
+  flex-wrap: wrap;
+}
+
+.detail-price {
+  margin-top: 2rem;
+  font-family: var(--display);
+  font-size: var(--step-1);
+}
+
+.detail-price span {
+  font-family: var(--ui);
+  font-size: var(--step--1);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-40);
+  margin-left: 0.75rem;
+}
+
+.detail-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 2rem;
+  margin-top: 1.75rem;
+}
+
+/* ---------- whatsapp ---------- */
+
+.btn-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--wa);
+  border-color: var(--wa);
+  color: var(--light);
+}
+
+.btn-wa:hover {
+  background: var(--wa-deep);
+  border-color: var(--wa-deep);
+}
+
+.wa-fab {
+  position: fixed;
+  right: clamp(1rem, 3vw, 2.25rem);
+  bottom: clamp(1rem, 3vw, 2.25rem);
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem;
+  border-radius: 999px;
+  opacity: 0.85;
+  background: var(--wa);
+  color: var(--light);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  transition: background 0.4s var(--ease), transform 0.4s var(--ease);
+}
+
+.wa-fab:hover,
+.wa-fab:focus-visible {
+  opacity: 1;
+  background: var(--wa-deep);
+  transform: translateY(-2px);
+}
+
+/* The label expands on hover on pointer devices; the icon alone is enough
+   on touch, where there is no hover and less room. */
+.wa-fab-label {
+  font-family: var(--ui);
+  font-size: var(--step--1);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-width 0.45s var(--ease), opacity 0.3s var(--ease);
+}
+
+@media (hover: hover) {
+  .wa-fab:hover .wa-fab-label,
+  .wa-fab:focus-visible .wa-fab-label {
+    max-width: 14rem;
+    opacity: 1;
+    padding-right: 0.5rem;
+  }
+}
+
+/* ---------- marquee ---------- */
+
+.marquee {
+  overflow: hidden;
+  border-block: 1px solid var(--ink-12);
+  background: var(--paper-deep);
+  padding-block: 1.1rem;
+}
+
+.marquee-run {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+
+.marquee-run ul {
+  display: flex;
+  align-items: center;
+  gap: 3.5rem;
+  margin: 0;
+  padding: 0 1.75rem 0 0;
+  list-style: none;
+}
+
+.marquee-run li {
+  font-size: var(--step--1);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+  white-space: nowrap;
+}
+
+/* The vermilion dot between items carries the accent through the strip. */
+.marquee-run li::after {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--vermilion);
+  margin-left: 3.5rem;
+  vertical-align: middle;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-run {
+    animation: none;
+  }
+}
+
+/* ---------- selected works rail ---------- */
+
+.track {
+  padding-block: clamp(2.5rem, 5vh, 5rem);
+  overflow: hidden;
+}
+
+.track-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: clamp(1.5rem, 3vh, 2.5rem);
+}
+
+.track-head h2 {
+  font-size: var(--step-3);
+}
+
+.track-hint {
+  font-size: var(--step--1);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-40);
+}
+
+.track-rail {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding-inline: var(--gutter);
+  width: max-content;
+}
+
+.track-item {
+  position: relative;
+  display: block;
+  text-decoration: none;
+  width: clamp(16rem, 30vw, 26rem);
+  flex: 0 0 auto;
+}
+
+.track-index {
+  font-size: var(--step--1);
+  letter-spacing: 0.2em;
+  color: var(--ink-40);
+}
+
+.track-frame {
+  position: relative;
+  /* Fixed height beats each painting's own ratio so the pinned section can
+     never grow taller than the viewport and clip its own titles. */
+  height: min(26rem, calc(100svh - 29rem));
+  min-height: 12rem;
+  margin-top: 0.9rem;
+  overflow: hidden;
+  background: var(--paper-deep);
+}
+
+.track-frame img {
+  object-fit: cover;
+  transition: transform 0.9s var(--ease);
+}
+
+.track-item:hover .track-frame img {
+  transform: scale(1.04);
+}
+
+.track-meta {
+  margin-top: 1.1rem;
+  border-top: 1px solid var(--ink-12);
+  padding-top: 0.85rem;
+  transition: border-color 0.5s var(--ease);
+}
+
+.track-item:hover .track-meta {
+  border-top-color: var(--vermilion);
+}
+
+.track-meta h3 {
+  font-size: var(--step-1);
+}
+
+.track-meta p {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 0.35rem;
+  font-size: var(--step--1);
+  letter-spacing: 0.08em;
+  color: var(--ink-40);
+}
+
+.track-meta p span {
+  color: var(--ink-60);
+  white-space: nowrap;
+}
+
+.track-end {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1rem;
+  width: clamp(12rem, 20vw, 18rem);
+  padding-bottom: 4rem;
+  text-decoration: none;
+  font-family: var(--display);
+  font-size: var(--step-2);
+}
+
+.track-end-line {
+  height: 1px;
+  background: var(--ink-12);
+  transition: background 0.4s var(--ease);
+}
+
+.track-end:hover .track-end-line {
+  background: var(--vermilion);
+}
+
+/* Touch and narrow screens keep native scrolling — no pin, no scrub. */
+@media (max-width: 900px), (prefers-reduced-motion: reduce) {
+  .track {
+    overflow: visible;
+  }
+
+  .track-rail {
+    width: auto;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: var(--gutter);
+    padding-bottom: 1rem;
+  }
+
+  .track-item,
+  .track-end {
+    scroll-snap-align: start;
+    width: min(78vw, 22rem);
+  }
+}
+
+/* ---------- section heads ---------- */
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.section-head h2 {
+  font-size: var(--step-2);
+}
+
+/* ---------- about extras ---------- */
+
+.pullquote {
+  margin: 1.75rem 0 1.5rem;
+  padding-left: 1.5rem;
+  border-left: 2px solid var(--vermilion);
+  font-family: var(--display);
+  font-style: italic;
+  font-size: var(--step-1);
+  line-height: 1.4;
+  max-width: 30ch;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 1.5rem 2rem;
+  margin: 2.5rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ink-12);
+}
+
+.facts dt {
+  font-size: var(--step--1);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-40);
+}
+
+.facts dd {
+  margin: 0.35rem 0 0;
+  font-family: var(--display);
+  font-size: var(--step-1);
+}
+
+/* ---------- commission band ---------- */
+
+.band {
+  position: relative;
+  background: var(--paper-deep);
+  border-block: 1px solid var(--ink-12);
+  overflow: hidden;
+}
+
+.band-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: end;
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+}
+
+.steps li {
+  display: flex;
+  gap: 1.25rem;
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--ink-12);
+  color: var(--ink-60);
+}
+
+.steps li:last-child {
+  border-bottom: 1px solid var(--ink-12);
+}
+
+.steps li span {
+  font-size: var(--step--1);
+  letter-spacing: 0.2em;
+  color: var(--vermilion);
+  flex: 0 0 auto;
+}
+
+.band-pulse {
+  position: absolute;
+  right: var(--gutter);
+  top: clamp(2rem, 6vw, 5rem);
+  width: clamp(8rem, 18vw, 16rem);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .band-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .band-pulse {
+    display: none;
+  }
+}
+
+/* Desktop: the rail is pinned, so the whole section has to fit one screen.
+   Sizing items by height (not width) keeps every painting fully visible. */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .track {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: clamp(2rem, 5vh, 4rem);
+  }
+
+  .track-item {
+    width: auto;
+  }
+
+  .track-frame {
+    height: min(52vh, 30rem);
+    width: auto;
+  }
+
+  .track-end {
+    padding-bottom: 6rem;
+  }
+}
+
+/* ---------- selected editorial redesigns ---------- */
+
+/* Collector ledger */
+.collector-ledger {
+  width: min(100%, 100rem);
+  min-height: calc(100svh - var(--header-h));
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(18rem, 22%) minmax(0, 1fr);
+  border-bottom: 1px solid var(--ink-12);
+}
+
+.header .wrap {
+  max-width: none;
+}
+
+.ledger-intro {
+  padding: clamp(3rem, 7vh, 6rem) clamp(2rem, 4vw, 4rem);
+  border-right: 1px solid var(--ink-12);
+  display: flex;
+  flex-direction: column;
+}
+
+.ledger-intro .eyebrow {
+  color: var(--vermilion);
+  margin-bottom: 1.25rem;
+}
+
+.ledger-intro h1 {
+  font-family: var(--display);
+  font-size: clamp(2.45rem, 3vw, 3.55rem);
+  line-height: 1.05;
+  max-width: 9.5ch;
+}
+
+.ledger-deck {
+  max-width: 16rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ink-12);
+  font-family: var(--display);
+  font-size: var(--step-1);
+  color: var(--ink-40);
+}
+
+.ledger-index {
+  margin-top: auto;
+  display: grid;
+}
+
+.ledger-index > span {
+  margin-bottom: 0.75rem;
+  font-size: var(--step--1);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-40);
+}
+
+.ledger-index a {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 1rem;
+  padding-block: 0.85rem;
+  border-bottom: 1px solid var(--ink-12);
+  color: var(--ink-40);
+  font-size: var(--step--1);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.ledger-index b {
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--vermilion);
+}
+
+.ledger-index a:hover,
+.ledger-index a:focus-visible {
+  color: var(--ink);
+}
+
+.ledger-cta {
+  margin-top: 2rem;
+  width: fit-content;
+}
+
+@media (min-width: 861px) {
+  .ledger-intro {
+    position: sticky;
+    top: var(--header-h);
+    height: calc(100svh - var(--header-h));
+  }
+
+  .ledger-cta {
+    display: none;
+  }
+}
+
+.ledger-stories {
+  min-height: 0;
+  display: grid;
+  grid-auto-rows: minmax(clamp(14rem, 26svh, 20rem), auto);
+}
+
+.ledger-row {
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  scroll-margin-top: var(--header-h);
+  display: grid;
+  grid-template-columns: clamp(6.5rem, 10vw, 10rem) minmax(0, 1fr) clamp(11rem, 15vw, 16rem);
+  align-items: center;
+  border-bottom: 1px solid var(--ink-12);
+}
+
+.ledger-row:last-child {
+  border-bottom: 0;
+}
+
+.ledger-number {
+  min-height: 55%;
+  display: grid;
+  place-items: start center;
+  padding-top: 1.25rem;
+  border-right: 1px solid var(--ink-12);
+  font-family: var(--display);
+  font-size: clamp(2.6rem, 4vw, 4.5rem);
+  line-height: 1;
+  color: var(--vermilion);
+}
+
+.ledger-quote {
+  padding: clamp(1.5rem, 3vw, 3.5rem);
+}
+
+.ledger-quote blockquote {
+  max-width: 36ch;
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(1.55rem, 2.25vw, 2.55rem);
+  line-height: 1.25;
+}
+
+.ledger-quote figcaption i {
+  display: block;
+  width: 2.25rem;
+  height: 1px;
+  margin-bottom: 1rem;
+  background: var(--vermilion);
+}
+
+.ledger-quote figcaption {
+  margin-top: 1.5rem;
+  font-size: var(--step--1);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.ledger-quote figcaption strong {
+  font-weight: 600;
+}
+
+.ledger-quote figcaption span {
+  color: var(--ink-40);
+}
+
+.ledger-art {
+  align-self: stretch;
+  overflow: hidden;
+  background: var(--paper-deep);
+}
+
+.ledger-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease), filter 0.4s var(--ease);
+}
+
+.ledger-art:hover img,
+.ledger-art:focus-visible img {
+  transform: scale(1.035);
+  filter: brightness(1.08);
+}
+
+/* About origin story */
+.origin-story {
+  margin-top: calc(-1 * var(--header-h));
+}
+
+.origin-hero {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1600 / 545;
+  margin: 0;
+  overflow: hidden;
+  background: var(--paper-deep);
+}
+
+.origin-hero img {
+  object-fit: cover;
+  object-position: center 62%;
+  filter: brightness(0.7) saturate(0.86);
+}
+
+.origin-layout {
+  display: grid;
+  grid-template-columns: minmax(16rem, 0.95fr) minmax(0, 1fr) minmax(0, 1fr) minmax(11rem, 0.55fr);
+  gap: clamp(2rem, 4vw, 4.5rem);
+  padding-block: clamp(3rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.origin-heading h1 {
+  font-family: var(--display);
+  font-size: clamp(3.2rem, 4.4vw, 5.25rem);
+  line-height: 0.95;
+}
+
+.origin-heading h1 span {
+  display: block;
+  color: var(--vermilion);
+  font-style: italic;
+}
+
+.origin-pulse {
+  width: min(100%, 21rem);
+  margin-top: 0.75rem;
+}
+
+.origin-column p + p {
+  margin-top: 1.5rem;
+}
+
+.origin-marks {
+  display: grid;
+  gap: 0;
+  padding-top: 0.5rem;
+}
+
+.origin-mark {
+  display: grid;
+  gap: 0.6rem;
+  padding-bottom: clamp(3rem, 6vw, 5.5rem);
+}
+
+.origin-mark:last-child {
+  padding-bottom: 0;
+}
+
+.origin-mark b {
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 2vw, 2.15rem);
+  font-weight: 400;
+  color: var(--vermilion);
+}
+
+.origin-mark span {
+  position: relative;
+  padding-left: 1.75rem;
+  color: var(--ink-60);
+  line-height: 1.5;
+}
+
+.origin-mark:first-child span::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  bottom: calc(-1 * clamp(3rem, 6vw, 5.5rem) + 0.4em);
+  width: 1px;
+  background: var(--vermilion);
+}
+
+.origin-mark:first-child span::after {
+  content: '';
+  position: absolute;
+  left: -3px;
+  bottom: calc(-1 * clamp(3rem, 6vw, 5.5rem) + 0.4em);
+  width: 7px;
+  height: 7px;
+  border-right: 1px solid var(--vermilion);
+  border-bottom: 1px solid var(--vermilion);
+  transform: rotate(45deg);
+}
+
+.about-chapters {
+  border-top: 1px solid var(--ink-12);
+}
+
+.about-chapters .split {
+  align-items: start;
+}
+
+.about-chapters .split > :first-child {
+  position: sticky;
+  top: calc(var(--header-h) + 3rem);
+}
+
+.about-chapters .split h2 {
+  font-size: clamp(2.4rem, 3.4vw, 3.6rem);
+  line-height: 1.05;
+}
+
+/* Cinematic artworks landing */
+.artworks-cinema {
+  min-height: 100svh;
+  margin-top: calc(-1 * var(--header-h));
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.artworks-cinema-image {
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.artworks-cinema-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(7, 13, 22, 0.98) 0%, rgba(7, 13, 22, 0.83) 24%, rgba(7, 13, 22, 0.24) 55%, rgba(7, 13, 22, 0.08) 100%);
+}
+
+.artworks-cinema-copy {
+  position: absolute;
+  z-index: 2;
+  left: var(--gutter);
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(42rem, 46vw);
+}
+
+.artworks-cinema-copy h1 {
+  font-family: var(--display);
+  font-size: clamp(3.8rem, 5vw, 6.25rem);
+  line-height: 0.95;
+}
+
+.artworks-cinema-copy h1 span {
+  display: block;
+  margin-top: 0.2em;
+  color: var(--vermilion);
+  font-style: italic;
+}
+
+.artworks-cinema-copy > p:not(.eyebrow) {
+  max-width: 37ch;
+  margin-top: 1.75rem;
+  font-family: var(--display);
+  font-size: var(--step-1);
+  line-height: 1.45;
+  color: rgba(238, 241, 246, 0.72);
+}
+
+.cinema-browse {
+  display: inline-flex;
+  gap: 2rem;
+  margin-top: 2rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--vermilion);
+  color: var(--vermilion);
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.artwork-gallery-section {
+  padding-block: var(--section);
+  scroll-margin-top: var(--header-h);
+}
+
+/* Artwork museum detail */
+.museum-detail {
+  width: min(100%, 100rem);
+  min-height: calc(100svh - var(--header-h));
+  margin-inline: auto;
+  padding: clamp(2rem, 4vw, 4rem) var(--gutter) 0;
+  display: grid;
+  grid-template-columns: minmax(15rem, 0.78fr) minmax(25rem, 1.25fr) minmax(18rem, 0.78fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: clamp(2rem, 4vw, 4.5rem);
+  align-items: center;
+}
+
+.museum-title {
+  align-self: center;
+  transform: translateY(-2rem);
+}
+
+.museum-back {
+  display: inline-block;
+  margin-bottom: 4rem;
+  color: var(--ink-40);
+  font-size: var(--step--1);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.museum-title > p {
+  color: var(--vermilion);
+  font-size: var(--step--1);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.museum-title h1 {
+  margin-top: 1.35rem;
+  font-family: var(--display);
+  font-size: clamp(3rem, 4vw, 5rem);
+  line-height: 1;
+}
+
+.museum-title-rule {
+  width: min(100%, 22rem);
+  margin-top: 3rem;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.museum-title-rule span {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--ink-12), transparent);
+}
+
+.museum-title-rule svg {
+  fill: none;
+  stroke: var(--ink-40);
+  stroke-width: 1;
+}
+
+.museum-art {
+  min-height: 0;
+  height: min(70vh, 43rem);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.museum-art img {
+  object-fit: contain;
+  transform: scale(1.15);
+}
+
+.museum-story {
+  align-self: center;
+  padding-left: clamp(1.5rem, 3vw, 3rem);
+  border-left: 1px solid var(--ink-12);
+  color: var(--ink-60);
+  font-size: clamp(0.83rem, 0.9vw, 0.98rem);
+  line-height: 1.55;
+}
+
+.museum-story-label {
+  margin-bottom: 1.25rem;
+  color: var(--vermilion);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.museum-spec {
+  margin: 1.75rem 0 0;
+}
+
+.museum-spec > div {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 1rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--ink-12);
+}
+
+.museum-spec dt {
+  color: var(--ink-40);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.museum-spec dd {
+  margin: 0;
+  color: var(--ink);
+  text-align: right;
+}
+
+.museum-enquire {
+  margin-top: 0.8rem;
+  padding-block: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--vermilion);
+  font-size: var(--step--1);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.museum-enquire:hover,
+.museum-enquire:focus-visible {
+  color: var(--ink);
+}
+
+.museum-collection {
+  margin-top: 1rem;
+  color: var(--ink-40);
+  font-family: var(--display);
+}
+
+.museum-pager {
+  grid-column: 1 / -1;
+  min-height: 5.5rem;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 2rem;
+  border-top: 1px solid var(--ink-12);
+}
+
+.museum-pager > span {
+  color: var(--ink-40);
+  font-size: var(--step--1);
+  letter-spacing: 0.12em;
+}
+
+.museum-pager a {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  text-decoration: none;
+}
+
+.museum-pager a:last-child {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.museum-pager a em {
+  display: grid;
+  gap: 0.35rem;
+  font-style: normal;
+}
+
+.museum-pager a i {
+  font-style: normal;
+  font-size: 1.35rem;
+  color: var(--ink-40);
+  transition: transform 0.4s var(--ease), color 0.3s var(--ease);
+}
+
+.museum-pager a:hover i,
+.museum-pager a:focus-visible i {
+  color: var(--vermilion);
+}
+
+.museum-pager a:first-child:hover i {
+  transform: translateX(-0.35rem);
+}
+
+.museum-pager a:last-child:hover i {
+  transform: translateX(0.35rem);
+}
+
+.museum-pager-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--display);
+}
+
+.museum-pager-count i {
+  font-style: normal;
+  font-size: 1.9em;
+  font-weight: 300;
+  color: var(--ink-12);
+  transform: skewX(-12deg);
+}
+
+.museum-pager a span {
+  color: var(--ink-40);
+  font-size: var(--step--1);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.museum-pager a b {
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 400;
+}
+
+.museum-pager a:hover b,
+.museum-pager a:focus-visible b {
+  color: var(--vermilion);
+}
+
+body:has(.collector-ledger) .wa-fab,
+body:has(.origin-story) .wa-fab,
+body:has(.artworks-cinema) .wa-fab,
+body:has(.museum-detail) .wa-fab,
+body:has(.track) .wa-fab,
+body:has(form) .wa-fab {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .collector-ledger {
+    grid-template-columns: 18rem minmax(0, 1fr);
+  }
+
+  .ledger-row {
+    grid-template-columns: 6rem minmax(0, 1fr) 9rem;
+  }
+
+  .origin-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2.5rem clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .origin-heading,
+  .origin-marks {
+    grid-column: span 2;
+  }
+
+  .origin-marks {
+    grid-auto-flow: column;
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+
+  .origin-mark {
+    padding-bottom: 0;
+  }
+
+  .origin-mark:first-child span::before,
+  .origin-mark:first-child span::after {
+    display: none;
+  }
+
+
+
+  .museum-detail {
+    grid-template-columns: minmax(12rem, 0.65fr) minmax(23rem, 1.1fr) minmax(16rem, 0.72fr);
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .collector-ledger {
+    display: block;
+  }
+
+  .ledger-stories {
+    height: auto;
+    overflow: visible;
+    grid-template-rows: none;
+  }
+
+  .ledger-intro {
+    min-height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--ink-12);
+  }
+
+  .ledger-intro h1 {
+    max-width: 12ch;
+  }
+
+  .ledger-index,
+  .ledger-cta {
+    display: none;
+  }
+
+  .origin-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .origin-heading,
+  .origin-marks {
+    grid-column: auto;
+  }
+
+  .origin-marks {
+    grid-auto-flow: row;
+  }
+
+  .artworks-cinema-copy {
+    width: min(34rem, calc(100vw - 2 * var(--gutter)));
+    top: 23%;
+  }
+
+
+
+  .museum-detail {
+    padding-top: 2rem;
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.7fr);
+    grid-template-rows: auto auto auto;
+  }
+
+  .museum-title {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+
+  .museum-back {
+    grid-column: 1 / -1;
+    margin-bottom: 1.5rem;
+  }
+
+  .museum-title h1 {
+    margin-top: 0.75rem;
+  }
+
+  .museum-title {
+    transform: none;
+  }
+
+  .museum-title-rule {
+    display: none;
+  }
+
+  .museum-story {
+    padding-left: 1.5rem;
+  }
+
+  .museum-pager {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 620px) {
+  .ledger-intro {
+    padding: 3rem var(--gutter);
+  }
+
+  .ledger-row {
+    grid-template-columns: 4rem minmax(0, 1fr);
+    grid-template-areas: 'number quote' 'art art';
+  }
+
+  .ledger-number {
+    grid-area: number;
+    align-self: stretch;
+    min-height: 0;
+    font-size: 2.2rem;
+  }
+
+  .ledger-quote {
+    grid-area: quote;
+    padding: 2rem 1.25rem;
+  }
+
+  .ledger-quote blockquote {
+    font-size: 1.45rem;
+  }
+
+  .ledger-art {
+    grid-area: art;
+    height: 15rem;
+  }
+
+  .origin-hero {
+    aspect-ratio: 4 / 3;
+    max-height: 25rem;
+  }
+
+  .origin-layout {
+    padding-block: 3.5rem;
+  }
+
+  .artworks-cinema {
+    min-height: 50rem;
+  }
+
+  .artworks-cinema-image {
+    object-position: 64% center;
+  }
+
+  .artworks-cinema-shade {
+    background: linear-gradient(90deg, rgba(7, 13, 22, 0.95), rgba(7, 13, 22, 0.3));
+  }
+
+  .artworks-cinema-copy {
+    top: 19%;
+  }
+
+  .artworks-cinema-copy h1 {
+    font-size: clamp(3.5rem, 17vw, 5rem);
+  }
+
+  .artworks-cinema-copy > p:not(.eyebrow) {
+    font-size: 1.15rem;
+    max-width: 28ch;
+  }
+
+
+  .museum-detail {
+    display: block;
+    padding-inline: var(--gutter);
+  }
+
+  .museum-title {
+    display: block;
+  }
+
+  .museum-art {
+    margin-block: 2rem 3rem;
+    height: auto;
+    overflow: visible;
+  }
+
+  .museum-art img {
+    max-height: none !important;
+    width: 100% !important;
+    transform: none;
+  }
+
+  .museum-story {
+    padding-left: 0;
+    padding-top: 2rem;
+    border-left: 0;
+    border-top: 1px solid var(--ink-12);
+  }
+
+  .museum-pager {
+    margin-top: 3rem;
+    min-height: 7rem;
+  }
+
+  .museum-pager > span {
+    display: none;
+  }
+}
+
+/* Full-bleed hero pages: header floats over the artwork until you scroll */
+body:has(.artworks-cinema) .header,
+body:has(.origin-story) .header,
+body:has(.museum-detail) .header {
+  background: transparent;
+  backdrop-filter: none;
+}
+
+body:has(.artworks-cinema) .header::before,
+body:has(.origin-story) .header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(7, 13, 22, 0.55), rgba(7, 13, 22, 0));
+  opacity: 1;
+  transition: opacity 0.4s var(--ease);
+  pointer-events: none;
+}
+
+body:has(.artworks-cinema) .header[data-scrolled='true'],
+body:has(.origin-story) .header[data-scrolled='true'],
+body:has(.museum-detail) .header[data-scrolled='true'] {
+  background: var(--paper-70);
+  backdrop-filter: blur(14px);
+}
+
+body:has(.artworks-cinema) .header[data-scrolled='true']::before,
+body:has(.origin-story) .header[data-scrolled='true']::before {
+  opacity: 0;
 }

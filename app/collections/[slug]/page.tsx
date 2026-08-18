@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import PageHead from '@/components/PageHead';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { collections, collectionById } from '@/lib/collections';
@@ -32,26 +33,23 @@ export default async function CollectionPage({ params }: Props) {
 
   return (
     <>
-      <section className="wrap pagehead">
-        <p className="eyebrow">
+      <PageHead
+        eyebrow={
           <Link href="/collections" style={{ color: 'inherit' }}>
             Collections
-          </Link>{' '}
-          · {collection.years}
-        </p>
-        <h1>
-          {collection.title}
-        </h1>
-        <p className="script" style={{ fontSize: 'var(--step-2)', marginTop: '0.5rem' }}>
-          {collection.script}
-        </p>
-        <div className="prose" style={{ marginTop: '2rem' }}>
+          </Link>
+        }
+        meta={<>{collection.years} · {works.length} works</>}
+        title={<>{collection.title}</>}
+        lede={collection.script}
+      >
+        <div className="prose masthead-note">
           <p>{collection.statement}</p>
         </div>
-        <div style={{ marginTop: '2.5rem', maxWidth: 220 }}>
+        <div className="masthead-pulse">
           <Pulse />
         </div>
-      </section>
+      </PageHead>
 
       <section className="wrap" style={{ paddingBottom: 'var(--section)' }}>
         <div className="grid reveal" data-reveal="stagger">

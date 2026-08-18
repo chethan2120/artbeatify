@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import PageHead from '@/components/PageHead';
+import { EMAIL, whatsappUrl } from '@/lib/site';
 import Link from 'next/link';
 import ContactForm from '@/components/ContactForm';
 import Newsletter from '@/components/Newsletter';
@@ -12,19 +14,20 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <section className="wrap pagehead">
-        <p className="eyebrow">Contact</p>
-        <h1>
-          Say <span className="script">hello.</span>
-        </h1>
-        <p className="lede">
-          For available paintings, shipping questions, exhibitions and press. For new work, the{' '}
-          <Link href="/commissions" className="script" style={{ textDecoration: 'none' }}>
-            commission page
-          </Link>{' '}
-          asks the right questions.
-        </p>
-      </section>
+      <PageHead
+        eyebrow="Contact"
+        meta="Replies in 2–3 days"
+        title={<>Say <span className="script">hello.</span></>}
+        lede={
+          <>
+            For available paintings, shipping questions, exhibitions and press. For new work, the{' '}
+            <Link href="/commissions" className="script" style={{ textDecoration: 'none' }}>
+              commission page
+            </Link>{' '}
+            asks the right questions.
+          </>
+        }
+      />
 
       <section className="wrap split" style={{ paddingBottom: 'var(--section)', alignItems: 'start' }}>
         <div className="prose">
@@ -32,13 +35,17 @@ export default function ContactPage() {
             <div>
               <dt>Email</dt>
               <dd>
-                <a href="mailto:hello@artbeatify.com">hello@artbeatify.com</a>
+                <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
               </dd>
             </div>
             <div>
               <dt>WhatsApp</dt>
               <dd>
-                <a href="https://wa.me/910000000000" target="_blank" rel="noreferrer">
+                <a
+                  href={whatsappUrl('Hi Manamita! I found your paintings on artbeatify.com.')}
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   Message the studio
                 </a>
               </dd>

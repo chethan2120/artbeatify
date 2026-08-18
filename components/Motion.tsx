@@ -67,6 +67,25 @@ export default function Motion() {
               );
           }
 
+          // Selected works: pin the section and pull the rail sideways with
+          // the scrollbar. Narrow screens keep the native snap-scroller (CSS).
+          const rail = document.querySelector<HTMLElement>('[data-track-rail]');
+          if (rail && window.matchMedia('(min-width: 901px)').matches) {
+            const distance = () => rail.scrollWidth - window.innerWidth + 32;
+            gsap.to(rail, {
+              x: () => -distance(),
+              ease: 'none',
+              scrollTrigger: {
+                trigger: rail.parentElement,
+                start: 'top top',
+                end: () => `+=${distance()}`,
+                pin: true,
+                scrub: 1,
+                invalidateOnRefresh: true,
+              },
+            });
+          }
+
           gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
             const kind = el.dataset.reveal || 'text';
             const from =
@@ -131,8 +150,8 @@ export default function Motion() {
 
     ScrollTrigger.refresh();
     return () => {
-      ScrollSmoother.get()?.kill();
       ctx.revert();
+      ScrollSmoother.get()?.kill();
     };
   }, [pathname]);
 

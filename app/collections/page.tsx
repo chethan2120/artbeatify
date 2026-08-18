@@ -1,7 +1,8 @@
 import Image from 'next/image';
+import PageHead from '@/components/PageHead';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { categories, byCategory } from '@/lib/collections';
+import { categories, byCategory, collections } from '@/lib/collections';
 import Newsletter from '@/components/Newsletter';
 
 export const metadata: Metadata = {
@@ -14,16 +15,17 @@ export const metadata: Metadata = {
 export default function CollectionsPage() {
   return (
     <>
-      <section className="wrap pagehead">
-        <p className="eyebrow">Collections</p>
-        <h1>
-          Ways of <span className="script">looking.</span>
-        </h1>
-        <p className="lede">
-          Original paintings in oil and acrylic, a fanart collection made purely for the love of the
+      <PageHead
+        eyebrow="Collections"
+        meta={<>{collections.length} bodies of work</>}
+        title={<>Ways of <span className="script">looking.</span></>}
+        lede={
+          <>
+            Original paintings in oil and acrylic, a fanart collection made purely for the love of the
           stories behind it, and commissioned and book cover work as it is finished.
-        </p>
-      </section>
+          </>
+        }
+      />
 
       {categories.map((cat) => (
         <section

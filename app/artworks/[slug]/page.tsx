@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { artworks, bySlug, byCollection } from '@/lib/artworks';
+import { artworks, bySlug, byCollection, enquiryUrl } from '@/lib/artworks';
 import { collectionById } from '@/lib/collections';
 import ArtworkCard from '@/components/ArtworkCard';
 
@@ -35,17 +35,28 @@ export default async function ArtworkPage({ params }: Props) {
 
   const collection = collectionById(art.collection)!;
   const siblings = byCollection(art.collection).filter((a) => a.slug !== art.slug).slice(0, 3);
+  const artworkIndex = artworks.findIndex((item) => item.slug === art.slug);
+  const previous = artworks[(artworkIndex - 1 + artworks.length) % artworks.length];
+  const next = artworks[(artworkIndex + 1) % artworks.length];
+  const sequence = String(artworkIndex + 1).padStart(2, '0');
 
   return (
     <>
-      <section className="wrap" style={{ paddingBlock: 'clamp(2rem, 5vw, 4rem)' }}>
-        <Link className="link" href="/artworks">
-          ← All artworks
-        </Link>
-      </section>
+      <section className="museum-detail" aria-labelledby="artwork-title">
+        <header className="museum-title">
+          <Link className="museum-back" href="/artworks">All artworks</Link>
+          <p>Work {sequence} / {String(artworks.length).padStart(2, '0')}</p>
+          <h1 id="artwork-title">{art.title}</h1>
+          <div className="museum-title-rule" aria-hidden="true">
+            <span />
+            <svg viewBox="0 0 40 22" width="30" focusable="false">
+              <path d="M20 21c0-7 3-12 8-15-1 6-3 10-8 15Zm0 0c0-7-3-12-8-15 1 6 3 10 8 15Zm0 0c2-6 6-9 12-10-3 5-7 8-12 10Zm0 0c-2-6-6-9-12-10 3 5 7 8 12 10Zm0 0c0-8 0-14 0-19 0 5 0 11 0 19Z" />
+            </svg>
+            <span />
+          </div>
+        </header>
 
-      <section className="wrap detail" style={{ paddingBottom: 'var(--section)' }}>
-        <div className="reveal" data-reveal="image">
+        <div className="museum-art reveal" data-reveal="image">
           <Image
             src={art.file}
             alt={[art.title, art.medium, art.size].filter(Boolean).join(' — ')}
@@ -53,60 +64,44 @@ export default async function ArtworkPage({ params }: Props) {
             height={1400}
             priority
             sizes="(max-width: 900px) 100vw, 60vw"
-            style={{ width: 'auto', height: 'auto', maxWidth: '100%', maxHeight: '82vh' }}
+            style={{ width: 'auto', height: 'auto', maxWidth: '100%', maxHeight: '70vh' }}
           />
         </div>
 
-        <div className="detail-side">
-          <p className="eyebrow">
-            <Link href={`/collections/${collection.id}`} style={{ color: 'inherit' }}>
-              {collection.title}
-            </Link>
-          </p>
-          <h1 className="script" style={{ fontSize: 'var(--step-3)', lineHeight: 1.05 }}>
-            {art.title}
-          </h1>
-          {art.note && (
-            <p className="prose" style={{ marginTop: '1.5rem' }}>
-              {art.note}
-            </p>
-          )}
+        <aside className="museum-story">
+          <p className="museum-story-label">The story</p>
+          {art.note ? <p>{art.note}</p> : <p>{art.title} belongs to Manamita’s ongoing exploration of memory, feeling and the quiet detail held inside a painted surface.</p>}
 
-          <dl className="spec">
-            <div>
-              <dt>Year</dt>
-              <dd>{art.year}</dd>
-            </div>
-            {art.medium && (
-              <div>
-                <dt>Medium</dt>
-                <dd>{art.medium}</dd>
-              </div>
-            )}
-            {art.size && (
-              <div>
-                <dt>Size</dt>
-                <dd>{art.size}</dd>
-              </div>
-            )}
-            <div>
-              <dt>Status</dt>
-              <dd className={art.status === 'sold' ? 'tag-sold' : undefined}>
-                {statusCopy[art.status]}
-              </dd>
-            </div>
+          <dl className="museum-spec">
+            <div><dt>Year</dt><dd>{art.year}</dd></div>
+            {art.medium && <div><dt>Medium</dt><dd>{art.medium}</dd></div>}
+            {art.size && <div><dt>Dimensions</dt><dd>{art.size}</dd></div>}
+            <div><dt>Status</dt><dd className={art.status === 'sold' ? 'tag-sold' : undefined}>{statusCopy[art.status]}</dd></div>
           </dl>
 
-          <p style={{ marginTop: '2.5rem' }}>
-            <Link className="btn" href={art.status === 'available' ? '/contact' : '/commissions'}>
-              {art.status === 'available' ? 'Enquire about this painting' : 'Commission something like it'}
+          <a className="museum-enquire" href={enquiryUrl(art)} target="_blank" rel="noreferrer">
+            {art.status === 'available' ? 'Enquire about this artwork' : 'Ask about something similar'} <span aria-hidden="true">→</span>
+          </a>
+          <p className="museum-collection">
+            <Link href={`/collections/${collection.id}`} style={{ color: 'inherit' }}>
+              From {collection.title}
             </Link>
           </p>
-          <p className="prose" style={{ marginTop: '1.25rem', fontSize: 'var(--step--1)' }}>
-            Unframed, shipped rolled or stretched depending on size. Worldwide delivery quoted per
-            destination.
-          </p>
-        </div>
+        </aside>
+
+        <nav className="museum-pager" aria-label="Artwork navigation">
+          <Link href={`/artworks/${previous.slug}`}>
+            <i aria-hidden="true">←</i>
+            <em><span>Previous</span><b>{previous.title}</b></em>
+          </Link>
+          <span className="museum-pager-count">
+            {sequence}<i aria-hidden="true">/</i>{String(artworks.length).padStart(2, '0')}
+          </span>
+          <Link href={`/artworks/${next.slug}`}>
+            <em><span>Next</span><b>{next.title}</b></em>
+            <i aria-hidden="true">→</i>
+          </Link>
+        </nav>
       </section>
 
       <section className="section" style={{ paddingTop: 0 }} aria-labelledby="more">

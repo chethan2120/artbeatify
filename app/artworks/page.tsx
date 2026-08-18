@@ -13,20 +13,7 @@ export const metadata: Metadata = {
 export default function ArtworksPage() {
   return (
     <>
-      <section className="wrap pagehead">
-        <p className="eyebrow">Artworks</p>
-        <h1>
-          Every painting, <span className="script">in one room.</span>
-        </h1>
-        <p className="lede">
-          Every original and every piece of fanart in one place. Sold works stay here — they are part of
-          the story, and they show what a commission can become.
-        </p>
-      </section>
-
-      <section className="wrap" style={{ paddingBottom: 'var(--section)' }}>
-        <ArtworkGrid artworks={artworks} />
-      </section>
+      <ArtworkGrid artworks={artworks} cinematic />
 
       <Newsletter />
     </>

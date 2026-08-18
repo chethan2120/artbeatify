@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Wordmark from './Wordmark';
+import { EMAIL, whatsappUrl } from '@/lib/site';
 
 export default function Footer() {
   return (
@@ -26,8 +27,8 @@ export default function Footer() {
             <a href="https://instagram.com/" rel="me noreferrer" target="_blank">
               Instagram
             </a>
-            <a href="mailto:hello@artbeatify.com">hello@artbeatify.com</a>
-            <a href="https://wa.me/910000000000" rel="noreferrer" target="_blank">
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <a href={whatsappUrl('Hi Manamita! I found your paintings on artbeatify.com.')} rel="noreferrer" target="_blank">
               WhatsApp
             </a>
           </nav>

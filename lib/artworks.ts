@@ -1,3 +1,5 @@
+import { inr, whatsappUrl } from '@/lib/site';
+
 export type Orientation = 'portrait' | 'landscape' | 'square';
 
 export type Artwork = {
@@ -12,6 +14,8 @@ export type Artwork = {
   medium: string;
   size: string;
   status: 'available' | 'reserved' | 'sold';
+  /** Asking price in INR. Placeholder figures — Manamita confirms on WhatsApp. */
+  price: number;
   note: string;
 };
 
@@ -33,6 +37,26 @@ const ratios: Record<string, number> = {
   'universe': 0.8311
 };
 
+/* Placeholder prices, roughly scaled by size and medium so the numbers read
+   sensibly. Replace with the artist's real figures before launch. */
+const prices: Record<string, number> = {
+  'acceptance': 12000,
+  'shanti-shakti': 26000,
+  'phoenixs-tear': 18000,
+  'beneath-the-promises': 32000,
+  'paint': 16000,
+  'one-more-dance': 19000,
+  'universe': 12000,
+  'event-of-ghadeer': 48000,
+  'fanart-01': 6500,
+  'fanart-02': 6500,
+  'fanart-03': 7500,
+  'fanart-04': 6500,
+  'fanart-05': 6500,
+  'fanart-06': 7000,
+  'fanart-07': 7000,
+};
+
 const w = (
   collection: string,
   slug: string,
@@ -50,6 +74,7 @@ const w = (
   file: `/art/${collection}/${slug}.jpg`,
   orientation,
   ratio: ratios[slug],
+  price: prices[slug],
   year,
   medium,
   size,
@@ -87,3 +112,10 @@ export const featured = () =>
   ['acceptance', 'shanti-shakti', 'phoenixs-tear', 'beneath-the-promises', 'paint', 'universe']
     .map((s) => bySlug(s)!)
     .filter(Boolean);
+
+/** Pre-typed WhatsApp enquiry for one painting. */
+export const enquiryUrl = (a: Artwork) =>
+  whatsappUrl(
+    `Hi Manamita! I'm interested in "${a.title}"${a.size ? ` (${a.size})` : ''} — ${inr(a.price)}. Is it still available?
+https://artbeatify.com/artworks/${a.slug}/`,
+  );

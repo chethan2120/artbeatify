@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Artwork } from '@/lib/artworks';
+import { inr } from '@/lib/site';
 
 const statusLabel = { available: '', reserved: 'Reserved', sold: 'Sold' } as const;
 
@@ -22,6 +23,7 @@ export default function ArtworkCard({ art, priority }: { art: Artwork; priority?
         <span className={`card-sub${art.status === 'sold' ? ' tag-sold' : ''}`}>
           {label || art.size}
         </span>
+        {art.status !== 'sold' && <span className="card-price">{inr(art.price)}</span>}
       </div>
     </Link>
   );

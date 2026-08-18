@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import PageHead from '@/components/PageHead';
 import Image from 'next/image';
 import CommissionForm from '@/components/CommissionForm';
 import Newsletter from '@/components/Newsletter';
@@ -16,16 +17,17 @@ const reference = '/decor/commission.webp';
 export default function CommissionsPage() {
   return (
     <>
-      <section className="wrap pagehead">
-        <p className="eyebrow">Commissions</p>
-        <h1>
-          Tell me what you <span className="script">want painted.</span>
-        </h1>
-        <p className="lede">
-          A few sentences is enough. Manamita reads every message herself and writes back to talk
+      <PageHead
+        eyebrow="Commissions"
+        meta="Replies in 2–3 days"
+        title={<>Tell me what you <span className="script">want painted.</span></>}
+        lede={
+          <>
+            A few sentences is enough. Manamita reads every message herself and writes back to talk
           through size, medium, timing and price.
-        </p>
-      </section>
+          </>
+        }
+      />
 
       <section className="wrap split" style={{ paddingBottom: 'var(--section)', alignItems: 'start' }}>
         <div className="reveal" data-reveal>
