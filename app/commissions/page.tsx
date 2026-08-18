@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { bySlug } from '@/lib/artworks';
 import CommissionForm from '@/components/CommissionForm';
 import Newsletter from '@/components/Newsletter';
 import Pulse from '@/components/Pulse';
@@ -11,7 +10,7 @@ export const metadata: Metadata = {
     'Commission an original painting from Manamita Datta. Describe the work in a few sentences — she replies personally.',
 };
 
-const reference = bySlug('courtyard-before-rain')!;
+const reference = '/decor/commission.webp';
 
 export default function CommissionsPage() {
   return (
@@ -31,7 +30,7 @@ export default function CommissionsPage() {
         <div className="reveal" data-reveal>
           <figure className="figure figure--portrait" style={{ margin: 0 }}>
             <Image
-              src={reference.file}
+              src={reference}
               alt="Courtyard Before Rain — a commission that began as one sentence"
               width={900}
               height={1200}

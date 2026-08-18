@@ -18,8 +18,8 @@ export default function ArtworksPage() {
           Every painting, <span className="script">in one room.</span>
         </h1>
         <p className="lede">
-          Thirty-six originals across six collections. Sold works stay here — they are part of the
-          story, and they show what a commission can become.
+          Every original and every piece of fanart in one place. Sold works stay here — they are part of
+          the story, and they show what a commission can become.
         </p>
       </section>
 

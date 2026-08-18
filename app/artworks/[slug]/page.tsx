@@ -47,12 +47,12 @@ export default async function ArtworkPage({ params }: Props) {
         <div className="reveal" data-reveal="image">
           <Image
             src={art.file}
-            alt={`${art.title} — ${art.medium}, ${art.size}`}
-            width={1400}
+            alt={[art.title, art.medium, art.size].filter(Boolean).join(' — ')}
+            width={Math.round(1400 * art.ratio)}
             height={1400}
             priority
             sizes="(max-width: 900px) 100vw, 60vw"
-            style={{ width: '100%', height: 'auto' }}
+            style={{ width: 'auto', height: 'auto', maxWidth: '100%', maxHeight: '82vh' }}
           />
         </div>
 
@@ -65,23 +65,29 @@ export default async function ArtworkPage({ params }: Props) {
           <h1 className="script" style={{ fontSize: 'var(--step-3)', lineHeight: 1.05 }}>
             {art.title}
           </h1>
-          <p className="prose" style={{ marginTop: '1.5rem' }}>
-            {art.note}
-          </p>
+          {art.note && (
+            <p className="prose" style={{ marginTop: '1.5rem' }}>
+              {art.note}
+            </p>
+          )}
 
           <dl className="spec">
             <div>
               <dt>Year</dt>
               <dd>{art.year}</dd>
             </div>
-            <div>
-              <dt>Medium</dt>
-              <dd>{art.medium}</dd>
-            </div>
-            <div>
-              <dt>Size</dt>
-              <dd>{art.size}</dd>
-            </div>
+            {art.medium && (
+              <div>
+                <dt>Medium</dt>
+                <dd>{art.medium}</dd>
+              </div>
+            )}
+            {art.size && (
+              <div>
+                <dt>Size</dt>
+                <dd>{art.size}</dd>
+              </div>
+            )}
             <div>
               <dt>Status</dt>
               <dd className={art.status === 'sold' ? 'tag-sold' : undefined}>

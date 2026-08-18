@@ -1,13 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { featured, bySlug } from '@/lib/artworks';
+import { featured } from '@/lib/artworks';
 import { collections } from '@/lib/collections';
 import ArtworkCard from '@/components/ArtworkCard';
 import Testimonials from '@/components/Testimonials';
 import Newsletter from '@/components/Newsletter';
 
-const hero = bySlug('midnight-river')!;
-const portrait = bySlug('reading-by-the-window')!;
+const hero = '/decor/hero.webp';
+const portrait = '/decor/portrait-home.webp';
 
 export default function Home() {
   return (
@@ -15,7 +15,7 @@ export default function Home() {
       {/* Hero */}
       <section className="hero" data-hero aria-label="Introduction">
         <div className="hero-media">
-          <Image src={hero.file} alt="" fill priority sizes="100vw" />
+          <Image src={hero} alt="" fill priority sizes="100vw" />
         </div>
         <div className="wrap hero-body">
           <h1>
@@ -38,9 +38,7 @@ export default function Home() {
             </Link>
           </p>
         </div>
-        <p className="hero-caption">
-          {hero.title} — {hero.medium}, {hero.size}
-        </p>
+        <p className="hero-caption">Oil and acrylic on canvas — from the studio</p>
       </section>
 
       {/* Featured collection */}
@@ -60,7 +58,7 @@ export default function Home() {
               Featured <span className="script">collection</span>
             </h2>
             <Link className="link" href="/artworks">
-              All 36 paintings
+              All paintings
             </Link>
           </div>
           <div className="grid reveal" data-reveal="stagger">
@@ -105,13 +103,13 @@ export default function Home() {
         <div className="wrap split">
           <figure className="figure figure--portrait reveal" data-reveal="image" style={{ margin: 0 }}>
             <Image
-              src={portrait.file}
-              alt="Painting from the Women & Inner Worlds collection"
+              src={portrait}
+              alt=""
               width={900}
               height={1200}
               sizes="(max-width: 860px) 100vw, 40vw"
             />
-            <figcaption>{portrait.title} — from Women &amp; Inner Worlds</figcaption>
+            <figcaption>From the studio</figcaption>
           </figure>
           <div>
             <p className="eyebrow reveal" data-reveal>

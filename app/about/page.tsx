@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { bySlug } from '@/lib/artworks';
 import Newsletter from '@/components/Newsletter';
 import Pulse from '@/components/Pulse';
 
@@ -11,8 +10,8 @@ export const metadata: Metadata = {
     'Manamita Datta — self-taught artist and zoology postgraduate in Kolkata, working in oil and acrylic across realism, contemporary and semi-abstract painting.',
 };
 
-const studio = bySlug('studio-table')!;
-const portrait = bySlug('in-her-own-light')!;
+const studio = '/decor/studio.webp';
+const portrait = '/decor/portrait-about.webp';
 
 export default function AboutPage() {
   return (
@@ -31,13 +30,13 @@ export default function AboutPage() {
       <section className="wrap split" style={{ paddingBottom: 'var(--section)' }}>
         <figure className="figure figure--portrait reveal" data-reveal="image" style={{ margin: 0 }}>
           <Image
-            src={portrait.file}
+            src={portrait}
             alt="In Her Own Light — mixed media on canvas"
             width={1000}
             height={1000}
             sizes="(max-width: 860px) 100vw, 40vw"
           />
-          <figcaption>{portrait.title}, 2025</figcaption>
+          <figcaption>In the studio</figcaption>
         </figure>
 
         <div className="prose reveal" data-reveal>
@@ -63,7 +62,7 @@ export default function AboutPage() {
         <div className="wrap">
           <figure className="figure figure--wide reveal" data-reveal="image" style={{ margin: 0 }}>
             <Image
-              src={studio.file}
+              src={studio}
               alt="Studio Table — brushes, pigments and gathered leaves"
               width={1600}
               height={1000}

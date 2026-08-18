@@ -19,8 +19,8 @@ export default function CollectionsPage() {
           Ways of <span className="script">looking.</span>
         </h1>
         <p className="lede">
-          Original works, commissioned works and book cover art. Each collection began as a season, a
-          street or a state of mind, and stayed open until it had six paintings to say.
+          Original paintings in oil and acrylic, a fanart collection made purely for the love of the
+          stories behind it, and commissioned and book cover work as it is finished.
         </p>
       </section>
 
@@ -39,6 +39,11 @@ export default function CollectionsPage() {
           >
             {cat.title}
           </h2>
+          {byCategory(cat.id).length === 0 && (
+            <p className="prose reveal" data-reveal style={{ color: 'var(--ink-40)' }}>
+              Nothing here yet — new work is added as it is finished.
+            </p>
+          )}
           <div className="coll reveal" data-reveal="stagger">
             {byCategory(cat.id).map((c) => (
               <Link key={c.id} href={`/collections/${c.id}`} className="coll-card">
