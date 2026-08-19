@@ -7,8 +7,14 @@ import Newsletter from '@/components/Newsletter';
 import Pulse from '@/components/Pulse';
 import { whatsappUrl } from '@/lib/site';
 
+/* Art-directed, not just resized: the hero is a wide crop on desktop and a tall
+   one on phones, and the portrait figure is cropped 4/5 on desktop but 3/2 on
+   mobile (see .figure--portrait). next/image can't switch sources by viewport,
+   so these two use <picture>; both files are already sized webp. */
 const hero = '/decor/hero.webp';
+const heroMobile = '/decor/hero-mobile.webp';
 const portrait = '/decor/portrait-home.webp';
+const portraitMobile = '/decor/portrait-home-mobile.webp';
 
 export default function Home() {
   return (
@@ -16,7 +22,10 @@ export default function Home() {
       {/* Hero */}
       <section className="hero" data-hero aria-label="Introduction">
         <div className="hero-media">
-          <Image src={hero} alt="" fill priority sizes="100vw" />
+          <picture>
+            <source media="(max-width: 860px)" srcSet={heroMobile} />
+            <img src={hero} alt="" fetchPriority="high" decoding="async" />
+          </picture>
         </div>
         <div className="wrap hero-body">
           <h1>
@@ -125,14 +134,18 @@ export default function Home() {
       <section className="section" style={{ paddingTop: 0 }} aria-labelledby="about-home">
         <div className="wrap split">
           <figure className="figure figure--portrait reveal" data-reveal="image" style={{ margin: 0 }}>
-            <Image
-              src={portrait}
-              alt="Manamita Datta on her balcony in Kolkata"
-              width={900}
-              height={1200}
-              sizes="(max-width: 860px) 100vw, 40vw"
-              data-parallax
-            />
+            <picture>
+              <source media="(max-width: 860px)" srcSet={portraitMobile} />
+              <img
+                src={portrait}
+                alt="Manamita Datta on her balcony in Kolkata"
+                width={900}
+                height={1200}
+                loading="lazy"
+                decoding="async"
+                data-parallax
+              />
+            </picture>
           </figure>
           <div>
             <p className="eyebrow reveal" data-reveal>

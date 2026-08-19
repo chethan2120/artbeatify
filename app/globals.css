@@ -421,7 +421,9 @@ p {
   z-index: 0;
 }
 
+.hero-media picture,
 .hero-media img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -648,6 +650,10 @@ p {
 
 /* Figures are cropped to a fixed shape so a tall canvas can never tower over
    the column beside it. The painting's own page shows it uncropped. */
+.figure picture {
+  display: block;
+}
+
 .figure img {
   width: 100%;
   height: auto;
@@ -1376,6 +1382,9 @@ p {
   .track-rail {
     width: auto;
     overflow-x: auto;
+    touch-action: pan-x;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
     scroll-snap-type: x mandatory;
     scroll-padding-left: var(--gutter);
     padding-bottom: 1rem;
@@ -1828,6 +1837,14 @@ p {
 .about-chapters .split > :first-child {
   position: sticky;
   top: calc(var(--header-h) + 3rem);
+}
+
+/* One column: the heading sits above the prose, so sticking it just parks it
+   on top of the paragraphs it introduces. */
+@media (max-width: 860px) {
+  .about-chapters .split > :first-child {
+    position: static;
+  }
 }
 
 .about-chapters .split h2 {
@@ -2346,7 +2363,10 @@ p {
   }
 
   .artworks-cinema-copy {
-    top: 19%;
+    /* transform:translateY(-50%) from the base rule would drag the block back
+       up under the fixed header, clipping the first line. */
+    top: calc(var(--header-h) + 1.5rem);
+    transform: none;
   }
 
   .artworks-cinema-copy h1 {
