@@ -31,7 +31,10 @@ export default function FeaturedTrack() {
           {works.map((art, i) => (
             <Link key={art.slug} href={`/artworks/${art.slug}`} className="track-item">
               <span className="track-index">{String(i + 1).padStart(2, '0')}</span>
-              <div className="track-frame" style={{ aspectRatio: art.ratio }}>
+              <div
+                className="track-frame"
+                style={{ aspectRatio: art.ratio, '--ratio': art.ratio } as React.CSSProperties}
+              >
                 <Image
                   src={art.file}
                   alt={art.medium ? `${art.title} — ${art.medium}` : art.title}
@@ -43,7 +46,7 @@ export default function FeaturedTrack() {
                 <h3>{art.title}</h3>
                 <p>
                   {[art.medium, art.size].filter(Boolean).join(' · ') || 'Fanart'}
-                  <span>{inr(art.price)}</span>
+                  {art.price !== undefined && <span>{inr(art.price)}</span>}
                 </p>
               </div>
             </Link>

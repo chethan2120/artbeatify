@@ -19,7 +19,7 @@ export default function AboutPage() {
         <figure className="origin-hero reveal" data-reveal="image">
           <Image
             src={studio}
-            alt="Paintbrushes, studies and leaves on Manamita Datta's studio table"
+            alt="A painted overhead view of Manamita Datta’s studio table — books, palette, tubes and a study in progress"
             fill
             priority
             sizes="100vw"

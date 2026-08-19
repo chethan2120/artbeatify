@@ -261,7 +261,7 @@ p {
   background: var(--paper-70);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid transparent;
-  transition: border-color 0.4s var(--ease);
+  transition: background 0.4s var(--ease), border-color 0.4s var(--ease);
 }
 
 .header[data-scrolled='true'] {
@@ -407,7 +407,9 @@ p {
 
 .hero {
   position: relative;
-  min-height: calc(100svh - var(--header-h));
+  /* Slide under the fixed header so the painting reads through it, like /artworks. */
+  margin-top: calc(-1 * var(--header-h));
+  min-height: 100svh;
   display: grid;
   align-items: end;
   overflow: hidden;
@@ -476,26 +478,28 @@ p {
 /* ---------- gallery grid ---------- */
 
 .grid {
-  columns: 3;
-  column-gap: clamp(1.5rem, 3.5vw, 3.5rem);
+  /* Grid, not multi-column: columns fill top-to-bottom, and the order the
+     paintings are listed in has to read left-to-right. */
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: start;
+  gap: clamp(1.5rem, 3.5vw, 3.5rem);
 }
 
 .card {
   text-decoration: none;
   display: block;
-  break-inside: avoid;
-  margin-bottom: clamp(1.5rem, 3.5vw, 3.5rem);
 }
 
 @media (max-width: 1000px) {
   .grid {
-    columns: 2;
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 620px) {
   .grid {
-    columns: 1;
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1510,8 +1514,11 @@ p {
     width: auto;
   }
 
+  /* Height drives the width, so a landscape painting would otherwise run twice
+     as wide as its portrait neighbours. The third term caps that width at the
+     same 26rem, trading height instead of cropping the painting. */
   .track-frame {
-    height: min(52vh, 30rem);
+    height: min(52vh, 30rem, calc(26rem / var(--ratio)));
     width: auto;
   }
 
@@ -2391,6 +2398,7 @@ p {
 }
 
 /* Full-bleed hero pages: header floats over the artwork until you scroll */
+body:has(.hero) .header,
 body:has(.artworks-cinema) .header,
 body:has(.origin-story) .header,
 body:has(.museum-detail) .header {
@@ -2398,6 +2406,7 @@ body:has(.museum-detail) .header {
   backdrop-filter: none;
 }
 
+body:has(.hero) .header::before,
 body:has(.artworks-cinema) .header::before,
 body:has(.origin-story) .header::before {
   content: '';
@@ -2410,6 +2419,7 @@ body:has(.origin-story) .header::before {
   pointer-events: none;
 }
 
+body:has(.hero) .header[data-scrolled='true'],
 body:has(.artworks-cinema) .header[data-scrolled='true'],
 body:has(.origin-story) .header[data-scrolled='true'],
 body:has(.museum-detail) .header[data-scrolled='true'] {
@@ -2417,6 +2427,7 @@ body:has(.museum-detail) .header[data-scrolled='true'] {
   backdrop-filter: blur(14px);
 }
 
+body:has(.hero) .header[data-scrolled='true']::before,
 body:has(.artworks-cinema) .header[data-scrolled='true']::before,
 body:has(.origin-story) .header[data-scrolled='true']::before {
   opacity: 0;

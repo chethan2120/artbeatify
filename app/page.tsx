@@ -5,6 +5,7 @@ import FeaturedTrack from '@/components/FeaturedTrack';
 import Testimonials from '@/components/Testimonials';
 import Newsletter from '@/components/Newsletter';
 import Pulse from '@/components/Pulse';
+import { whatsappUrl } from '@/lib/site';
 
 const hero = '/decor/hero.webp';
 const portrait = '/decor/portrait-home.webp';
@@ -40,6 +41,51 @@ export default function Home() {
         </div>
       </section>
 
+
+      {/* Prints — the affordable way in, sitting right under the hero's Shop now */}
+      <section className="section prints" aria-labelledby="prints-home">
+        <div className="wrap split">
+          <div>
+            <p className="eyebrow reveal" data-reveal>
+              Prints
+            </p>
+            <h2 id="prints-home" className="reveal" data-reveal>
+              Shop art <span className="script">prints.</span>
+            </h2>
+            <p className="prose reveal" data-reveal style={{ marginTop: '1.5rem' }}>
+              Most of the originals can also be had as a print — giclée on archival cotton paper,
+              signed by Manamita, in whatever size suits your wall. Tell her which painting you
+              want and how big, and she will come back with sizes, paper and price.
+            </p>
+            <p style={{ marginTop: '2.5rem' }}>
+              <a
+                className="btn"
+                href={whatsappUrl(
+                  'Hi Manamita! I’d like a print. Which paintings are available as prints, and what sizes and prices do you offer?',
+                )}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Ask about prints
+              </a>
+            </p>
+          </div>
+          <ol className="steps reveal" data-reveal="stagger">
+            <li>
+              <span>01</span> Pick the painting from Artworks.
+            </li>
+            <li>
+              <span>02</span> Say how large you want it.
+            </li>
+            <li>
+              <span>03</span> She quotes paper, size and price.
+            </li>
+            <li>
+              <span>04</span> Signed, packed flat and posted.
+            </li>
+          </ol>
+        </div>
+      </section>
 
       {/* Selected works — pinned horizontal rail on desktop */}
       <FeaturedTrack />
@@ -81,7 +127,7 @@ export default function Home() {
           <figure className="figure figure--portrait reveal" data-reveal="image" style={{ margin: 0 }}>
             <Image
               src={portrait}
-              alt="Manamita Datta in her Kolkata studio"
+              alt="Manamita Datta on her balcony in Kolkata"
               width={900}
               height={1200}
               sizes="(max-width: 860px) 100vw, 40vw"

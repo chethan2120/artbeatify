@@ -28,6 +28,7 @@ const statusCopy = {
   available: 'Available',
   reserved: 'Reserved',
   sold: 'Sold — a similar work can be commissioned',
+  commissioned: 'Painted on commission — not for sale',
 } as const;
 
 export default async function ArtworkPage({ params }: Props) {
@@ -78,11 +79,13 @@ export default async function ArtworkPage({ params }: Props) {
             {art.medium && <div><dt>Medium</dt><dd>{art.medium}</dd></div>}
             {art.size && <div><dt>Dimensions</dt><dd>{art.size}</dd></div>}
             <div><dt>Status</dt><dd className={art.status === 'sold' ? 'tag-sold' : undefined}>{statusCopy[art.status]}</dd></div>
-            <div className="museum-price"><dt>Price</dt><dd>{inr(art.price)}</dd></div>
+            {art.price !== undefined && (
+              <div className="museum-price"><dt>Price</dt><dd>{inr(art.price)}</dd></div>
+            )}
           </dl>
 
           <div className="museum-actions">
-            {art.status === 'available' && (
+            {art.status === 'available' && art.price !== undefined && (
               <a className="btn museum-buy" href={buyUrl(art)} target="_blank" rel="noreferrer">
                 Buy now <span aria-hidden="true">→</span>
               </a>

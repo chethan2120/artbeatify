@@ -41,6 +41,17 @@ export const collections: Collection[] = [
       'Fanart made for the joy of it — portraits and scenes from stories that stayed. Looser and faster than the studio work, and usually finished in one sitting.',
     cover: '/art/fanart/fanart-01.jpg',
   },
+  {
+    id: 'commissioned',
+    category: 'commissioned',
+    title: 'Commissioned Works',
+    script: 'painted to order',
+    years: '2025',
+    blurb: 'Portraits, pets, album covers and gifts — painted from someone else’s photograph and story.',
+    statement:
+      'Work made on commission: a photograph, a memory or a favourite record handed over, and painted back as something to hang. These pieces are not for sale — they already belong to someone — but each one started as a few sentences on WhatsApp, and yours can too.',
+    cover: '/art/commissioned/event-of-ghadeer.jpg',
+  },
 ];
 
 export const byCategory = (category: CategoryId) =>

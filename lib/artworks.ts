@@ -13,14 +13,13 @@ export type Artwork = {
   year: number;
   medium: string;
   size: string;
-  status: 'available' | 'reserved' | 'sold';
-  /** Asking price in INR. Placeholder figures — Manamita confirms on WhatsApp. */
-  price: number;
+  status: 'available' | 'reserved' | 'sold' | 'commissioned';
+  /** Asking price in INR. Omitted for commissioned work, which isn't for sale. */
+  price?: number;
   note: string;
 };
 
 const ratios: Record<string, number> = {
-  'event-of-ghadeer': 1.492,
   'fanart-01': 0.7081,
   'fanart-02': 0.7081,
   'fanart-03': 1.4147,
@@ -32,13 +31,28 @@ const ratios: Record<string, number> = {
   'beneath-the-promises': 0.7913,
   'one-more-dance': 0.7456,
   'paint': 1.345,
-  'phoenixs-tear': 0.5622,
+  'phoenixs-tear': 1.3333,
   'shanti-shakti': 0.7805,
-  'universe': 0.8311
+  'universe': 0.8311,
+  // Commissioned
+  'annapurna-base-camp': 1.2833,
+  'album-art-trio': 1.6223,
+  'kolkata-blue': 0.7848,
+  'two-of-us': 1.1667,
+  'britpops-junior': 0.7506,
+  'adam': 0.7506,
+  'long-distance': 0.7193,
+  'starry-vows': 0.8422,
+  'starry-portrait': 0.8081,
+  'paw-print-case': 0.7922,
+  'good-boy-case': 0.7317,
+  'nebula': 0.8544,
+  'event-of-ghadeer': 1.483,
 };
 
 /* Placeholder prices, roughly scaled by size and medium so the numbers read
-   sensibly. Replace with the artist's real figures before launch. */
+   sensibly. Replace with the artist's real figures before launch. Fanart and
+   commissioned work are deliberately absent — those are enquiry-only. */
 const prices: Record<string, number> = {
   'acceptance': 12000,
   'shanti-shakti': 26000,
@@ -47,14 +61,6 @@ const prices: Record<string, number> = {
   'paint': 16000,
   'one-more-dance': 19000,
   'universe': 12000,
-  'event-of-ghadeer': 48000,
-  'fanart-01': 6500,
-  'fanart-02': 6500,
-  'fanart-03': 7500,
-  'fanart-04': 6500,
-  'fanart-05': 6500,
-  'fanart-06': 7000,
-  'fanart-07': 7000,
 };
 
 const w = (
@@ -74,7 +80,7 @@ const w = (
   file: `/art/${collection}/${slug}.jpg`,
   orientation,
   ratio: ratios[slug],
-  price: prices[slug],
+  price: prices[slug],  // undefined for commissioned work
   year,
   medium,
   size,
@@ -88,13 +94,12 @@ export const artworks: Artwork[] = [
     'A quiet conversation between light and storm. Acceptance captures the moment we stop resisting what we cannot control. Dark, brooding clouds give way to a single beam of golden light, reminding us that hope does not always erase the darkness — it simply learns to exist within it. This painting reflects the calm that follows surrender, where peace is found not in perfect skies, but in embracing every passing season.'),
   w('originals', 'shanti-shakti', 'Shanti Shakti', 'portrait', 2025, 'Oil on canvas', '18 × 16 in', 'available',
     '“शान्तिशक्ति” represents the harmony of calmness and divine strength. The golden luminous face, serene gaze, and heritage-inspired detailing symbolize sacred energy, inner authority, and the philosophy that true power often resides in quiet composure and grace. This artwork of Durga is created with reference from a real photograph while preserving a traditional, ancient murti-style interpretation — the original facial structure and expression remain as a base reference, artistically transformed toward a spiritual, timeless aesthetic rather than a realistic portrait.'),
-  w('originals', 'phoenixs-tear', 'Phoenix’s Tear', 'portrait', 2025, 'Acrylic on canvas', '16 × 12 in', 'available',
+  w('originals', 'phoenixs-tear', 'Phoenix’s Tear', 'landscape', 2025, 'Acrylic on canvas', '16 × 12 in', 'available',
     'Phoenix’s Tear portrays the sacred moment inspired by Harry Potter, where the loyal phoenix sheds a tear to heal Harry — a tear born not of sorrow, but of faith and unwavering love. The painting reflects how love and faith are often intertwined with tears, both in myth and in human relationships, where vulnerability becomes strength and healing begins the moment trust is deep enough to let emotions flow.'),
   w('originals', 'beneath-the-promises', 'Beneath the Promises', 'portrait', 2025, 'Oil on canvas board', '20 × 18 in', 'available', ''),
   w('originals', 'paint', 'Paint', 'landscape', 2025, 'Acrylic on canvas', '16 × 12 in', 'available', ''),
   w('originals', 'one-more-dance', 'One More Dance', 'portrait', 2025, 'Oil on canvas', '16 × 12 in', 'available', ''),
   w('originals', 'universe', 'Universe', 'portrait', 2025, 'Oil on canvas', '12 × 10 in', 'available', ''),
-  w('originals', 'event-of-ghadeer', 'Event of Ghadeer', 'landscape', 2025, 'Oil and acrylic on canvas', '3 × 2 ft', 'available', ''),
 
   // Fanart
   w('fanart', 'fanart-01', 'Fanart I', 'portrait', 2025, '', '', 'available', ''),
@@ -104,6 +109,34 @@ export const artworks: Artwork[] = [
   w('fanart', 'fanart-05', 'Fanart V', 'portrait', 2025, '', '', 'available', ''),
   w('fanart', 'fanart-06', 'Fanart VI', 'portrait', 2025, '', '', 'available', ''),
   w('fanart', 'fanart-07', 'Fanart VII', 'portrait', 2025, '', '', 'available', ''),
+
+  // Commissioned — painted to order, not for sale
+  w('commissioned', 'event-of-ghadeer', 'Event of Ghadeer', 'landscape', 2025, 'Oil and acrylic on canvas', '3 × 2 ft', 'commissioned',
+    'Commissioned retelling of the Event of Ghadeer — two figures on a ridge at sunset, one hand raised into the light, the other held. Painted large in oil and acrylic so the wind in the cloth reads from across a room.'),
+  w('commissioned', 'annapurna-base-camp', 'Namaste, Annapurna', 'landscape', 2025, 'Acrylic on canvas', '', 'commissioned',
+    'A trek finished and painted: two friends at Annapurna Base Camp, prayer flags snapping beside the summit board. Commissioned from the couple’s own photograph.'),
+  w('commissioned', 'album-art-trio', 'Album Art Trio', 'landscape', 2025, 'Acrylic on canvas', '', 'commissioned',
+    'Three hand-painted album covers — Bullet For My Valentine, Alter Bridge and Metallica — commissioned as a set for a music collector’s wall.'),
+  w('commissioned', 'nebula', 'Nebula', 'portrait', 2025, 'Oil on canvas', '', 'commissioned',
+    'A commissioned nebula in oil — dust, gas and starlight built up in glazes until the canvas holds its own light.'),
+  w('commissioned', 'kolkata-blue', 'Kolkata Blue', 'portrait', 2025, 'Acrylic on canvas', '', 'commissioned',
+    'A portrait built into the city it belongs to: Howrah Bridge, the river, lotuses and a torn seam of yellow. Commissioned as a gift.'),
+  w('commissioned', 'two-of-us', 'Two of Us', 'landscape', 2025, 'Acrylic on canvas', '', 'commissioned',
+    'A miniature double portrait on a hand-sized canvas, delivered on its own easel — commissioned as an anniversary gift.'),
+  w('commissioned', 'britpops-junior', 'BritPops Junior', 'portrait', 2025, 'Watercolour and graphite on paper', '', 'commissioned',
+    'Fanart commissioned for Bigg Country Restorations — the workshop crew drawn in graphite, the shop and the lettering carried in watercolour.'),
+  w('commissioned', 'adam', 'Adam', 'portrait', 2025, 'Watercolour and graphite on paper', '', 'commissioned',
+    'Fanart commissioned for Bigg Country Restorations — a grinning goblin in graphite, floated on a galaxy wash of pink and violet.'),
+  w('commissioned', 'long-distance', 'Long Distance', 'portrait', 2025, 'Acrylic on canvas', '', 'commissioned',
+    'A long-distance relationship painted as a phone screen: taped polaroids, saved messages and two map pins over a Starry Night sky. Commissioned as a gift.'),
+  w('commissioned', 'starry-vows', 'Starry Vows', 'portrait', 2025, 'Acrylic on canvas', '', 'commissioned',
+    'A wedding photograph repainted into Van Gogh’s night sky — commissioned as a first-anniversary gift.'),
+  w('commissioned', 'starry-portrait', 'Starry Portrait', 'portrait', 2025, 'Acrylic on canvas', '', 'commissioned',
+    'A single figure sat still against the swirl of a Starry Night ground. Commissioned from a candid photograph.'),
+  w('commissioned', 'paw-print-case', 'Paw Print', 'portrait', 2025, 'Acrylic', '', 'commissioned',
+    'Custom phone case illustration — a shih tzu painted over a sunburst of pink, yellow and pressed paw prints.'),
+  w('commissioned', 'good-boy-case', 'Good Boy', 'portrait', 2025, 'Acrylic', '', 'commissioned',
+    'Custom phone case illustration — a dog framed inside a polaroid, orange ground scattered with bones.'),
 ];
 
 export const bySlug = (slug: string) => artworks.find((a) => a.slug === slug);
@@ -117,12 +150,12 @@ export const featured = () =>
 /** Buy now: the same channel as an enquiry, but the message commits. */
 export const buyUrl = (a: Artwork) =>
   whatsappUrl(
-    `Hi Manamita! I'd like to buy "${a.title}"${a.size ? ` (${a.size})` : ''} for ${inr(a.price)}. How do we go ahead?
+    `Hi Manamita! I'd like to buy "${a.title}"${a.size ? ` (${a.size})` : ''} for ${inr(a.price!)}. How do we go ahead?
 https://artbeatify.com/artworks/${a.slug}/`,
   );
 
 export const enquiryUrl = (a: Artwork) =>
   whatsappUrl(
-    `Hi Manamita! I'm interested in "${a.title}"${a.size ? ` (${a.size})` : ''} — ${inr(a.price)}. Is it still available?
+    `Hi Manamita! I'm interested in "${a.title}"${a.size ? ` (${a.size})` : ''}${a.price ? ` — ${inr(a.price)}` : ''}. Is it still available?
 https://artbeatify.com/artworks/${a.slug}/`,
   );
