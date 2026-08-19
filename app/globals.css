@@ -429,12 +429,6 @@ p {
   object-fit: cover;
 }
 
-@media (max-width: 860px) {
-  .hero-media img {
-    object-position: 59% center;
-  }
-}
-
 .hero-media::after {
   content: '';
   position: absolute;
@@ -481,6 +475,21 @@ p {
   margin-top: 1.75rem;
   max-width: 46ch;
   color: rgba(244, 240, 232, 0.78);
+}
+
+@media (max-width: 640px) {
+  .hero {
+    align-items: center;
+  }
+
+  .hero-body {
+    text-align: center;
+  }
+
+  .hero h1,
+  .hero p {
+    margin-inline: auto;
+  }
 }
 
 /* ---------- gallery grid ---------- */
@@ -1312,6 +1321,7 @@ p {
      never grow taller than the viewport and clip its own titles. */
   height: min(26rem, calc(100svh - 29rem));
   min-height: 12rem;
+  max-width: 100%;
   margin-top: 0.9rem;
   overflow: hidden;
   background: var(--paper-deep);
@@ -1379,8 +1389,35 @@ p {
   background: var(--vermilion);
 }
 
-/* Touch and narrow screens keep native scrolling — no pin, no scrub. */
-@media (max-width: 900px), (prefers-reduced-motion: reduce) {
+/* Phones just get a normal vertical stack — no horizontal scroll to fight
+   the page's own scroll gesture. */
+@media (max-width: 900px) {
+  .track {
+    overflow: visible;
+  }
+
+  .track-rail {
+    flex-direction: column;
+    align-items: stretch;
+    width: auto;
+  }
+
+  .track-item,
+  .track-end {
+    width: 100%;
+  }
+
+  .track-end {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 0;
+  }
+}
+
+/* Desktop-width but reduced motion: keep the native snap-scroller instead of
+   the GSAP pin-scrub. */
+@media (min-width: 901px) and (prefers-reduced-motion: reduce) {
   .track {
     overflow: visible;
   }
