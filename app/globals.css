@@ -429,6 +429,12 @@ p {
   object-fit: cover;
 }
 
+@media (max-width: 860px) {
+  .hero-media img {
+    object-position: 59% center;
+  }
+}
+
 .hero-media::after {
   content: '';
   position: absolute;
@@ -1382,7 +1388,6 @@ p {
   .track-rail {
     width: auto;
     overflow-x: auto;
-    touch-action: pan-x;
     overscroll-behavior-x: contain;
     -webkit-overflow-scrolling: touch;
     scroll-snap-type: x mandatory;
