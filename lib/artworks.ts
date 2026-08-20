@@ -56,8 +56,7 @@ const prices: Record<string, number> = {
   'acceptance': 100,
   'shanti-shakti': 150,
   'phoenixs-tear': 150,
-  'beneath-the-promises': 150,
-  'paint': 120,
+  'paint': 100,
   'one-more-dance': 120,
 };
 
@@ -94,7 +93,7 @@ export const artworks: Artwork[] = [
     '“शान्तिशक्ति” represents the harmony of calmness and divine strength. The golden luminous face, serene gaze, and heritage-inspired detailing symbolize sacred energy, inner authority, and the philosophy that true power often resides in quiet composure and grace. This artwork of Durga is created with reference from a real photograph while preserving a traditional, ancient murti-style interpretation — the original facial structure and expression remain as a base reference, artistically transformed toward a spiritual, timeless aesthetic rather than a realistic portrait.'),
   w('originals', 'phoenixs-tear', 'Phoenix’s Tear', 'landscape', 2025, 'Acrylic on canvas', '16 × 12 in', 'available',
     'Phoenix’s Tear portrays the sacred moment inspired by Harry Potter, where the loyal phoenix sheds a tear to heal Harry — a tear born not of sorrow, but of faith and unwavering love. The painting reflects how love and faith are often intertwined with tears, both in myth and in human relationships, where vulnerability becomes strength and healing begins the moment trust is deep enough to let emotions flow.'),
-  w('originals', 'beneath-the-promises', 'Beneath the Promises', 'portrait', 2025, 'Oil on canvas board', '20 × 18 in', 'available', ''),
+  w('originals', 'beneath-the-promises', 'Beneath the Promises', 'portrait', 2025, 'Oil on canvas board', '20 × 18 in', 'sold', ''),
   w('originals', 'universe', 'Universe', 'portrait', 2025, 'Oil on canvas', '12 × 10 in', 'sold', ''),
   w('originals', 'one-more-dance', 'One More Dance', 'portrait', 2025, 'Oil on canvas', '16 × 12 in', 'available', ''),
   w('originals', 'paint', 'Paint', 'landscape', 2025, 'Acrylic on canvas', '16 × 12 in', 'available', ''),
