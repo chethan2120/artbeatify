@@ -843,6 +843,13 @@ p {
   background-repeat: no-repeat;
 }
 
+/* color-scheme alone doesn't reach the native option popup on every browser
+   (notably Android Chrome), so force the option colors directly too. */
+.field select option {
+  color: var(--paper);
+  background-color: var(--ink);
+}
+
 .form-error {
   color: var(--vermilion);
   font-size: var(--step--1);
