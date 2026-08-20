@@ -12,7 +12,6 @@ export default function WhatsAppFab() {
       aria-label="Chat with Manamita on WhatsApp"
     >
       <WhatsAppIcon size={26} />
-      <span className="wa-fab-label">Chat on WhatsApp</span>
     </a>
   );
 }

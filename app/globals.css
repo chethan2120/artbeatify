@@ -1270,9 +1270,10 @@ p {
   z-index: 90;
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.7rem;
-  border-radius: 999px;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
   opacity: 0.85;
   background: var(--wa);
   color: var(--light);
@@ -1285,29 +1286,6 @@ p {
   opacity: 1;
   background: var(--wa-deep);
   transform: translateY(-2px);
-}
-
-/* The label expands on hover on pointer devices; the icon alone is enough
-   on touch, where there is no hover and less room. */
-.wa-fab-label {
-  font-family: var(--ui);
-  font-size: var(--step--1);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  max-width: 0;
-  overflow: hidden;
-  opacity: 0;
-  transition: max-width 0.45s var(--ease), opacity 0.3s var(--ease);
-}
-
-@media (hover: hover) {
-  .wa-fab:hover .wa-fab-label,
-  .wa-fab:focus-visible .wa-fab-label {
-    max-width: 14rem;
-    opacity: 1;
-    padding-right: 0.5rem;
-  }
 }
 
 /* ---------- selected works rail ---------- */
