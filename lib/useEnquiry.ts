@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { EMAIL, whatsappUrl } from '@/lib/site';
 
 type Kind = 'commission' | 'contact' | 'newsletter';
 
@@ -17,6 +18,27 @@ export const cleanName = (v: string) => v.replace(/[^\p{L}\s'-]/gu, '');
 
 /** Digits only, first 10 kept. */
 export const cleanPhone = (v: string) => v.replace(/\D/g, '').slice(0, 10);
+
+/** Structured WhatsApp message so Manamita gets every field, not a wall of text. */
+function buildWhatsAppMessage(kind: Kind, data: Record<string, string>): string {
+  const lines: string[] = [];
+  if (kind === 'commission') {
+    lines.push('New commission enquiry — ARTbeatify', '');
+    lines.push(`Name: ${data.name}`);
+    lines.push(`Email: ${data.email}`);
+    if (data.whatsapp) lines.push(`WhatsApp: ${data.whatsapp}`);
+    if (data.size) lines.push(`Preferred size: ${data.size}`);
+    if (data.medium) lines.push(`Preferred medium: ${data.medium}`);
+    if (data.deadline) lines.push(`Deadline: ${data.deadline}`);
+    lines.push('', "What they'd like painted:", data.description);
+  } else {
+    lines.push('New message — ARTbeatify', '');
+    lines.push(`Name: ${data.name}`);
+    lines.push(`Email: ${data.email}`);
+    lines.push('', 'Message:', data.message);
+  }
+  return lines.join('\n');
+}
 
 /** Shared submit handling for the commission, contact and newsletter forms. */
 export function useEnquiry(kind: Kind) {
@@ -36,6 +58,16 @@ export function useEnquiry(kind: Kind) {
 
     setState('sending');
     setError('');
+
+    // Open synchronously (before any await) so browsers don't treat it as a popup.
+    if (kind === 'newsletter') {
+      const subject = encodeURIComponent('New newsletter signup — ARTbeatify');
+      const body = encodeURIComponent(`Please add this address to the mailing list:\n${data.email}`);
+      window.open(`mailto:${EMAIL}?subject=${subject}&body=${body}`, '_blank', 'noopener,noreferrer');
+    } else {
+      window.open(whatsappUrl(buildWhatsAppMessage(kind, data)), '_blank', 'noopener,noreferrer');
+    }
+
     try {
       const endpoint = process.env.NEXT_PUBLIC_ENQUIRY_ENDPOINT;
       if (endpoint) {

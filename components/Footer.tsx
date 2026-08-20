@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Wordmark from './Wordmark';
-import { EMAIL, whatsappUrl } from '@/lib/site';
+import { EMAIL, INSTAGRAM_URL, whatsappUrl } from '@/lib/site';
 
 export default function Footer() {
   return (
@@ -24,7 +24,7 @@ export default function Footer() {
             <Link href="/contact">Contact</Link>
           </nav>
           <nav aria-label="Elsewhere">
-            <a href="https://instagram.com/" rel="me noreferrer" target="_blank">
+            <a href={INSTAGRAM_URL} rel="me noreferrer" target="_blank">
               Instagram
             </a>
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>

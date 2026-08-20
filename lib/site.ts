@@ -1,17 +1,20 @@
 /** Studio contact details. Change the number here and every link follows. */
-// TODO: replace with Manamita's real WhatsApp number (country code, no +, no spaces).
-export const WHATSAPP_NUMBER = '910000000000';
+export const WHATSAPP_NUMBER = '918100516625';
 
-export const EMAIL = 'hello@artbeatify.com';
+export const EMAIL = 'dattamanamita@gmail.com';
+
+export const INSTAGRAM_HANDLE = '@artbeatify_';
+export const INSTAGRAM_URL =
+  'https://www.instagram.com/artbeatify_?igsh=NjNybzMydjVtOWZr&igsi=NjNybzMydjVtOWZr';
 
 /** wa.me link with the first message pre-typed for the sender. */
 export const whatsappUrl = (message: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
-/** Indian rupees, no decimals: ₹18,000. */
-export const inr = (amount: number) =>
-  new Intl.NumberFormat('en-IN', {
+/** US dollars, no decimals: $18,000. */
+export const usd = (amount: number) =>
+  new Intl.NumberFormat('en-US', {
     style: 'currency',
-    currency: 'INR',
+    currency: 'USD',
     maximumFractionDigits: 0,
   }).format(amount);

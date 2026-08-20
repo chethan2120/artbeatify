@@ -2,6 +2,10 @@
    Tokens are the single source of truth. Components never hardcode a hex. */
 
 :root {
+  /* Dark-only site: tells the browser to render native controls (select
+     popups, scrollbars) with dark colors instead of light-mode defaults. */
+  color-scheme: dark;
+
   /* Palette — dark indigo. "paper" is the page ground, "ink" the text on it. */
   --paper: #0c1420;
   --paper-deep: #141f31;

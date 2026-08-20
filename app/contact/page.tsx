@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import PageHead from '@/components/PageHead';
-import { EMAIL, whatsappUrl } from '@/lib/site';
+import { EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, whatsappUrl } from '@/lib/site';
 import Link from 'next/link';
 import ContactForm from '@/components/ContactForm';
 import Newsletter from '@/components/Newsletter';
@@ -47,6 +47,14 @@ export default function ContactPage() {
                   rel="noreferrer"
                 >
                   Message the studio
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt>Instagram</dt>
+              <dd>
+                <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
+                  {INSTAGRAM_HANDLE}
                 </a>
               </dd>
             </div>

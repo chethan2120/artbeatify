@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { featured } from '@/lib/artworks';
-import { inr } from '@/lib/site';
+import { usd } from '@/lib/site';
 
 /**
  * Selected works as one long rail. On desktop Motion pins the section and
@@ -46,7 +46,7 @@ export default function FeaturedTrack() {
                 <h3>{art.title}</h3>
                 <p>
                   {[art.medium, art.size].filter(Boolean).join(' · ') || 'Fanart'}
-                  {art.price !== undefined && <span>{inr(art.price)}</span>}
+                  {art.price !== undefined && <span>{usd(art.price)}</span>}
                 </p>
               </div>
             </Link>

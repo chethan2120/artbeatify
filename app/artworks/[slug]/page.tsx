@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { artworks, bySlug, byCollection, buyUrl, enquiryUrl } from '@/lib/artworks';
-import { inr } from '@/lib/site';
+import { usd } from '@/lib/site';
 import { collectionById } from '@/lib/collections';
 import ArtworkCard from '@/components/ArtworkCard';
 
@@ -80,7 +80,7 @@ export default async function ArtworkPage({ params }: Props) {
             {art.size && <div><dt>Dimensions</dt><dd>{art.size}</dd></div>}
             <div><dt>Status</dt><dd className={art.status === 'sold' ? 'tag-sold' : undefined}>{statusCopy[art.status]}</dd></div>
             {art.price !== undefined && (
-              <div className="museum-price"><dt>Price</dt><dd>{inr(art.price)}</dd></div>
+              <div className="museum-price"><dt>Price</dt><dd>{usd(art.price)}</dd></div>
             )}
           </dl>
 

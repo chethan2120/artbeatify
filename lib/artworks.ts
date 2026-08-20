@@ -1,4 +1,4 @@
-import { inr, whatsappUrl } from '@/lib/site';
+import { usd, whatsappUrl } from '@/lib/site';
 
 export type Orientation = 'portrait' | 'landscape' | 'square';
 
@@ -50,17 +50,15 @@ const ratios: Record<string, number> = {
   'event-of-ghadeer': 1.483,
 };
 
-/* Placeholder prices, roughly scaled by size and medium so the numbers read
-   sensibly. Replace with the artist's real figures before launch. Fanart and
-   commissioned work are deliberately absent — those are enquiry-only. */
+/* Prices in USD. Fanart and commissioned work are deliberately absent —
+   those are enquiry-only. Universe is sold, so it has no price. */
 const prices: Record<string, number> = {
-  'acceptance': 12000,
-  'shanti-shakti': 26000,
-  'phoenixs-tear': 18000,
-  'beneath-the-promises': 32000,
-  'paint': 16000,
-  'one-more-dance': 19000,
-  'universe': 12000,
+  'acceptance': 100,
+  'shanti-shakti': 150,
+  'phoenixs-tear': 150,
+  'beneath-the-promises': 150,
+  'paint': 120,
+  'one-more-dance': 120,
 };
 
 const w = (
@@ -97,9 +95,9 @@ export const artworks: Artwork[] = [
   w('originals', 'phoenixs-tear', 'Phoenix’s Tear', 'landscape', 2025, 'Acrylic on canvas', '16 × 12 in', 'available',
     'Phoenix’s Tear portrays the sacred moment inspired by Harry Potter, where the loyal phoenix sheds a tear to heal Harry — a tear born not of sorrow, but of faith and unwavering love. The painting reflects how love and faith are often intertwined with tears, both in myth and in human relationships, where vulnerability becomes strength and healing begins the moment trust is deep enough to let emotions flow.'),
   w('originals', 'beneath-the-promises', 'Beneath the Promises', 'portrait', 2025, 'Oil on canvas board', '20 × 18 in', 'available', ''),
-  w('originals', 'paint', 'Paint', 'landscape', 2025, 'Acrylic on canvas', '16 × 12 in', 'available', ''),
+  w('originals', 'universe', 'Universe', 'portrait', 2025, 'Oil on canvas', '12 × 10 in', 'sold', ''),
   w('originals', 'one-more-dance', 'One More Dance', 'portrait', 2025, 'Oil on canvas', '16 × 12 in', 'available', ''),
-  w('originals', 'universe', 'Universe', 'portrait', 2025, 'Oil on canvas', '12 × 10 in', 'available', ''),
+  w('originals', 'paint', 'Paint', 'landscape', 2025, 'Acrylic on canvas', '16 × 12 in', 'available', ''),
 
   // Fanart
   w('fanart', 'fanart-01', 'Fanart I', 'portrait', 2025, '', '', 'available', ''),
@@ -150,12 +148,12 @@ export const featured = () =>
 /** Buy now: the same channel as an enquiry, but the message commits. */
 export const buyUrl = (a: Artwork) =>
   whatsappUrl(
-    `Hi Manamita! I'd like to buy "${a.title}"${a.size ? ` (${a.size})` : ''} for ${inr(a.price!)}. How do we go ahead?
+    `Hi Manamita! I'd like to buy "${a.title}"${a.size ? ` (${a.size})` : ''} for ${usd(a.price!)}. How do we go ahead?
 https://artbeatify.com/artworks/${a.slug}/`,
   );
 
 export const enquiryUrl = (a: Artwork) =>
   whatsappUrl(
-    `Hi Manamita! I'm interested in "${a.title}"${a.size ? ` (${a.size})` : ''}${a.price ? ` — ${inr(a.price)}` : ''}. Is it still available?
+    `Hi Manamita! I'm interested in "${a.title}"${a.size ? ` (${a.size})` : ''}${a.price ? ` — ${usd(a.price)}` : ''}. Is it still available?
 https://artbeatify.com/artworks/${a.slug}/`,
   );
