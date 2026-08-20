@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Testimonials from '@/components/Testimonials';
-import { testimonials } from '@/lib/testimonials';
 import Newsletter from '@/components/Newsletter';
 
 export const metadata: Metadata = {
@@ -18,17 +17,7 @@ export default function TestimonialsPage() {
         <aside className="ledger-intro">
           <p className="eyebrow">Collector ledger</p>
           <h1 id="collector-ledger-title">Notes from the people who bought them</h1>
-          <p className="ledger-deck">Mostly sent months after the painting arrived.</p>
 
-          <nav className="ledger-index" aria-label="Collector story index">
-            <span>Index</span>
-            {testimonials.map((t, index) => (
-              <a key={t.name} href={`#collector-${index + 1}`}>
-                <b>{String(index + 1).padStart(2, '0')}</b>
-                {t.place}
-              </a>
-            ))}
-          </nav>
           <Link className="link ledger-cta" href="/commissions">Start your own story</Link>
         </aside>
 

@@ -28,7 +28,7 @@ const ratios: Record<string, number> = {
   'fanart-06': 0.7981,
   'fanart-07': 0.7887,
   'acceptance': 0.8189,
-  'beneath-the-promises': 0.7913,
+  'beneath-the-promises': 0.7842,
   'one-more-dance': 0.7456,
   'paint': 1.345,
   'phoenixs-tear': 1.3333,

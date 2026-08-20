@@ -9,7 +9,7 @@ export default function ArtworkCard({ art, priority }: { art: Artwork; priority?
   const label = statusLabel[art.status];
   return (
     <Link href={`/artworks/${art.slug}`} className="card" data-o={art.orientation}>
-      <div className="card-frame" data-o={art.orientation} style={{ aspectRatio: art.ratio }}>
+      <div className="card-frame" data-o={art.orientation}>
         <Image
           src={art.file}
           alt={art.medium ? `${art.title} — ${art.medium}` : art.title}

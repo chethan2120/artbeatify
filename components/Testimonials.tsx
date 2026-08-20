@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { testimonials } from '@/lib/testimonials';
-import { artworks, bySlug } from '@/lib/artworks';
+import { bySlug } from '@/lib/artworks';
 
 export default function Testimonials({
   limit,
@@ -16,7 +16,7 @@ export default function Testimonials({
     return (
       <div className="ledger-stories">
         {list.map((t, index) => {
-          const art = (t.artworkSlug ? bySlug(t.artworkSlug) : undefined) ?? artworks[index % artworks.length];
+          const art = t.artworkSlug ? bySlug(t.artworkSlug) : undefined;
           const number = String(index + 1).padStart(2, '0');
 
           return (

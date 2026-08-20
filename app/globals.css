@@ -499,28 +499,69 @@ p {
 /* ---------- gallery grid ---------- */
 
 .grid {
-  /* Grid, not multi-column: columns fill top-to-bottom, and the order the
-     paintings are listed in has to read left-to-right. */
+  /* Bento mosaic: portraits stand tall, landscapes lie wide, dense packing
+     fills the gaps — a deliberate mix of box sizes instead of a uniform
+     grid, which read as "uneven" once images of very different shapes were
+     forced into equal-width columns. grid-auto-flow:dense still keeps the
+     listed order reading left-to-right, row by row. */
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  align-items: start;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: clamp(9rem, 18vw, 13rem);
+  grid-auto-flow: dense;
+  align-items: stretch;
   gap: clamp(1.5rem, 3.5vw, 3.5rem);
 }
 
 .card {
   text-decoration: none;
-  display: block;
+  display: flex;
+  flex-direction: column;
+}
+
+.card[data-o='portrait'] {
+  grid-column: span 1;
+  grid-row: span 2;
+}
+.card[data-o='landscape'],
+.card[data-o='square'] {
+  grid-column: span 2;
+  grid-row: span 2;
 }
 
 @media (max-width: 1000px) {
   .grid {
     grid-template-columns: repeat(2, 1fr);
   }
+  .card[data-o='landscape'],
+  .card[data-o='square'] {
+    grid-column: span 2;
+  }
 }
 
 @media (max-width: 620px) {
+  /* A mosaic needs room to breathe; one column reads better as a plain
+     stack, each image shown at its own true aspect ratio. */
   .grid {
     grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+  }
+  .card[data-o='portrait'],
+  .card[data-o='landscape'],
+  .card[data-o='square'] {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+  .card-frame {
+    flex: none !important;
+  }
+  .card-frame[data-o='portrait'] {
+    aspect-ratio: 3 / 4;
+  }
+  .card-frame[data-o='landscape'] {
+    aspect-ratio: 4 / 3;
+  }
+  .card-frame[data-o='square'] {
+    aspect-ratio: 1;
   }
 }
 
@@ -528,22 +569,14 @@ p {
   position: relative;
   overflow: hidden;
   background: var(--paper-deep);
-}
-
-.card-frame[data-o='portrait'] {
-  aspect-ratio: 3 / 4;
-}
-.card-frame[data-o='landscape'] {
-  aspect-ratio: 4 / 3;
-}
-.card-frame[data-o='square'] {
-  aspect-ratio: 1;
+  flex: 1;
+  min-height: 0;
 }
 
 .card-frame img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   transition: transform 1.1s var(--ease), filter 0.6s var(--ease);
 }
 
