@@ -3,49 +3,39 @@ export type Testimonial = {
   name: string;
   place: string;
   artworkSlug?: string;
+  /** Collector photo — the painting in its new home. */
+  photo?: string;
 };
 
 export const testimonials: Testimonial[] = [
   {
     quote:
-      'It hangs where the afternoon light lands, and it changes twice a day. My daughter checks on it the way you check on a plant.',
-    name: 'Ananya Sen',
-    place: 'Bengaluru',
-    artworkSlug: 'the-red-chair-at-four',
-  },
-  {
-    quote:
-      'I asked for something that felt like my grandmother’s courtyard without being a picture of it. Manamita sent three sketches and understood on the first one.',
-    name: 'Rohit Mehra',
+      'Honestly obsessed with how this turned out — you did such an amazing job and captured us so beautifully. It looks even better than I imagined and I’m so, so happy with it!! Thank youuuu :)',
+    name: 'Dhimahi',
     place: 'Pune',
-    artworkSlug: 'courtyard-before-rain',
+    photo: '/collectors/5148824d-bfa1-416a-8959-8f0e4c3f92fd.jpg',
   },
   {
     quote:
-      'We bought it as an anniversary gift for each other and then argued for a month about which room deserved it. The hallway won.',
-    name: 'Priya & Daniel Roy',
-    place: 'London',
-    artworkSlug: 'evening-ghat',
+      'I ordered a portrait of me and my friend. I wanted a cool pose and Annapurna Base Camp background. It’s very pretty and came out like I want.',
+    name: 'Pruthvi',
+    place: 'Hyderabad',
+    artworkSlug: 'annapurna-base-camp',
+    photo: '/collectors/1c9f6fcc-d0c4-4ff7-b16d-20c554cf35c4.jpg',
   },
   {
     quote:
-      'It is the only thing in the flat that visitors stop walking for. Every single one asks who painted it.',
-    name: 'Meera Iyer',
+      'I am so happy with my purchase of Beneath the Promises. I was immediately drawn to the piece by its thought-provoking nature and use of color. Being from Ohio I was worried about its travel to me from so far, but it was packaged very well and carefully. I will cherish this for years to come.',
+    name: 'Dawn',
+    place: 'Ohio',
+    artworkSlug: 'beneath-the-promises',
+    photo: '/collectors/7c000a93-9e31-4574-9e70-91871a54a0d8.jpg',
+  },
+  {
+    quote:
+      'I received the fanart prints from Manamita! The prints are extremely beautiful! I love them so, so much!',
+    name: 'Bhoomi',
     place: 'Mumbai',
-    artworkSlug: 'quiet-strength',
-  },
-  {
-    quote:
-      'Packed better than anything I have ever received, and she wrote by hand explaining what the painting was about. That letter is framed too.',
-    name: 'Sudeshna Bose',
-    place: 'Kolkata',
-    artworkSlug: 'lotus-after-rain',
-  },
-  {
-    quote:
-      'I work nights. This one understands that. It is the first thing I see at 3am and it does not shout at me.',
-    name: 'Arjun Kapadia',
-    place: 'Dubai',
-    artworkSlug: 'city-after-two',
+    photo: '/collectors/3186ee9f-cded-4350-ae9e-c85143b399cb.jpg',
   },
 ];

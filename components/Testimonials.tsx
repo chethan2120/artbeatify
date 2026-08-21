@@ -18,9 +18,23 @@ export default function Testimonials({
         {list.map((t, index) => {
           const art = t.artworkSlug ? bySlug(t.artworkSlug) : undefined;
           const number = String(index + 1).padStart(2, '0');
+          const imageSrc = t.photo ?? art?.file;
+          const imageAlt = t.photo
+            ? `${t.name}'s painting at home`
+            : art?.title ?? '';
+
+          const image = imageSrc && (
+            <Image
+              src={imageSrc}
+              alt={imageAlt}
+              width={360}
+              height={360}
+              sizes="(max-width: 720px) 34vw, 13vw"
+            />
+          );
 
           return (
-            <figure className="ledger-row" id={`collector-${index + 1}`} key={t.name}>
+            <figure className="ledger-row" id={`collector-${index + 1}`} key={`${t.name}-${t.place}`}>
               <span className="ledger-number" aria-hidden="true">{number}</span>
               <div className="ledger-quote">
                 <blockquote>“{t.quote}”</blockquote>
@@ -29,16 +43,14 @@ export default function Testimonials({
                   <strong>{t.name}</strong> <span>· {t.place}</span>
                 </figcaption>
               </div>
-              {art && (
-                <Link className="ledger-art" href={`/artworks/${art.slug}`} aria-label={`View ${art.title}`}>
-                  <Image
-                    src={art.file}
-                    alt={art.title}
-                    width={360}
-                    height={360}
-                    sizes="(max-width: 720px) 34vw, 13vw"
-                  />
-                </Link>
+              {image && (
+                art ? (
+                  <Link className="ledger-art" href={`/artworks/${art.slug}`} aria-label={`View ${art.title}`}>
+                    {image}
+                  </Link>
+                ) : (
+                  <div className="ledger-art">{image}</div>
+                )
               )}
             </figure>
           );
@@ -51,17 +63,23 @@ export default function Testimonials({
     <div className="quotes reveal" data-reveal="stagger">
       {list.map((t) => {
         const art = t.artworkSlug ? bySlug(t.artworkSlug) : undefined;
+        const thumbSrc = t.photo ?? art?.file;
         return (
-          <figure className="quote" key={t.name}>
+          <figure className="quote" key={`${t.name}-${t.place}`}>
             <blockquote>“{t.quote}”</blockquote>
             <figcaption>
               <strong>{t.name}</strong> · {t.place}
             </figcaption>
-            {art && (
+            {thumbSrc && art && (
               <Link className="quote-art" href={`/artworks/${art.slug}`}>
-                <Image src={art.file} alt="" width={56} height={56} />
+                <Image src={thumbSrc} alt="" width={56} height={56} />
                 <span>{art.title}</span>
               </Link>
+            )}
+            {thumbSrc && !art && (
+              <div className="quote-art">
+                <Image src={thumbSrc} alt="" width={56} height={56} />
+              </div>
             )}
           </figure>
         );
