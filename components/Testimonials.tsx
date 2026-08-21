@@ -1,5 +1,3 @@
-import Image from 'next/image';
-import Link from 'next/link';
 import CollectorStoryVisual from '@/components/CollectorStoryVisual';
 import { testimonials } from '@/lib/testimonials';
 import { bySlug } from '@/lib/artworks';
@@ -57,29 +55,14 @@ export default function Testimonials({
 
   return (
     <div className="quotes reveal" data-reveal="stagger">
-      {list.map((t) => {
-        const art = t.artworkSlug ? bySlug(t.artworkSlug) : undefined;
-        const thumbSrc = t.photo ?? art?.file;
-        return (
-          <figure className="quote" key={`${t.name}-${t.place}`}>
-            <blockquote>“{t.quote}”</blockquote>
-            <figcaption>
-              <strong>{t.name}</strong> · {t.place}
-            </figcaption>
-            {thumbSrc && art && (
-              <Link className="quote-art" href={`/artworks/${art.slug}`}>
-                <Image src={thumbSrc} alt="" width={56} height={56} />
-                <span>{art.title}</span>
-              </Link>
-            )}
-            {thumbSrc && !art && (
-              <div className="quote-art">
-                <Image src={thumbSrc} alt="" width={56} height={56} />
-              </div>
-            )}
-          </figure>
-        );
-      })}
+      {list.map((t) => (
+        <figure className="quote" key={`${t.name}-${t.place}`}>
+          <blockquote>“{t.quote}”</blockquote>
+          <figcaption>
+            <strong>{t.name}</strong> · {t.place}
+          </figcaption>
+        </figure>
+      ))}
     </div>
   );
 }
