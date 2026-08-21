@@ -1704,46 +1704,64 @@ p {
 .ledger-stories {
   min-height: 0;
   display: grid;
-  grid-auto-rows: minmax(clamp(14rem, 26svh, 20rem), auto);
 }
 
-.ledger-row {
+.ledger-story {
   min-width: 0;
-  min-height: 0;
   margin: 0;
   scroll-margin-top: var(--header-h);
   display: grid;
-  grid-template-columns: clamp(6.5rem, 10vw, 10rem) minmax(0, 1fr) clamp(11rem, 15vw, 16rem);
-  align-items: center;
+  grid-template-columns: clamp(5.5rem, 8vw, 7.5rem) minmax(0, 1fr);
+  min-height: min(88svh, 44rem);
   border-bottom: 1px solid var(--ink-12);
 }
 
-.ledger-row:last-child {
+.ledger-story:last-child {
   border-bottom: 0;
 }
 
 .ledger-number {
-  min-height: 55%;
   display: grid;
   place-items: start center;
-  padding-top: 1.25rem;
+  padding-top: clamp(2rem, 5vh, 3.5rem);
   border-right: 1px solid var(--ink-12);
   font-family: var(--display);
-  font-size: clamp(2.6rem, 4vw, 4.5rem);
+  font-size: clamp(2.4rem, 3.5vw, 4rem);
   line-height: 1;
   color: var(--vermilion);
 }
 
+.ledger-body {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(min(100%, 22rem), 44%);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+  padding: clamp(2rem, 5vh, 4rem) clamp(1.5rem, 4vw, 4rem);
+}
+
+.ledger-story--flip .ledger-body {
+  grid-template-columns: minmax(min(100%, 22rem), 44%) minmax(0, 1fr);
+}
+
+.ledger-story--flip .ledger-quote {
+  order: 2;
+}
+
+.ledger-story--flip .ledger-visual {
+  order: 1;
+}
+
 .ledger-quote {
-  padding: clamp(1.5rem, 3vw, 3.5rem);
+  min-width: 0;
 }
 
 .ledger-quote blockquote {
-  max-width: 36ch;
+  max-width: 34ch;
   margin: 0;
   font-family: var(--display);
-  font-size: clamp(1.55rem, 2.25vw, 2.55rem);
-  line-height: 1.25;
+  font-size: clamp(1.45rem, 2vw, 2.35rem);
+  line-height: 1.28;
 }
 
 .ledger-quote figcaption i {
@@ -1769,23 +1787,195 @@ p {
   color: var(--ink-40);
 }
 
-.ledger-art {
+.ledger-visual {
+  min-width: 0;
+  display: grid;
+  place-items: center;
   align-self: stretch;
-  overflow: hidden;
+  min-height: clamp(16rem, 34svh, 28rem);
+  padding: clamp(0.85rem, 2vw, 1.35rem);
   background: var(--paper-deep);
+  border: 1px solid var(--ink-12);
+  animation: ledger-visual-in 0.85s var(--ease) both;
 }
 
-.ledger-art img {
+.ledger-story:nth-child(2) .ledger-visual {
+  animation-delay: 0.08s;
+}
+
+.ledger-story:nth-child(3) .ledger-visual {
+  animation-delay: 0.16s;
+}
+
+.ledger-story:nth-child(4) .ledger-visual {
+  animation-delay: 0.24s;
+}
+
+@keyframes ledger-visual-in {
+  from {
+    opacity: 0.7;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ledger-visual-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform 0.8s var(--ease), filter 0.4s var(--ease);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
 }
 
-.ledger-art:hover img,
-.ledger-art:focus-visible img {
-  transform: scale(1.035);
-  filter: brightness(1.08);
+.ledger-visual-btn:focus-visible {
+  outline: 2px solid var(--vermilion);
+  outline-offset: 4px;
+}
+
+.ledger-visual-img {
+  width: auto !important;
+  height: auto !important;
+  max-width: 100%;
+  max-height: min(32rem, 52svh);
+  object-fit: contain;
+  transition: transform 0.7s var(--ease), filter 0.4s var(--ease);
+}
+
+.ledger-visual-btn:hover .ledger-visual-img,
+.ledger-visual-btn:focus-visible .ledger-visual-img {
+  transform: scale(1.02);
+  filter: brightness(1.06);
+}
+
+.ledger-visual-hint {
+  position: absolute;
+  inset-inline: 1rem;
+  bottom: 1rem;
+  padding: 0.45rem 0.75rem;
+  width: fit-content;
+  margin-inline: auto;
+  font-family: var(--ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--light);
+  background: var(--paper-70);
+  border: 1px solid var(--ink-12);
+  opacity: 0;
+  transform: translateY(0.35rem);
+  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+  pointer-events: none;
+}
+
+.ledger-visual-btn:hover .ledger-visual-hint,
+.ledger-visual-btn:focus-visible .ledger-visual-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.collector-lightbox {
+  width: min(96vw, 72rem);
+  max-height: 92svh;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  overflow: visible;
+}
+
+.collector-lightbox::backdrop {
+  background: rgba(12, 20, 32, 0.9);
+  backdrop-filter: blur(10px);
+}
+
+.collector-lightbox[open] {
+  animation: collector-lightbox-in 0.45s var(--ease) both;
+}
+
+.collector-lightbox[open]::backdrop {
+  animation: collector-backdrop-in 0.45s var(--ease) both;
+}
+
+@keyframes collector-lightbox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes collector-backdrop-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.collector-lightbox-inner {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+}
+
+.collector-lightbox-close {
+  justify-self: end;
+  padding: 0.35rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-60);
+  font-family: var(--ui);
+  font-size: var(--step--1);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.collector-lightbox-close:hover,
+.collector-lightbox-close:focus-visible {
+  color: var(--ink);
+}
+
+.collector-lightbox-img {
+  width: auto !important;
+  height: auto !important;
+  max-width: min(96vw, 72rem);
+  max-height: min(78svh, 52rem);
+  object-fit: contain;
+}
+
+.collector-lightbox-link {
+  margin-top: 0.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collector-lightbox[open],
+  .collector-lightbox[open]::backdrop {
+    animation: none;
+  }
+
+  .ledger-visual {
+    animation: none;
+  }
+
+  .ledger-visual-img,
+  .ledger-visual-hint {
+    transition: none;
+  }
 }
 
 /* About origin story */
@@ -2253,8 +2443,18 @@ p {
     grid-template-columns: 18rem minmax(0, 1fr);
   }
 
-  .ledger-row {
-    grid-template-columns: 6rem minmax(0, 1fr) 9rem;
+  .ledger-story {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+  }
+
+  .ledger-body {
+    grid-template-columns: minmax(0, 1fr) minmax(14rem, 38%);
+    gap: 2rem;
+    padding-inline: 2rem;
+  }
+
+  .ledger-story--flip .ledger-body {
+    grid-template-columns: minmax(14rem, 38%) minmax(0, 1fr);
   }
 
   .origin-layout {
@@ -2379,30 +2579,41 @@ p {
     padding: 3rem var(--gutter);
   }
 
-  .ledger-row {
+  .ledger-story {
     grid-template-columns: 4rem minmax(0, 1fr);
-    grid-template-areas: 'number quote' 'art art';
+    min-height: auto;
   }
 
   .ledger-number {
-    grid-area: number;
-    align-self: stretch;
-    min-height: 0;
+    padding-top: 2rem;
     font-size: 2.2rem;
   }
 
-  .ledger-quote {
-    grid-area: quote;
-    padding: 2rem 1.25rem;
+  .ledger-body {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 2rem 1.25rem 2.5rem;
+  }
+
+  .ledger-story--flip .ledger-body {
+    grid-template-columns: 1fr;
+  }
+
+  .ledger-story--flip .ledger-quote,
+  .ledger-story--flip .ledger-visual {
+    order: unset;
   }
 
   .ledger-quote blockquote {
     font-size: 1.45rem;
   }
 
-  .ledger-art {
-    grid-area: art;
-    height: 15rem;
+  .ledger-visual {
+    min-height: clamp(14rem, 52vw, 22rem);
+  }
+
+  .ledger-visual-img {
+    max-height: min(22rem, 62vw);
   }
 
   .origin-hero {

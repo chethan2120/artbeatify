@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import CollectorStoryVisual from '@/components/CollectorStoryVisual';
 import { testimonials } from '@/lib/testimonials';
 import { bySlug } from '@/lib/artworks';
 
@@ -19,39 +20,34 @@ export default function Testimonials({
           const art = t.artworkSlug ? bySlug(t.artworkSlug) : undefined;
           const number = String(index + 1).padStart(2, '0');
           const imageSrc = t.photo ?? art?.file;
-          const imageAlt = t.photo
-            ? `${t.name}'s painting at home`
-            : art?.title ?? '';
-
-          const image = imageSrc && (
-            <Image
-              src={imageSrc}
-              alt={imageAlt}
-              width={360}
-              height={360}
-              sizes="(max-width: 720px) 34vw, 13vw"
-            />
-          );
+          const imageAlt = t.photo ? `${t.name}'s painting at home` : art?.title ?? '';
 
           return (
-            <figure className="ledger-row" id={`collector-${index + 1}`} key={`${t.name}-${t.place}`}>
-              <span className="ledger-number" aria-hidden="true">{number}</span>
-              <div className="ledger-quote">
-                <blockquote>“{t.quote}”</blockquote>
-                <figcaption>
-                  <i aria-hidden="true" />
-                  <strong>{t.name}</strong> <span>· {t.place}</span>
-                </figcaption>
+            <figure
+              className={`ledger-story${index % 2 === 1 ? ' ledger-story--flip' : ''}`}
+              id={`collector-${index + 1}`}
+              key={`${t.name}-${t.place}`}
+            >
+              <span className="ledger-number" aria-hidden="true">
+                {number}
+              </span>
+              <div className="ledger-body">
+                <div className="ledger-quote">
+                  <blockquote>“{t.quote}”</blockquote>
+                  <figcaption>
+                    <i aria-hidden="true" />
+                    <strong>{t.name}</strong> <span>· {t.place}</span>
+                  </figcaption>
+                </div>
+                {imageSrc && (
+                  <CollectorStoryVisual
+                    src={imageSrc}
+                    alt={imageAlt}
+                    href={art ? `/artworks/${art.slug}` : undefined}
+                    artTitle={art?.title}
+                  />
+                )}
               </div>
-              {image && (
-                art ? (
-                  <Link className="ledger-art" href={`/artworks/${art.slug}`} aria-label={`View ${art.title}`}>
-                    {image}
-                  </Link>
-                ) : (
-                  <div className="ledger-art">{image}</div>
-                )
-              )}
             </figure>
           );
         })}
