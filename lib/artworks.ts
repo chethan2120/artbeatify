@@ -29,6 +29,7 @@ const ratios: Record<string, number> = {
   'fanart-07': 0.7887,
   'acceptance': 0.8004,
   'beneath-the-promises': 0.7842,
+  'desire-to-sin': 0.8044,
   'one-more-dance': 0.7456,
   'paint': 1.345,
   'human-conflict-i': 0.75,
@@ -55,6 +56,7 @@ const ratios: Record<string, number> = {
 /* Prices in USD. Fanart and commissioned work are deliberately absent —
    those are enquiry-only. Universe is sold, so it has no price. */
 const prices: Record<string, number> = {
+  'human-conflict-i': 275,
   'acceptance': 100,
   'shanti-shakti': 150,
   'phoenixs-tear': 150,
@@ -100,6 +102,7 @@ export const artworks: Artwork[] = [
   w('originals', 'phoenixs-tear', 'Phoenix’s Tear', 'landscape', 2025, 'Acrylic on canvas', '16 × 12 in', 'available',
     'Phoenix’s Tear portrays the sacred moment inspired by Harry Potter, where the loyal phoenix sheds a tear to heal Harry — a tear born not of sorrow, but of faith and unwavering love. The painting reflects how love and faith are often intertwined with tears, both in myth and in human relationships, where vulnerability becomes strength and healing begins the moment trust is deep enough to let emotions flow.'),
   w('originals', 'beneath-the-promises', 'Beneath the Promises', 'portrait', 2025, 'Oil on canvas board', '20 × 18 in', 'sold', ''),
+  w('originals', 'desire-to-sin', 'Desire to Sin', 'portrait', 2025, 'Oil on canvas', '20 × 24 in', 'sold', ''),
   w('originals', 'universe', 'Universe', 'portrait', 2025, 'Oil on canvas', '12 × 10 in', 'sold', ''),
   w('originals', 'paint', 'Paint', 'landscape', 2025, 'Acrylic on canvas', '16 × 12 in', 'available', ''),
 
