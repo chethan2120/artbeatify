@@ -1594,11 +1594,11 @@ p {
   }
 }
 
-/* Desktop: the rail is pinned, so the whole section has to fit one screen.
-   Sizing items by height (not width) keeps every painting fully visible. */
+/* Desktop: size items by height while allowing their metadata to extend the
+   section naturally, so moving the artwork down also pushes its content down. */
 @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
   .track {
-    height: 100svh;
+    min-height: 100svh;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
