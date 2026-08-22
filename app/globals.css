@@ -1327,7 +1327,7 @@ p {
 }
 
 .track-head h2 {
-  font-size: calc(var(--step-3) * 1.08);
+  font-size: var(--step-3);
 }
 
 .track-hint {
@@ -1614,7 +1614,7 @@ p {
      as wide as its portrait neighbours. The third term caps that width at the
      same 26rem, trading height instead of cropping the painting. */
   .track-frame {
-    height: min(20vh, calc(100svh - 19rem), 30rem, calc(26rem / var(--ratio)));
+    height: min(60vh, calc(100svh - 19rem), 30rem, calc(26rem / var(--ratio)));
     min-height: 0;
     width: auto;
   }
@@ -1638,11 +1638,11 @@ p {
   }
 
   .track-head h2 {
-    font-size: var(--step-3);
+    font-size: var(--step-2);
   }
 
   .track-frame {
-    height: min(20vh, calc(100svh - 15.5rem), calc(24rem / var(--ratio)));
+    height: min(60vh, calc(100svh - 15.5rem), calc(24rem / var(--ratio)));
     margin-top: 0.45rem;
   }
 

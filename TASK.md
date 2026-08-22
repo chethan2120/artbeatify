@@ -20,4 +20,4 @@
 - Replaced page heroes with a shared PageHead masthead (meta bar, oversized ghost word, ruled standfirst).
 - Rebuilt collectors, About story, Artworks hero and artwork details from the selected editorial concepts.
 - Reordered the six featured paintings and kept complete cards visible in laptop viewports.
-- Tightened featured artwork height to 20vh and slightly enlarged its heading.
+- Set featured artwork height to 60vh while preserving viewport-safe metadata.
