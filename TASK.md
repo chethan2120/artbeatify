@@ -19,3 +19,4 @@
 - Home: commissions became a full-bleed band with a four-step process list.
 - Replaced page heroes with a shared PageHead masthead (meta bar, oversized ghost word, ruled standfirst).
 - Rebuilt collectors, About story, Artworks hero and artwork details from the selected editorial concepts.
+- Reordered the six featured paintings and kept complete cards visible in laptop viewports.

@@ -164,7 +164,14 @@ export const artworks: Artwork[] = [
 export const bySlug = (slug: string) => artworks.find((a) => a.slug === slug);
 export const byCollection = (id: string) => artworks.filter((a) => a.collection === id);
 export const featured = () =>
-  ['acceptance', 'shanti-shakti', 'phoenixs-tear', 'beneath-the-promises', 'paint', 'universe']
+  [
+    'human-conflict-i',
+    'desire-to-sin',
+    'acceptance',
+    'beneath-the-promises',
+    'one-more-dance',
+    'phoenixs-tear',
+  ]
     .map((s) => bySlug(s)!)
     .filter(Boolean);
 
