@@ -1594,11 +1594,11 @@ p {
   }
 }
 
-/* Desktop: size items by height while allowing their metadata to extend the
-   section naturally, so moving the artwork down also pushes its content down. */
+/* Desktop: keep the complete pinned composition locked to one viewport.
+   Its artwork scales down as the effective viewport changes with browser zoom. */
 @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
   .track {
-    min-height: 100svh;
+    height: 100svh;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
