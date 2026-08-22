@@ -24,34 +24,38 @@ export default function ArtworkCarousel({
 
   return (
     <div className="museum-carousel">
-      {images.map((src, i) => (
-        <Image
-          key={src}
-          src={src}
-          alt={alt}
-          width={Math.round(1400 * ratio)}
-          height={1400}
-          priority={i === 0}
-          loading={i === 0 ? undefined : 'eager'}
-          sizes="(max-width: 900px) 100vw, 60vw"
-          className="museum-carousel-img"
-          style={{ opacity: i === active ? 1 : 0 }}
-        />
-      ))}
+      <div className="museum-carousel-stage">
+        {images.map((src, i) => (
+          <Image
+            key={src}
+            src={src}
+            alt={alt}
+            width={Math.round(1400 * ratio)}
+            height={1400}
+            priority={i === 0}
+            loading={i === 0 ? undefined : 'eager'}
+            sizes="(max-width: 900px) 100vw, 60vw"
+            className="museum-carousel-img"
+            style={{ opacity: i === active ? 1 : 0 }}
+          />
+        ))}
+      </div>
 
       {images.length > 1 && (
-        <div className="museum-carousel-dots" role="tablist" aria-label="Artwork photos">
-          {images.map((_, i) => (
+        <div className="museum-carousel-thumbs" role="tablist" aria-label="Artwork photos">
+          {images.map((src, i) => (
             <button
-              key={i}
+              key={src}
               type="button"
               role="tab"
               aria-selected={i === active}
               aria-label={`Show photo ${i + 1}`}
-              className="museum-carousel-dot"
+              className="museum-carousel-thumb"
               data-active={i === active}
               onClick={() => setActive(i)}
-            />
+            >
+              <Image src={src} alt="" width={96} height={96} sizes="96px" />
+            </button>
           ))}
         </div>
       )}
