@@ -1614,7 +1614,7 @@ p {
      as wide as its portrait neighbours. The third term caps that width at the
      same 26rem, trading height instead of cropping the painting. */
   .track-frame {
-    height: min(57vh, calc(100svh - 19rem), 30rem, calc(26rem / var(--ratio)));
+    height: min(57vh, calc(100svh - 19rem), 26rem, calc(26rem / var(--ratio)));
     min-height: 0;
     width: auto;
   }
@@ -1642,7 +1642,7 @@ p {
   }
 
   .track-frame {
-    height: min(57vh, calc(100svh - 15.5rem), calc(24rem / var(--ratio)));
+    height: min(50vh, calc(100svh - 15.5rem), calc(24rem / var(--ratio)));
     margin-top: 0.45rem;
   }
 

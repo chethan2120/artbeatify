@@ -20,4 +20,4 @@
 - Replaced page heroes with a shared PageHead masthead (meta bar, oversized ghost word, ruled standfirst).
 - Rebuilt collectors, About story, Artworks hero and artwork details from the selected editorial concepts.
 - Reordered the six featured paintings and kept complete cards visible in laptop viewports.
-- Locked the 57vh featured rail to one viewport so zoom cannot push its content down.
+- Kept featured metadata inside its fixed container through 140–200% browser zoom.
