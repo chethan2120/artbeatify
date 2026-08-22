@@ -2280,7 +2280,7 @@ p {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.25rem;
+  gap: 2rem;
 }
 
 .museum-carousel-stage {
@@ -2289,14 +2289,16 @@ p {
   place-items: center;
 }
 
-.museum-carousel-img {
+.museum-art .museum-carousel-img {
   grid-area: 1 / 1;
   width: auto;
   height: auto;
   max-width: 100%;
   /* Reserve the thumbnail row's height (4.5rem thumb + border + the gap above) out of .museum-art's fixed budget. */
-  max-height: calc(min(70vh, 43rem) - 6.25rem);
+  max-height: calc(min(70vh, 43rem) - 7.25rem);
   transition: opacity 0.8s ease;
+  /* Carousel shows the whole photo (thumbnails below it), unlike the old single bleed-to-edge crop. */
+  transform: none;
 }
 
 .museum-carousel-thumbs {
