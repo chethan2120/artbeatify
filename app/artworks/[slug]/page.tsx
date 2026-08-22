@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
@@ -6,6 +5,7 @@ import { artworks, bySlug, byCollection, buyUrl, enquiryUrl } from '@/lib/artwor
 import { usd } from '@/lib/site';
 import { collectionById } from '@/lib/collections';
 import ArtworkCard from '@/components/ArtworkCard';
+import ArtworkCarousel from '@/components/ArtworkCarousel';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -59,14 +59,10 @@ export default async function ArtworkPage({ params }: Props) {
         </header>
 
         <div className="museum-art reveal" data-reveal="image">
-          <Image
-            src={art.file}
+          <ArtworkCarousel
+            images={[art.file, ...(art.gallery ?? [])]}
             alt={[art.title, art.medium, art.size].filter(Boolean).join(' — ')}
-            width={Math.round(1400 * art.ratio)}
-            height={1400}
-            priority
-            sizes="(max-width: 900px) 100vw, 60vw"
-            style={{ width: 'auto', height: 'auto', maxWidth: '100%', maxHeight: '70vh' }}
+            ratio={art.ratio}
           />
         </div>
 

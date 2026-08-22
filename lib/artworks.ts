@@ -7,6 +7,8 @@ export type Artwork = {
   title: string;
   collection: string;
   file: string;
+  /** Extra angles/detail shots for the artwork-detail carousel. Cover image (`file`) is always first. */
+  gallery?: string[];
   orientation: Orientation;
   /** width / height of the source file, so the card frame matches the painting exactly. */
   ratio: number;
@@ -64,6 +66,18 @@ const prices: Record<string, number> = {
   'one-more-dance': 120,
 };
 
+/** Extra angles/detail shots, keyed by slug — file names `<slug>-2.jpg`, `<slug>-3.jpg`, etc. */
+const galleryCounts: Record<string, number> = {
+  'acceptance': 1,
+  'shanti-shakti': 1,
+  'beneath-the-promises': 1,
+  'human-conflict-i': 2,
+  'one-more-dance': 1,
+  'paint': 1,
+  'phoenixs-tear': 2,
+  'universe': 1,
+};
+
 const w = (
   collection: string,
   slug: string,
@@ -79,6 +93,9 @@ const w = (
   title,
   collection,
   file: `/art/${collection}/${slug}.jpg`,
+  gallery: galleryCounts[slug]
+    ? Array.from({ length: galleryCounts[slug] }, (_, i) => `/art/${collection}/${slug}-${i + 2}.jpg`)
+    : undefined,
   orientation,
   ratio: ratios[slug],
   price: prices[slug],  // undefined for commissioned work
