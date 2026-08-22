@@ -1602,8 +1602,8 @@ p {
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    padding-block: clamp(1.25rem, 3.5vh, 2.5rem);
+    justify-content: flex-start;
+    padding-block: calc(var(--header-h) + 0.75rem) 1.25rem;
   }
 
   .track-item {
@@ -1614,7 +1614,7 @@ p {
      as wide as its portrait neighbours. The third term caps that width at the
      same 26rem, trading height instead of cropping the painting. */
   .track-frame {
-    height: min(60vh, calc(100svh - 19rem), 30rem, calc(26rem / var(--ratio)));
+    height: min(57vh, calc(100svh - 19rem), 30rem, calc(26rem / var(--ratio)));
     min-height: 0;
     width: auto;
   }
@@ -1626,7 +1626,7 @@ p {
 
 @media (min-width: 901px) and (max-height: 750px) and (prefers-reduced-motion: no-preference) {
   .track {
-    padding-block: 0.75rem;
+    padding-block: calc(var(--header-h) + 0.5rem) 0.75rem;
   }
 
   .track-head {
@@ -1642,7 +1642,7 @@ p {
   }
 
   .track-frame {
-    height: min(60vh, calc(100svh - 15.5rem), calc(24rem / var(--ratio)));
+    height: min(57vh, calc(100svh - 15.5rem), calc(24rem / var(--ratio)));
     margin-top: 0.45rem;
   }
 
