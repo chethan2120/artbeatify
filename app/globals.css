@@ -1642,7 +1642,7 @@ p {
   }
 
   .track-frame {
-    height: min(50vh, calc(100svh - 15.5rem), calc(24rem / var(--ratio)));
+    height: min(46vh, calc(100svh - 15.5rem), calc(24rem / var(--ratio)));
     margin-top: 0.45rem;
   }
 
