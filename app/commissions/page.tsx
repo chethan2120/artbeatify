@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     'Commission an original painting from Manamita Datta. Describe the work in a few sentences — she replies personally.',
 };
 
-const reference = '/decor/commission.webp';
+const reference = '/commsion/e67f3c83-e5e8-4565-815e-b8ab8fc5e705.jpg';
 
 export default function CommissionsPage() {
   return (
@@ -34,7 +34,7 @@ export default function CommissionsPage() {
           <figure className="figure figure--portrait" style={{ margin: 0 }}>
             <Image
               src={reference}
-              alt="Courtyard Before Rain — a commission that began as one sentence"
+              alt="A commission that began as one sentence"
               width={900}
               height={1200}
               sizes="(max-width: 860px) 100vw, 40vw"

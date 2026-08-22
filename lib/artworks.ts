@@ -27,10 +27,12 @@ const ratios: Record<string, number> = {
   'fanart-05': 0.7081,
   'fanart-06': 0.7981,
   'fanart-07': 0.7887,
-  'acceptance': 0.8189,
+  'acceptance': 0.8004,
   'beneath-the-promises': 0.7842,
   'one-more-dance': 0.7456,
   'paint': 1.345,
+  'human-conflict-i': 0.75,
+  'migration': 1.2144,
   'phoenixs-tear': 1.3333,
   'shanti-shakti': 0.7805,
   'universe': 0.8311,
@@ -87,6 +89,10 @@ const w = (
 
 export const artworks: Artwork[] = [
   // Originals
+  w('originals', 'human-conflict-i', 'Human Conflict I: The Apology', 'portrait', 2025, 'Oil on canvas', '20 × 16 in', 'available',
+    'The first painting of the series Human Conflict. Inspired by the lack of accountability — or accountability that comes too late, avoiding consequences for one’s actions just to look superior. But does that really undo the ruin? Or is it expecting forgiveness without making amends when it was necessary.'),
+  w('originals', 'one-more-dance', 'One More Dance', 'portrait', 2025, 'Oil on canvas', '16 × 12 in', 'available', ''),
+  w('originals', 'migration', 'Migration', 'landscape', 2025, 'Oil on canvas board', '10 × 12 in', 'sold', ''),
   w('originals', 'acceptance', 'Acceptance', 'portrait', 2025, 'Acrylic on canvas', '12 × 10 in', 'available',
     'A quiet conversation between light and storm. Acceptance captures the moment we stop resisting what we cannot control. Dark, brooding clouds give way to a single beam of golden light, reminding us that hope does not always erase the darkness — it simply learns to exist within it. This painting reflects the calm that follows surrender, where peace is found not in perfect skies, but in embracing every passing season.'),
   w('originals', 'shanti-shakti', 'Shanti Shakti', 'portrait', 2025, 'Oil on canvas', '18 × 16 in', 'available',
@@ -95,7 +101,6 @@ export const artworks: Artwork[] = [
     'Phoenix’s Tear portrays the sacred moment inspired by Harry Potter, where the loyal phoenix sheds a tear to heal Harry — a tear born not of sorrow, but of faith and unwavering love. The painting reflects how love and faith are often intertwined with tears, both in myth and in human relationships, where vulnerability becomes strength and healing begins the moment trust is deep enough to let emotions flow.'),
   w('originals', 'beneath-the-promises', 'Beneath the Promises', 'portrait', 2025, 'Oil on canvas board', '20 × 18 in', 'sold', ''),
   w('originals', 'universe', 'Universe', 'portrait', 2025, 'Oil on canvas', '12 × 10 in', 'sold', ''),
-  w('originals', 'one-more-dance', 'One More Dance', 'portrait', 2025, 'Oil on canvas', '16 × 12 in', 'available', ''),
   w('originals', 'paint', 'Paint', 'landscape', 2025, 'Acrylic on canvas', '16 × 12 in', 'available', ''),
 
   // Fanart

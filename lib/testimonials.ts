@@ -38,4 +38,11 @@ export const testimonials: Testimonial[] = [
     place: 'Mumbai',
     photo: '/collectors/3186ee9f-cded-4350-ae9e-c85143b399cb.jpg',
   },
+  {
+    quote:
+      'I am so thankful to this super talented girl for turning my vision and inspiration into something so beautiful and so real on a blank canvas, before choosing her I selected few pages but i just couldn’t connect to their art, then i came across her page and it just took 2 paintings of her to convince me that i need to give this project to her, and Alhamdullilah i was so right. She asked the backdrop story of the painting to create something soulful and that’s what i loved the most about her. This project was done on such a short notice and was delivered so safely to the one it was gifted to. She is amazing in her creativity, my heart skipped a beat when i first saw the complete outcome.',
+    name: 'Zara Khan',
+    place: 'Kolkata',
+    photo: '/collectors/0edf4fd8-618e-4ba7-afad-c0df56a92c5d.jpg',
+  },
 ];
