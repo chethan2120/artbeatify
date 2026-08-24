@@ -110,7 +110,8 @@ export const artworks: Artwork[] = [
   // Originals
   w('originals', 'human-conflict-i', 'Human Conflict I: The Apology', 'portrait', 2025, 'Oil on canvas', '20 × 16 in', 'available',
     'The first painting of the series Human Conflict. Inspired by the lack of accountability — or accountability that comes too late, avoiding consequences for one’s actions just to look superior. But does that really undo the ruin? Or is it expecting forgiveness without making amends when it was necessary.'),
-  w('originals', 'one-more-dance', 'One More Dance', 'portrait', 2025, 'Oil on canvas', '16 × 12 in', 'available', ''),
+  w('originals', 'one-more-dance', 'One More Dance', 'portrait', 2025, 'Oil on canvas', '16 × 12 in', 'available',
+    'A reproduction of Shevaun Williams’ photography, capturing the dynamics and flow of two ballet dancers underwater, on canvas.'),
   w('originals', 'migration', 'Migration', 'landscape', 2025, 'Oil on canvas board', '10 × 12 in', 'sold', ''),
   w('originals', 'acceptance', 'Acceptance', 'portrait', 2025, 'Acrylic on canvas', '12 × 10 in', 'available',
     'A quiet conversation between light and storm. Acceptance captures the moment we stop resisting what we cannot control. Dark, brooding clouds give way to a single beam of golden light, reminding us that hope does not always erase the darkness — it simply learns to exist within it. This painting reflects the calm that follows surrender, where peace is found not in perfect skies, but in embracing every passing season.'),
@@ -118,10 +119,13 @@ export const artworks: Artwork[] = [
     '“शान्तिशक्ति” represents the harmony of calmness and divine strength. The golden luminous face, serene gaze, and heritage-inspired detailing symbolize sacred energy, inner authority, and the philosophy that true power often resides in quiet composure and grace. This artwork of Durga is created with reference from a real photograph while preserving a traditional, ancient murti-style interpretation — the original facial structure and expression remain as a base reference, artistically transformed toward a spiritual, timeless aesthetic rather than a realistic portrait.'),
   w('originals', 'phoenixs-tear', 'Phoenix’s Tear', 'landscape', 2025, 'Acrylic on canvas', '16 × 12 in', 'available',
     'Phoenix’s Tear portrays the sacred moment inspired by Harry Potter, where the loyal phoenix sheds a tear to heal Harry — a tear born not of sorrow, but of faith and unwavering love. The painting reflects how love and faith are often intertwined with tears, both in myth and in human relationships, where vulnerability becomes strength and healing begins the moment trust is deep enough to let emotions flow.'),
-  w('originals', 'beneath-the-promises', 'Beneath the Promises', 'portrait', 2025, 'Oil on canvas board', '20 × 18 in', 'sold', ''),
-  w('originals', 'desire-to-sin', 'Desire to Sin', 'portrait', 2025, 'Oil on canvas', '20 × 24 in', 'sold', ''),
+  w('originals', 'beneath-the-promises', 'Beneath the Promises', 'portrait', 2025, 'Oil on canvas board', '20 × 18 in', 'sold',
+    'Beneath the Promises explores the hidden cost of so-called development. Towering industries and dark, smoke-filled skies represent rapid industrial growth and its impact on nature. Beneath them lies a fiery landscape, symbolizing deforestation, pollution, and the displacement of tribal communities from their ancestral lands. The hanging figure represents ordinary people who hold on to promises of progress without realizing they are becoming its victims. The contrast between the grey industrial world and the burning red below questions the true price of development.'),
+  w('originals', 'desire-to-sin', 'Desire to Sin', 'portrait', 2025, 'Oil on canvas', '20 × 24 in', 'sold',
+    'Desire to Sin is about how temptation can become so powerful that it pulls us away from what is pure. The fire above represents desire, beautiful enough to attract us, yet strong enough to draw souls away from heaven and toward hell, as if defying the very gravity of grace. As the clouds begin to break apart, the figures surrender to its pull, while a faint rainbow quietly reminds us that hope is never completely lost, even in our weakest moments.'),
   w('originals', 'universe', 'Universe', 'portrait', 2025, 'Oil on canvas', '12 × 10 in', 'sold', ''),
-  w('originals', 'paint', 'Paint', 'landscape', 2025, 'Acrylic on canvas', '16 × 12 in', 'available', ''),
+  w('originals', 'paint', 'Paint', 'landscape', 2025, 'Acrylic on canvas', '16 × 12 in', 'available',
+    'Paint represents the exhaustion of a grey, monotonous life filled with routine and hustle. Inspired by The Starry Night by Vincent van Gogh, the blue streak breaking the darkness symbolizes the choice to bring colour, emotion, and life back into one’s own world. It reflects the idea that even when life feels colourless, it is in my hands to add colour to it. I chose to paint my own sky and bring life back into it.'),
 
   // Fanart
   w('fanart', 'fanart-01', 'Fanart I', 'portrait', 2025, '', '', 'available', ''),
