@@ -6,7 +6,7 @@ import Newsletter from '@/components/Newsletter';
 import Pulse from '@/components/Pulse';
 
 export const metadata: Metadata = {
-  alternates: { canonical: '/commissions' },
+  alternates: { canonical: '/commissions/' },
   title: 'Commissions',
   description:
     'Commission an original painting from Manamita Datta. Describe the work in a few sentences — she replies personally.',

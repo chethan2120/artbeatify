@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: c.title,
     description: c.blurb,
-    alternates: { canonical: `/collections/${c.id}` },
+    alternates: { canonical: `/collections/${c.id}/` },
     openGraph: { images: [c.cover] },
   };
 }

@@ -32,7 +32,7 @@ export default function ArtworkGrid({ artworks, cinematic = false }: { artworks:
           <Image
             className="artworks-cinema-image"
             src={hero.file}
-            alt=""
+            alt={`${hero.title} — ${hero.medium || 'painting'} by Manamita Datta`}
             fill
             priority
             sizes="100vw"

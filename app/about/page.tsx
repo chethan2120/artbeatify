@@ -5,7 +5,7 @@ import Newsletter from '@/components/Newsletter';
 import Pulse from '@/components/Pulse';
 
 export const metadata: Metadata = {
-  alternates: { canonical: '/about' },
+  alternates: { canonical: '/about/' },
   title: 'About Manamita',
   description:
     'Manamita Datta — self-taught artist and zoology postgraduate in Kolkata, working in oil and acrylic across realism, contemporary and semi-abstract painting.',

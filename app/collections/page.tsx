@@ -6,7 +6,7 @@ import { categories, byCategory, collections } from '@/lib/collections';
 import Newsletter from '@/components/Newsletter';
 
 export const metadata: Metadata = {
-  alternates: { canonical: '/collections' },
+  alternates: { canonical: '/collections/' },
   title: 'Collections',
   description:
     'Collections by Manamita Datta, grouped into original works, commissioned works and book cover art.',
@@ -50,7 +50,7 @@ export default function CollectionsPage() {
           <div className="coll reveal" data-reveal="stagger">
             {byCategory(cat.id).map((c) => (
               <Link key={c.id} href={`/collections/${c.id}`} className="coll-card">
-                <Image src={c.cover} alt="" fill sizes="(max-width: 780px) 100vw, 50vw" />
+                <Image src={c.cover} alt={`${c.title} — paintings by Manamita Datta`} fill sizes="(max-width: 780px) 100vw, 50vw" />
                 <div className="coll-body">
                   <p className="script">{c.script}</p>
                   <h3>{c.title}</h3>

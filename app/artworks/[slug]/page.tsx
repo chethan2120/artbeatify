@@ -17,9 +17,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const art = bySlug((await params).slug);
   if (!art) return {};
   return {
-    title: art.title,
-    description: art.note,
-    alternates: { canonical: `/artworks/${art.slug}` },
+    title: `${art.title} — ${art.medium || 'painting'} by Manamita Datta`,
+    description:
+      art.note ||
+      `${art.title} (${art.year}), ${art.medium}${art.size ? `, ${art.size}` : ''} — an original painting by Manamita Datta.`,
+    alternates: { canonical: `/artworks/${art.slug}/` },
     openGraph: { images: [art.file] },
   };
 }
@@ -42,8 +44,52 @@ export default async function ArtworkPage({ params }: Props) {
   const next = artworks[(artworkIndex + 1) % artworks.length];
   const sequence = String(artworkIndex + 1).padStart(2, '0');
 
+  const url = `https://artbeatify.com/artworks/${art.slug}/`;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'VisualArtwork',
+    name: art.title,
+    url,
+    image: `https://artbeatify.com${art.file}`,
+    description: art.note || `${art.title} — ${art.medium} by Manamita Datta.`,
+    artform: 'Painting',
+    artMedium: art.medium,
+    artworkSurface: art.size,
+    dateCreated: String(art.year),
+    creator: { '@id': 'https://artbeatify.com/#artist' },
+    isPartOf: { '@type': 'CollectionPage', name: collection.title, url: `https://artbeatify.com/collections/${collection.id}/` },
+    ...(art.price !== undefined && {
+      offers: {
+        '@type': 'Offer',
+        url,
+        price: art.price,
+        priceCurrency: 'USD',
+        availability:
+          art.status === 'available'
+            ? 'https://schema.org/InStock'
+            : art.status === 'reserved'
+              ? 'https://schema.org/PreOrder'
+              : 'https://schema.org/SoldOut',
+        seller: { '@id': 'https://artbeatify.com/#artist' },
+      },
+    }),
+  };
+  const breadcrumbs = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://artbeatify.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Artworks', item: 'https://artbeatify.com/artworks/' },
+      { '@type': 'ListItem', position: 3, name: art.title, item: url },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, breadcrumbs]) }}
+      />
       <section className="museum-detail" aria-labelledby="artwork-title">
         <header className="museum-title">
           <Link className="museum-back" href="/artworks">All artworks</Link>

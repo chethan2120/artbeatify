@@ -4,7 +4,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Motion from '@/components/Motion';
 import WhatsAppFab from '@/components/WhatsAppFab';
-import { EMAIL } from '@/lib/site';
+import { EMAIL, INSTAGRAM_URL } from '@/lib/site';
 import './globals.css';
 
 const cormorant = Cormorant_Garamond({
@@ -29,11 +29,37 @@ export const metadata: Metadata = {
   description:
     'Original paintings by Manamita Datta, made from memory, nature and the quiet emotions between moments. Collections, commissions and collector stories.',
   alternates: { canonical: '/' },
+  keywords: [
+    'Manamita Datta',
+    'ARTbeatify',
+    'original paintings',
+    'buy paintings online India',
+    'oil painting artist Kolkata',
+    'acrylic painting',
+    'semi-realism art',
+    'contemporary Indian art',
+    'commission a painting',
+    'book cover art',
+  ],
   openGraph: {
     title: 'ARTbeatify — paintings by Manamita Datta',
     description:
       'Heart beats ART. Semi-realism and contemporary painting in oil and acrylic, from a studio in Kolkata.',
     type: 'website',
+    siteName: 'ARTbeatify',
+    locale: 'en_IN',
+    url: '/',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'ARTbeatify — paintings by Manamita Datta',
+    description:
+      'Original oil and acrylic paintings, collections, commissions and collector stories.',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
   },
 };
 
@@ -58,18 +84,34 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'WebSite',
-              name: 'ARTbeatify',
-              url: 'https://artbeatify.com',
-              author: {
-                '@type': 'Person',
+            __html: JSON.stringify([
+              {
+                '@context': 'https://schema.org',
+                '@type': 'WebSite',
+                '@id': 'https://artbeatify.com/#website',
+                name: 'ARTbeatify',
+                alternateName: ['Artbeatify', 'artbeatify_', 'ARTbeatify by Manamita Datta'],
+                url: 'https://artbeatify.com',
+                inLanguage: 'en',
+                publisher: { '@id': 'https://artbeatify.com/#artist' },
+              },
+              {
+                '@context': 'https://schema.org',
+                '@type': ['Person', 'Painter'],
+                '@id': 'https://artbeatify.com/#artist',
                 name: 'Manamita Datta',
+                alternateName: 'ARTbeatify',
                 jobTitle: 'Artist',
                 email: EMAIL,
+                url: 'https://artbeatify.com/about/',
+                image: 'https://artbeatify.com/opengraph-image.jpg',
+                description:
+                  'Painter working in oil and acrylic, between semi-realism and contemporary art, from a studio in Kolkata, India.',
+                address: { '@type': 'PostalAddress', addressLocality: 'Kolkata', addressCountry: 'IN' },
+                sameAs: [INSTAGRAM_URL],
+                knowsAbout: ['Oil painting', 'Acrylic painting', 'Portrait commissions', 'Book cover art'],
               },
-            }),
+            ]),
           }}
         />
       </body>

@@ -6,7 +6,7 @@ import ContactForm from '@/components/ContactForm';
 import Newsletter from '@/components/Newsletter';
 
 export const metadata: Metadata = {
-  alternates: { canonical: '/contact' },
+  alternates: { canonical: '/contact/' },
   title: 'Contact',
   description: 'Enquire about an available painting, shipping, or an exhibition.',
 };

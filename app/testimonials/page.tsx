@@ -4,7 +4,7 @@ import Testimonials from '@/components/Testimonials';
 import Newsletter from '@/components/Newsletter';
 
 export const metadata: Metadata = {
-  alternates: { canonical: '/testimonials' },
+  alternates: { canonical: '/testimonials/' },
   title: 'Collector stories',
   description:
     'Where paintings by Manamita Datta live now — in the words of the people who bought them.',
