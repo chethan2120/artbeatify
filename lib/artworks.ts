@@ -58,7 +58,7 @@ const ratios: Record<string, number> = {
 /* Prices in USD. Fanart and commissioned work are deliberately absent —
    those are enquiry-only. Universe is sold, so it has no price. */
 const prices: Record<string, number> = {
-  'human-conflict-i': 275,
+  'human-conflict-i': 290,
   'acceptance': 100,
   'shanti-shakti': 150,
   'phoenixs-tear': 150,
