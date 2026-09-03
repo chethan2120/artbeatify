@@ -4,7 +4,7 @@ import sharp from 'sharp';
 import { writeFileSync } from 'node:fs';
 
 const size = 32;
-const png = await sharp('app/icon.png').resize(size, size).flatten({ background: '#fff' }).png().toBuffer();
+const png = await sharp('app/icon.png').resize(size, size).flatten({ background: '#fff' }).ensureAlpha().png().toBuffer();
 
 const header = Buffer.alloc(6 + 16);
 header.writeUInt16LE(0, 0);       // reserved
