@@ -28,7 +28,7 @@ export const collections: Collection[] = [
     blurb: 'Paintings in oil and acrylic — storms, deities, myth, night skies and quiet light.',
     statement:
       'Original works by Manamita Datta, made in oil and acrylic on canvas. Each painting begins somewhere ordinary — a sky, a photograph, a story read too many times — and is carried until it holds a feeling rather than a scene.',
-    cover: '/art/originals/acceptance.jpg',
+    cover: '/art/originals/human-conflict-ii.jpg',
   },
   {
     id: 'fanart',

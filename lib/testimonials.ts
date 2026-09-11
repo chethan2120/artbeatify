@@ -10,6 +10,13 @@ export type Testimonial = {
 export const testimonials: Testimonial[] = [
   {
     quote:
+      'Thank you so so so much for helping me out with this. I don’t even know how to explain to you how special this is to me. I started crying so hard when I was opening this. It’s so beautiful and everything I’d imagined. I’m really really glad I approached you with this. You’re seriously very very talented it quite literally moved me to tears. And thank you so much for the lovely note, it made me want to just give you a big hug. Thank you so so much again.',
+    name: 'Sanghamita',
+    place: 'Coimbatore',
+    photo: '/collectors/a8eb1ad4-362d-4e22-9e97-7d32ca437e97.jpg',
+  },
+  {
+    quote:
       'Honestly obsessed with how this turned out — you did such an amazing job and captured us so beautifully. It looks even better than I imagined and I’m so, so happy with it!! Thank youuuu :)',
     name: 'Dhimahi',
     place: 'Pune',

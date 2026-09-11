@@ -35,6 +35,7 @@ const ratios: Record<string, number> = {
   'one-more-dance': 0.7456,
   'paint': 1.345,
   'human-conflict-i': 0.75,
+  'human-conflict-ii': 0.7764,
   'migration': 1.2144,
   'phoenixs-tear': 1.3333,
   'shanti-shakti': 0.7805,
@@ -53,12 +54,13 @@ const ratios: Record<string, number> = {
   'good-boy-case': 0.7317,
   'nebula': 0.8544,
   'event-of-ghadeer': 1.483,
+  'book-character-illustration': 0.721,
 };
 
 /* Prices in USD. Fanart and commissioned work are deliberately absent —
    those are enquiry-only. Universe is sold, so it has no price. */
 const prices: Record<string, number> = {
-  'human-conflict-i': 290,
+  'human-conflict-ii': 290,
   'acceptance': 100,
   'shanti-shakti': 150,
   'phoenixs-tear': 150,
@@ -72,6 +74,7 @@ const galleryCounts: Record<string, number> = {
   'shanti-shakti': 1,
   'beneath-the-promises': 1,
   'human-conflict-i': 2,
+  'human-conflict-ii': 3,
   'one-more-dance': 1,
   'paint': 1,
   'phoenixs-tear': 2,
@@ -108,7 +111,9 @@ const w = (
 
 export const artworks: Artwork[] = [
   // Originals
-  w('originals', 'human-conflict-i', 'Human Conflict I: The Apology', 'portrait', 2025, 'Oil on canvas', '20 × 16 in', 'available',
+  w('originals', 'human-conflict-ii', 'Human Conflict II: THE WAR', 'portrait', 2025, 'Oil on canvas', '20 × 16 in', 'available',
+    'The second painting of the series Human Conflict. The painting explores the human consequences of war, while the powerful victory, beyond the celebration of the victory lies the silent suffering of those who never chose the battle.'),
+  w('originals', 'human-conflict-i', 'Human Conflict I: The Apology', 'portrait', 2025, 'Oil on canvas', '20 × 16 in', 'sold',
     'The first painting of the series Human Conflict. Inspired by the lack of accountability — or accountability that comes too late, avoiding consequences for one’s actions just to look superior. But does that really undo the ruin? Or is it expecting forgiveness without making amends when it was necessary.'),
   w('originals', 'one-more-dance', 'One More Dance', 'portrait', 2025, 'Oil on canvas', '16 × 12 in', 'available',
     'A reproduction of Shevaun Williams’ photography, capturing the dynamics and flow of two ballet dancers underwater, on canvas.'),
@@ -137,6 +142,8 @@ export const artworks: Artwork[] = [
   w('fanart', 'fanart-07', 'Fanart VII', 'portrait', 2025, '', '', 'available', ''),
 
   // Commissioned — painted to order, not for sale
+  w('commissioned', 'book-character-illustration', 'Book Character Illustration', 'portrait', 2025, '', '', 'commissioned',
+    'A commissioned book character illustration.'),
   w('commissioned', 'event-of-ghadeer', 'Event of Ghadeer', 'landscape', 2025, 'Oil and acrylic on canvas', '3 × 2 ft', 'commissioned',
     'Commissioned retelling of the Event of Ghadeer — two figures on a ridge at sunset, one hand raised into the light, the other held. Painted large in oil and acrylic so the wind in the cloth reads from across a room.'),
   w('commissioned', 'annapurna-base-camp', 'Namaste, Annapurna', 'landscape', 2025, 'Acrylic on canvas', '', 'commissioned',
@@ -169,12 +176,12 @@ export const bySlug = (slug: string) => artworks.find((a) => a.slug === slug);
 export const byCollection = (id: string) => artworks.filter((a) => a.collection === id);
 export const featured = () =>
   [
+    'human-conflict-ii',
     'human-conflict-i',
     'desire-to-sin',
     'acceptance',
     'beneath-the-promises',
     'one-more-dance',
-    'phoenixs-tear',
   ]
     .map((s) => bySlug(s)!)
     .filter(Boolean);
