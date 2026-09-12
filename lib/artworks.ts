@@ -55,6 +55,9 @@ const ratios: Record<string, number> = {
   'nebula': 0.8544,
   'event-of-ghadeer': 1.483,
   'book-character-illustration': 0.721,
+  'sakura-minis': 1,
+  'coastal-skies': 1,
+  'fish-quartet': 1,
 };
 
 /* Prices in USD. Fanart and commissioned work are deliberately absent —
@@ -65,7 +68,7 @@ const prices: Record<string, number> = {
   'shanti-shakti': 150,
   'phoenixs-tear': 150,
   'paint': 100,
-  'one-more-dance': 120,
+  'one-more-dance': 150,
 };
 
 /** Extra angles/detail shots, keyed by slug — file names `<slug>-2.jpg`, `<slug>-3.jpg`, etc. */
@@ -170,6 +173,12 @@ export const artworks: Artwork[] = [
     'Custom phone case illustration — a shih tzu painted over a sunburst of pink, yellow and pressed paw prints.'),
   w('commissioned', 'good-boy-case', 'Good Boy', 'portrait', 2025, 'Acrylic', '', 'commissioned',
     'Custom phone case illustration — a dog framed inside a polaroid, orange ground scattered with bones.'),
+  w('commissioned', 'sakura-minis', 'Sakura Minis', 'square', 2025, 'Acrylic on canvas', '4 × 4 in each, set of 4', 'commissioned',
+    'A set of four mini canvases — cherry blossom branches, Mount Fuji at dusk, a wildflower meadow and a mountain lake at sunrise.'),
+  w('commissioned', 'coastal-skies', 'Coastal Skies', 'square', 2025, 'Acrylic on canvas', '4 × 4 in each, set of 4', 'commissioned',
+    'A set of four mini canvases painted from the sky down — swans at dawn, storm-lit clouds over a field, a marsh at sunset and gulls on the shore.'),
+  w('commissioned', 'fish-quartet', 'Fish Quartet', 'square', 2025, 'Acrylic on canvas', '4 × 4 in each, set of 4', 'commissioned',
+    'A set of four mini canvases — bright, patterned fish in folk-art colour, each one its own little creature.'),
 ];
 
 export const bySlug = (slug: string) => artworks.find((a) => a.slug === slug);
