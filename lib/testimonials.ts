@@ -52,4 +52,10 @@ export const testimonials: Testimonial[] = [
     place: 'Kolkata',
     photo: '/collectors/0edf4fd8-618e-4ba7-afad-c0df56a92c5d.jpg',
   },
+  {
+    quote:
+      'Manamita!!!!!!!! They arrived today!!!! Pictures did not do ANY of these paintings justice, not even by half, these are completely breathtaking! And they already looked so lovely in the photos as well! They’re so arresting, how you managed to pack so much detail and feeling into such small a canvas is beyond me. They’re so very evocative, you’ve poured into these pieces the same feelings that my reference pictures elicited in me. Just absolutely beautiful work',
+    name: 'Alia',
+    place: 'Bangalore',
+  },
 ];
