@@ -55,6 +55,7 @@ const ratios: Record<string, number> = {
   'nebula': 0.8544,
   'event-of-ghadeer': 1.483,
   'book-character-illustration': 0.721,
+  'portrait-with-cat': 1.3333,
   'sakura-minis': 1,
   'coastal-skies': 1,
   'fish-quartet': 1,
@@ -78,6 +79,7 @@ const galleryCounts: Record<string, number> = {
   'beneath-the-promises': 1,
   'human-conflict-i': 2,
   'human-conflict-ii': 3,
+  'portrait-with-cat': 1,
   'one-more-dance': 1,
   'paint': 1,
   'phoenixs-tear': 2,
@@ -145,6 +147,8 @@ export const artworks: Artwork[] = [
   w('fanart', 'fanart-07', 'Fanart VII', 'portrait', 2025, '', '', 'available', ''),
 
   // Commissioned — painted to order, not for sale
+  w('commissioned', 'portrait-with-cat', 'Portrait with Cat', 'landscape', 2026, 'Acrylic on canvas', '', 'commissioned',
+    'A commissioned portrait of a man and his black cat, painted as a gift — warm window light, loose pastel brushwork.'),
   w('commissioned', 'book-character-illustration', 'Book Character Illustration', 'portrait', 2025, '', '', 'commissioned',
     'A commissioned book character illustration.'),
   w('commissioned', 'event-of-ghadeer', 'Event of Ghadeer', 'landscape', 2025, 'Oil and acrylic on canvas', '3 × 2 ft', 'commissioned',
