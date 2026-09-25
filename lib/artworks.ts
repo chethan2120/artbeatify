@@ -64,7 +64,6 @@ const ratios: Record<string, number> = {
 /* Prices in USD. Fanart and commissioned work are deliberately absent —
    those are enquiry-only. Universe is sold, so it has no price. */
 const prices: Record<string, number> = {
-  'human-conflict-ii': 290,
   'acceptance': 100,
   'shanti-shakti': 150,
   'phoenixs-tear': 150,
@@ -116,7 +115,7 @@ const w = (
 
 export const artworks: Artwork[] = [
   // Originals
-  w('originals', 'human-conflict-ii', 'Human Conflict II: THE WAR', 'portrait', 2025, 'Oil on canvas', '20 × 16 in', 'available',
+  w('originals', 'human-conflict-ii', 'Human Conflict II: THE WAR', 'portrait', 2025, 'Oil on canvas', '20 × 16 in', 'sold',
     'The second painting of the series Human Conflict. The painting explores the human consequences of war, while the powerful victory, beyond the celebration of the victory lies the silent suffering of those who never chose the battle.'),
   w('originals', 'human-conflict-i', 'Human Conflict I: The Apology', 'portrait', 2025, 'Oil on canvas', '20 × 16 in', 'sold',
     'The first painting of the series Human Conflict. Inspired by the lack of accountability — or accountability that comes too late, avoiding consequences for one’s actions just to look superior. But does that really undo the ruin? Or is it expecting forgiveness without making amends when it was necessary.'),
