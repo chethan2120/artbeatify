@@ -36,6 +36,7 @@ const ratios: Record<string, number> = {
   'paint': 1.345,
   'human-conflict-i': 0.75,
   'human-conflict-ii': 0.7764,
+  'human-conflict-iii': 0.75,
   'migration': 1.2144,
   'phoenixs-tear': 1.3333,
   'shanti-shakti': 0.7805,
@@ -45,8 +46,6 @@ const ratios: Record<string, number> = {
   'album-art-trio': 1.6223,
   'kolkata-blue': 0.7848,
   'two-of-us': 1.1667,
-  'britpops-junior': 0.7506,
-  'adam': 0.7506,
   'long-distance': 0.7193,
   'starry-vows': 0.8422,
   'starry-portrait': 0.8081,
@@ -56,19 +55,22 @@ const ratios: Record<string, number> = {
   'event-of-ghadeer': 1.483,
   'book-character-illustration': 0.721,
   'portrait-with-cat': 1.3333,
+  'northern-light': 1.4427,
+  'album-art-quartet': 0.9457,
   'sakura-minis': 1,
   'coastal-skies': 1,
   'fish-quartet': 1,
+  'seaside-portrait-minis': 1.4541,
 };
 
 /* Prices in USD. Fanart and commissioned work are deliberately absent —
    those are enquiry-only. Universe is sold, so it has no price. */
 const prices: Record<string, number> = {
-  'acceptance': 100,
   'shanti-shakti': 150,
   'phoenixs-tear': 150,
   'paint': 100,
   'one-more-dance': 150,
+  'human-conflict-iii': 320,
 };
 
 /** Extra angles/detail shots, keyed by slug — file names `<slug>-2.jpg`, `<slug>-3.jpg`, etc. */
@@ -76,8 +78,9 @@ const galleryCounts: Record<string, number> = {
   'acceptance': 1,
   'shanti-shakti': 1,
   'beneath-the-promises': 1,
-  'human-conflict-i': 2,
+  'human-conflict-i': 3,
   'human-conflict-ii': 3,
+  'human-conflict-iii': 3,
   'portrait-with-cat': 1,
   'one-more-dance': 1,
   'paint': 1,
@@ -115,6 +118,8 @@ const w = (
 
 export const artworks: Artwork[] = [
   // Originals
+  w('originals', 'human-conflict-iii', 'Human Conflict III: The Addiction', 'portrait', 2026, 'Oil on canvas', '20 × 16 in', 'available',
+    'The third painting of the series Human Conflict. The painting explores one of the most common psychological conflicts — freedom vs dependence, reality vs illusion — created by addiction. What begins as beauty becomes a burden; what once offered escape slowly becomes the cage. The more beautiful the illusion, the harder it is to see the life it is taking away.'),
   w('originals', 'human-conflict-ii', 'Human Conflict II: THE WAR', 'portrait', 2025, 'Oil on canvas', '20 × 16 in', 'sold',
     'The second painting of the series Human Conflict. The painting explores the human consequences of war, while the powerful victory, beyond the celebration of the victory lies the silent suffering of those who never chose the battle.'),
   w('originals', 'human-conflict-i', 'Human Conflict I: The Apology', 'portrait', 2025, 'Oil on canvas', '20 × 16 in', 'sold',
@@ -122,7 +127,7 @@ export const artworks: Artwork[] = [
   w('originals', 'one-more-dance', 'One More Dance', 'portrait', 2025, 'Oil on canvas', '16 × 12 in', 'available',
     'A reproduction of Shevaun Williams’ photography, capturing the dynamics and flow of two ballet dancers underwater, on canvas.'),
   w('originals', 'migration', 'Migration', 'landscape', 2025, 'Oil on canvas board', '10 × 12 in', 'sold', ''),
-  w('originals', 'acceptance', 'Acceptance', 'portrait', 2025, 'Acrylic on canvas', '12 × 10 in', 'available',
+  w('originals', 'acceptance', 'Acceptance', 'portrait', 2025, 'Acrylic on canvas', '12 × 10 in', 'sold',
     'A quiet conversation between light and storm. Acceptance captures the moment we stop resisting what we cannot control. Dark, brooding clouds give way to a single beam of golden light, reminding us that hope does not always erase the darkness — it simply learns to exist within it. This painting reflects the calm that follows surrender, where peace is found not in perfect skies, but in embracing every passing season.'),
   w('originals', 'shanti-shakti', 'Shanti Shakti', 'portrait', 2025, 'Oil on canvas', '18 × 16 in', 'available',
     '“शान्तिशक्ति” represents the harmony of calmness and divine strength. The golden luminous face, serene gaze, and heritage-inspired detailing symbolize sacred energy, inner authority, and the philosophy that true power often resides in quiet composure and grace. This artwork of Durga is created with reference from a real photograph while preserving a traditional, ancient murti-style interpretation — the original facial structure and expression remain as a base reference, artistically transformed toward a spiritual, timeless aesthetic rather than a realistic portrait.'),
@@ -146,6 +151,10 @@ export const artworks: Artwork[] = [
   w('fanart', 'fanart-07', 'Fanart VII', 'portrait', 2025, '', '', 'available', ''),
 
   // Commissioned — painted to order, not for sale
+  w('commissioned', 'northern-light', 'Northern Light', 'landscape', 2026, 'Acrylic on canvas', '', 'commissioned',
+    'A commissioned landscape: a figure standing in a gold field under a green aurora, a lone tree to the left and a stone tower at the right edge.'),
+  w('commissioned', 'album-art-quartet', 'Album Art Quartet', 'portrait', 2026, 'Acrylic on canvas', '', 'commissioned',
+    'Four hand-painted album covers — Insomnium and Be’lakor — commissioned as a set for a music collector’s wall.'),
   w('commissioned', 'portrait-with-cat', 'Portrait with Cat', 'landscape', 2026, 'Acrylic on canvas', '', 'commissioned',
     'A commissioned portrait of a man and his black cat, painted as a gift — warm window light, loose pastel brushwork.'),
   w('commissioned', 'book-character-illustration', 'Book Character Illustration', 'portrait', 2025, '', '', 'commissioned',
@@ -162,10 +171,6 @@ export const artworks: Artwork[] = [
     'A portrait built into the city it belongs to: Howrah Bridge, the river, lotuses and a torn seam of yellow. Commissioned as a gift.'),
   w('commissioned', 'two-of-us', 'Two of Us', 'landscape', 2025, 'Acrylic on canvas', '', 'commissioned',
     'A miniature double portrait on a hand-sized canvas, delivered on its own easel — commissioned as an anniversary gift.'),
-  w('commissioned', 'britpops-junior', 'BritPops Junior', 'portrait', 2025, 'Watercolour and graphite on paper', '', 'commissioned',
-    'Fanart commissioned for Bigg Country Restorations — the workshop crew drawn in graphite, the shop and the lettering carried in watercolour.'),
-  w('commissioned', 'adam', 'Adam', 'portrait', 2025, 'Watercolour and graphite on paper', '', 'commissioned',
-    'Fanart commissioned for Bigg Country Restorations — a grinning goblin in graphite, floated on a galaxy wash of pink and violet.'),
   w('commissioned', 'long-distance', 'Long Distance', 'portrait', 2025, 'Acrylic on canvas', '', 'commissioned',
     'A long-distance relationship painted as a phone screen: taped polaroids, saved messages and two map pins over a Starry Night sky. Commissioned as a gift.'),
   w('commissioned', 'starry-vows', 'Starry Vows', 'portrait', 2025, 'Acrylic on canvas', '', 'commissioned',
@@ -182,12 +187,15 @@ export const artworks: Artwork[] = [
     'A set of four mini canvases painted from the sky down — swans at dawn, storm-lit clouds over a field, a marsh at sunset and gulls on the shore.'),
   w('commissioned', 'fish-quartet', 'Fish Quartet', 'square', 2025, 'Acrylic on canvas', '4 × 4 in each, set of 4', 'commissioned',
     'A set of four mini canvases — bright, patterned fish in folk-art colour, each one its own little creature.'),
+  w('commissioned', 'seaside-portrait-minis', 'Seaside Portrait & Minis', 'landscape', 2025, 'Acrylic on canvas', '', 'commissioned',
+    'A couple painted against a sweeping sea, framed by four mini canvases of the places they love — a flowered Italian lane, a Florence basilica, a turquoise shoreline and the Eiffel Tower at dusk.'),
 ];
 
 export const bySlug = (slug: string) => artworks.find((a) => a.slug === slug);
 export const byCollection = (id: string) => artworks.filter((a) => a.collection === id);
 export const featured = () =>
   [
+    'human-conflict-iii',
     'human-conflict-ii',
     'human-conflict-i',
     'desire-to-sin',
