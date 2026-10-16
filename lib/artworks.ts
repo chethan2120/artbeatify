@@ -57,6 +57,7 @@ const ratios: Record<string, number> = {
   'portrait-with-cat': 1.3333,
   'northern-light': 1.4427,
   'album-art-quartet': 0.9457,
+  'the-world-that-was': 1.3951,
   'sakura-minis': 1,
   'coastal-skies': 1,
   'fish-quartet': 1,
@@ -152,7 +153,7 @@ export const artworks: Artwork[] = [
 
   // Commissioned — painted to order, not for sale
   w('commissioned', 'northern-light', 'Northern Light', 'landscape', 2026, 'Acrylic on canvas', '', 'commissioned',
-    'A commissioned landscape: a figure standing in a gold field under a green aurora, a lone tree to the left and a stone tower at the right edge.'),
+    'A commissioned landscape: a figure standing in a gold field under a green aurora, a lone tree to the left and a stone tower at the right edge. Later wrapped as the cover for Jay Pelchen’s Chronomad One novel, The World That Was.'),
   w('commissioned', 'album-art-quartet', 'Album Art Quartet', 'portrait', 2026, 'Acrylic on canvas', '', 'commissioned',
     'Four hand-painted album covers — Insomnium and Be’lakor — commissioned as a set for a music collector’s wall.'),
   w('commissioned', 'portrait-with-cat', 'Portrait with Cat', 'landscape', 2026, 'Acrylic on canvas', '', 'commissioned',
@@ -189,6 +190,10 @@ export const artworks: Artwork[] = [
     'A set of four mini canvases — bright, patterned fish in folk-art colour, each one its own little creature.'),
   w('commissioned', 'seaside-portrait-minis', 'Seaside Portrait & Minis', 'landscape', 2025, 'Acrylic on canvas', '', 'commissioned',
     'A couple painted against a sweeping sea, framed by four mini canvases of the places they love — a flowered Italian lane, a Florence basilica, a turquoise shoreline and the Eiffel Tower at dusk.'),
+
+  // Book covers
+  w('book-covers', 'the-world-that-was', 'The World That Was', 'landscape', 2026, 'Acrylic on canvas', '', 'commissioned',
+    'Full cover wrap for Jay Pelchen’s Chronomad One novel — Matilda standing in a gold wheat field under a green aurora, with Chronomad One and StoryPlot Studios on the boards.'),
 ];
 
 export const bySlug = (slug: string) => artworks.find((a) => a.slug === slug);

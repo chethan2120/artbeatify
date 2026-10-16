@@ -52,6 +52,17 @@ export const collections: Collection[] = [
       'Work made on commission: a photograph, a memory or a favourite record handed over, and painted back as something to hang. These pieces are not for sale — they already belong to someone — but each one started as a few sentences on WhatsApp, and yours can too.',
     cover: '/art/commissioned/event-of-ghadeer.jpg',
   },
+  {
+    id: 'book-covers',
+    category: 'book-cover',
+    title: 'Book Cover Art',
+    script: 'painted for the page',
+    years: '2025–2026',
+    blurb: 'Full wraps and cover illustrations painted for published books.',
+    statement:
+      'Cover art painted for authors and publishers — full wraps that carry a story from the front board to the back. These pieces already belong on a shelf; enquire if you need a cover of your own.',
+    cover: '/art/book-covers/the-world-that-was.jpg',
+  },
 ];
 
 export const byCategory = (category: CategoryId) =>
