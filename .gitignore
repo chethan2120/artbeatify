@@ -3,7 +3,8 @@ node_modules
 out
 out.zip
 artbeatify-hostinger.zip
-.env*.local
+.env*
+!.env.example
 next-env.d.ts
 *.tsbuildinfo
 
