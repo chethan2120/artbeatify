@@ -15,7 +15,7 @@ export default function ArtworkCard({ art, priority }: { art: Artwork; priority?
           alt={art.medium ? `${art.title} — ${art.medium}` : art.title}
           fill
           sizes="(max-width: 620px) 100vw, (max-width: 1000px) 50vw, 33vw"
-          priority={priority}
+          preload={priority}
         />
       </div>
       <div className="card-meta">

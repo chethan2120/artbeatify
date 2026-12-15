@@ -20,11 +20,11 @@ export default function Wordmark({ variant = 'header' }: { variant?: 'header' | 
       }}
     >
       <Image
-        src="/brand/wordmark.png"
+        src="/brand/wordmark.webp"
         alt=""
         width={1167}
         height={433}
-        priority={variant === 'header'}
+        preload={variant === 'header'}
         sizes="(max-width: 620px) 200px, 400px"
       />
     </Link>

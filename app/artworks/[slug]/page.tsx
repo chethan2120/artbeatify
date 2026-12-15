@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { artworks, bySlug, byCollection, buyUrl, enquiryUrl } from '@/lib/artworks';
-import { usd } from '@/lib/site';
+import { OPEN_GRAPH, usd } from '@/lib/site';
 import { collectionById } from '@/lib/collections';
 import ArtworkCard from '@/components/ArtworkCard';
 import ArtworkCarousel from '@/components/ArtworkCarousel';
@@ -20,9 +20,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${art.title} — ${art.medium || 'painting'} by Manamita Datta`,
     description:
       art.note ||
-      `${art.title} (${art.year}), ${art.medium}${art.size ? `, ${art.size}` : ''} — an original painting by Manamita Datta.`,
+      `${[`${art.title} (${art.year})`, art.medium, art.size].filter(Boolean).join(', ')} — an original painting by Manamita Datta.`,
     alternates: { canonical: `/artworks/${art.slug}/` },
-    openGraph: { images: [art.file] },
+    openGraph: { ...OPEN_GRAPH, url: `/artworks/${art.slug}/`, images: [art.file] },
   };
 }
 
@@ -38,6 +38,10 @@ export default async function ArtworkPage({ params }: Props) {
   if (!art) notFound();
 
   const collection = collectionById(art.collection)!;
+  const homes = [collection, ...(art.alsoIn ?? []).flatMap((id) => {
+    const extra = collectionById(id);
+    return extra ? [extra] : [];
+  })];
   const siblings = byCollection(art.collection).filter((a) => a.slug !== art.slug).slice(0, 3);
   const artworkIndex = artworks.findIndex((item) => item.slug === art.slug);
   const previous = artworks[(artworkIndex - 1 + artworks.length) % artworks.length];
@@ -51,10 +55,10 @@ export default async function ArtworkPage({ params }: Props) {
     name: art.title,
     url,
     image: `https://artbeatify.com${art.file}`,
-    description: art.note || `${art.title} — ${art.medium} by Manamita Datta.`,
+    description: art.note || `${art.title} — ${art.medium || 'painting'} by Manamita Datta.`,
     artform: 'Painting',
-    artMedium: art.medium,
-    artworkSurface: art.size,
+    artMedium: art.medium || undefined,
+    size: art.size || undefined,
     dateCreated: String(art.year),
     creator: { '@id': 'https://artbeatify.com/#artist' },
     isPartOf: { '@type': 'CollectionPage', name: collection.title, url: `https://artbeatify.com/collections/${collection.id}/` },
@@ -141,9 +145,15 @@ export default async function ArtworkPage({ params }: Props) {
             {art.status === 'available' ? 'Enquire about this artwork' : 'Ask about something similar'} <span aria-hidden="true">→</span>
           </a>
           <p className="museum-collection">
-            <Link href={`/collections/${collection.id}`} style={{ color: 'inherit' }}>
-              From {collection.title}
-            </Link>
+            From{' '}
+            {homes.map((c, i) => (
+              <span key={c.id}>
+                {i > 0 ? ' · ' : null}
+                <Link href={`/collections/${c.id}`} style={{ color: 'inherit' }}>
+                  {c.title}
+                </Link>
+              </span>
+            ))}
           </p>
         </aside>
 

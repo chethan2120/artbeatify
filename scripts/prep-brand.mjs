@@ -38,6 +38,8 @@ async function key(input, output) {
 mkdirSync(OUT, { recursive: true });
 
 await key(`${SRC}/artbeatify-primary-wordmark-concept.png`, `${OUT}/wordmark.png`);
+// The header and footer load this one: same pixels across, a fraction of the weight.
+await sharp(`${OUT}/wordmark.png`).webp({ nearLossless: true, quality: 60, effort: 6 }).toFile(`${OUT}/wordmark.webp`);
 await key(`${SRC}/artbeatify-ab-monogram-concept.png`, `${OUT}/monogram.png`);
 
 // Favicon: the monogram, padded back to a square so it is not clipped in a tab.

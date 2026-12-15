@@ -2,14 +2,13 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import type { Artwork } from '@/lib/artworks';
 import { collections } from '@/lib/collections';
 import ArtworkCard from './ArtworkCard';
 
 export default function ArtworkGrid({ artworks, cinematic = false }: { artworks: Artwork[]; cinematic?: boolean }) {
   const [active, setActive] = useState('all');
-  const shown = active === 'all' ? artworks : artworks.filter((a) => a.collection === active);
+  const shown = active === 'all' ? artworks : artworks.filter((a) => a.collection === active || a.alsoIn?.includes(active));
   const hero = artworks.find((art) => art.slug === 'event-of-ghadeer') ?? artworks[0];
 
   const filterButtons = (
@@ -34,7 +33,7 @@ export default function ArtworkGrid({ artworks, cinematic = false }: { artworks:
             src={hero.file}
             alt={`${hero.title} — ${hero.medium || 'painting'} by Manamita Datta`}
             fill
-            priority
+            preload
             sizes="100vw"
           />
           <div className="artworks-cinema-shade" />

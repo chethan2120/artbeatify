@@ -1,4 +1,5 @@
 import CollectorStoryVisual from '@/components/CollectorStoryVisual';
+import QuoteRow from '@/components/QuoteRow';
 import { testimonials } from '@/lib/testimonials';
 import { bySlug } from '@/lib/artworks';
 
@@ -53,8 +54,11 @@ export default function Testimonials({
     );
   }
 
+  // Starting widths: longer quote, wider column. QuoteRow fine-tunes them in the browser.
+  const columns = list.map((t) => `minmax(0, ${t.quote.length}fr)`).join(' ');
+
   return (
-    <div className="quotes reveal" data-reveal="stagger">
+    <QuoteRow columns={columns}>
       {list.map((t) => (
         <figure className="quote" key={`${t.name}-${t.place}`}>
           <blockquote>“{t.quote}”</blockquote>
@@ -63,6 +67,6 @@ export default function Testimonials({
           </figcaption>
         </figure>
       ))}
-    </div>
+    </QuoteRow>
   );
 }

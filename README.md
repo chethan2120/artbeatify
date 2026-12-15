@@ -6,7 +6,22 @@ Website for the painter **Manamita Datta**. Next.js App Router, TypeScript, GSAP
 npm install
 npm run dev     # http://localhost:3000
 npm run build
+npm start       # preview the production build at http://localhost:3000
+npm run package:hostinger   # artbeatify-hostinger.zip for Hostinger
 ```
+
+## Hostinger (static site)
+
+Do **not** zip the whole project folder for upload — Windows cannot extract paths with `:` in the
+name and macOS adds `._` files that trigger **Error 0x80070057**.
+
+1. On Mac or Windows, in the project folder: `npm run package:hostinger`
+2. Upload **`artbeatify-hostinger.zip`** (only the built site) in hPanel → **Files** → `public_html`
+3. **Extract** the zip there. You should see `index.html`, `_next/`, `art/`, and `.htaccess`.
+4. Delete the zip from the server when done.
+
+Original painting uploads for editing live in `assets/source-photos/` (not deployed). Production
+images are under `public/art/`.
 
 ## Where things are
 

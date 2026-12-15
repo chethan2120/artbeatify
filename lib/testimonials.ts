@@ -10,6 +10,20 @@ export type Testimonial = {
 export const testimonials: Testimonial[] = [
   {
     quote:
+      'I’d highly recommend Manamita for your painting needs! We hired her to paint one of our wedding photos as an anniversary gift and she did even better than expected! She was very communicative through the whole process, even reaching out when our package was delayed!',
+    name: 'Sravya',
+    place: 'Hyderabad',
+  },
+  {
+    quote:
+      'I absolutely love how the paintings have turned out! I’m so happy I decided to get these four album covers commissioned. The attention to detail, colours and textures are fantastic, and they look amazing together on my wall. It’s really special having the artwork of some of my favourite albums brought to life like this. Thank you so much!',
+    name: 'Siddhant',
+    place: 'Bangalore',
+    artworkSlug: 'album-art-quartet',
+    photo: '/collectors/siddhant-album-art-quartet.jpg',
+  },
+  {
+    quote:
       'The painting came out absolutely beautiful. I love the colors and the brush strokes and all the attention to detail. It is way better than what I had in mind. And my partner loved it a lot. Thank you so so much. You are truly talented <3',
     name: 'Aditi',
     place: 'Hyderabad',

@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/artworks/' },
   title: 'Artworks',
   description:
-    'All original paintings by Manamita Datta — monsoon, Bengal light, botanicals, figures, nocturnes and still lifes.',
+    'Every painting by Manamita Datta — originals in oil and acrylic, fanart, commissioned work and cover art.',
 };
 
 export default function ArtworksPage() {

@@ -1,11 +1,29 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import type { Metadata } from 'next';
 import { collections } from '@/lib/collections';
 import FeaturedTrack from '@/components/FeaturedTrack';
 import Testimonials from '@/components/Testimonials';
 import Newsletter from '@/components/Newsletter';
 import Pulse from '@/components/Pulse';
-import { whatsappUrl } from '@/lib/site';
+import { OPEN_GRAPH, whatsappUrl } from '@/lib/site';
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+  openGraph: {
+    ...OPEN_GRAPH,
+    title: 'ARTbeatify — paintings by Manamita Datta',
+    description:
+      'Heart beats ART. Semi-realism and contemporary painting in oil and acrylic, from a studio in Kolkata.',
+    url: '/',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'ARTbeatify — paintings by Manamita Datta',
+    description:
+      'Original oil and acrylic paintings, collections, commissions and collector stories.',
+  },
+};
 
 /* Art-directed, not just resized: the hero is a wide crop on desktop and a tall
    one on phones, and the portrait figure is cropped 4/5 on desktop but 3/2 on
@@ -250,7 +268,7 @@ export default function Home() {
               More collector stories
             </Link>
           </div>
-          <Testimonials limit={3} />
+          <Testimonials limit={4} />
         </div>
       </section>
 

@@ -13,11 +13,14 @@ const required: Record<Kind, string[]> = {
 
 const isEmail = (v: unknown) => typeof v === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 
-/** Strip digits from a name; keep letters, spaces, apostrophes and hyphens. */
-export const cleanName = (v: string) => v.replace(/[^\p{L}\s'-]/gu, '');
+/** Strip digits from a name; keep letters, vowel signs (\p{M} — Bengali, Hindi), spaces, apostrophes, dots and hyphens. */
+export const cleanName = (v: string) => v.replace(/[^\p{L}\p{M}\s'’.-]/gu, '');
 
-/** Digits only, first 10 kept. */
-export const cleanPhone = (v: string) => v.replace(/\D/g, '').slice(0, 10);
+/** Digits only, first 10 kept. A leading +91 or 0 is dropped, not counted as part of the number. */
+export const cleanPhone = (v: string) => {
+  const digits = v.replace(/\D/g, '');
+  return (digits.length > 10 ? digits.replace(/^(?:(?:00)?91|0)/, '') : digits).slice(0, 10);
+};
 
 /** Structured WhatsApp message so Manamita gets every field, not a wall of text. */
 function buildWhatsAppMessage(kind: Kind, data: Record<string, string>): string {
@@ -76,11 +79,11 @@ export function useEnquiry(kind: Kind) {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ kind, ...data }),
         });
-        if (!response.ok) throw new Error('That did not go through.');
+        if (!response.ok) throw new Error(`Enquiry endpoint answered ${response.status}`);
       }
       setState('done');
-    } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'That did not go through.');
+    } catch {
+      setError('That did not go through.');
       setState('idle');
     }
   }

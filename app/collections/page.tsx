@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/collections/' },
   title: 'Collections',
   description:
-    'Collections by Manamita Datta, grouped into original works, commissioned works and book cover art.',
+    'Collections by Manamita Datta, grouped into original works and commissioned works.',
 };
 
 export default function CollectionsPage() {
@@ -22,7 +22,7 @@ export default function CollectionsPage() {
         lede={
           <>
             Original paintings in oil and acrylic, a fanart collection made purely for the love of the
-          stories behind it, and commissioned and book cover work as it is finished.
+          stories behind it, commissioned work as it is finished, and cover art for books and records.
           </>
         }
       />

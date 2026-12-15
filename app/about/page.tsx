@@ -21,7 +21,7 @@ export default function AboutPage() {
             src={studio}
             alt="A painted overhead view of Manamita Datta’s studio table — books, palette, tubes and a study in progress"
             fill
-            priority
+            preload
             sizes="100vw"
           />
         </figure>

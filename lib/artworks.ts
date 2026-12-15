@@ -6,6 +6,8 @@ export type Artwork = {
   slug: string;
   title: string;
   collection: string;
+  /** Also listed in these collections. One record, so it is not duplicated on All. */
+  alsoIn?: string[];
   file: string;
   /** Extra angles/detail shots for the artwork-detail carousel. Cover image (`file`) is always first. */
   gallery?: string[];
@@ -16,7 +18,7 @@ export type Artwork = {
   medium: string;
   size: string;
   status: 'available' | 'reserved' | 'sold' | 'commissioned';
-  /** Asking price in INR. Omitted for commissioned work, which isn't for sale. */
+  /** Asking price in USD. Omitted for commissioned work, which isn't for sale. */
   price?: number;
   note: string;
 };
@@ -37,9 +39,10 @@ const ratios: Record<string, number> = {
   'human-conflict-i': 0.75,
   'human-conflict-ii': 0.7764,
   'human-conflict-iii': 0.75,
+  'human-conflict-iv': 0.7891,
   'migration': 1.2144,
   'phoenixs-tear': 1.3333,
-  'shanti-shakti': 0.7805,
+  'shanti-shakti': 0.7864,
   'universe': 0.8311,
   // Commissioned
   'annapurna-base-camp': 1.2833,
@@ -55,9 +58,12 @@ const ratios: Record<string, number> = {
   'event-of-ghadeer': 1.483,
   'book-character-illustration': 0.721,
   'portrait-with-cat': 1.3333,
-  'northern-light': 1.4427,
   'album-art-quartet': 0.9457,
-  'the-world-that-was': 1.3951,
+  'cover-art': 1.4427,
+  'embers-of-imperium': 0.9887,
+  'signalis-original-fanart': 0.7425,
+  'happily-ever-after': 1.5363,
+  'soulmates': 1.4951,
   'sakura-minis': 1,
   'coastal-skies': 1,
   'fish-quartet': 1,
@@ -71,7 +77,7 @@ const prices: Record<string, number> = {
   'phoenixs-tear': 150,
   'paint': 100,
   'one-more-dance': 150,
-  'human-conflict-iii': 320,
+  'human-conflict-iv': 390,
 };
 
 /** Extra angles/detail shots, keyed by slug — file names `<slug>-2.jpg`, `<slug>-3.jpg`, etc. */
@@ -82,10 +88,15 @@ const galleryCounts: Record<string, number> = {
   'human-conflict-i': 3,
   'human-conflict-ii': 3,
   'human-conflict-iii': 3,
+  'human-conflict-iv': 3,
   'portrait-with-cat': 1,
+  'signalis-original-fanart': 1,
+  'happily-ever-after': 1,
+  'soulmates': 1,
   'one-more-dance': 1,
   'paint': 1,
   'phoenixs-tear': 2,
+  'cover-art': 1,
   'universe': 1,
 };
 
@@ -119,7 +130,9 @@ const w = (
 
 export const artworks: Artwork[] = [
   // Originals
-  w('originals', 'human-conflict-iii', 'Human Conflict III: The Addiction', 'portrait', 2026, 'Oil on canvas', '20 × 16 in', 'available',
+  w('originals', 'human-conflict-iv', 'Human Conflict IV: The Future', 'portrait', 2026, 'Oil on canvas', '20 × 16 in', 'available',
+    'The fourth painting of the series Human Conflict. We keep moving forward, building faster, smarter, and more automated worlds, but somewhere along the way, we may be losing pieces of what makes us human. Time is a quiet question about the future we are creating, one where progress may leave us surrounded by things we built, yet further away from ourselves. The clock hangs between the world we know and the world that awaits us, asking: how much of our humanity are we willing to leave behind in the name of progress?'),
+  w('originals', 'human-conflict-iii', 'Human Conflict III: The Addiction', 'portrait', 2026, 'Oil on canvas', '20 × 16 in', 'sold',
     'The third painting of the series Human Conflict. The painting explores one of the most common psychological conflicts — freedom vs dependence, reality vs illusion — created by addiction. What begins as beauty becomes a burden; what once offered escape slowly becomes the cage. The more beautiful the illusion, the harder it is to see the life it is taking away.'),
   w('originals', 'human-conflict-ii', 'Human Conflict II: THE WAR', 'portrait', 2025, 'Oil on canvas', '20 × 16 in', 'sold',
     'The second painting of the series Human Conflict. The painting explores the human consequences of war, while the powerful victory, beyond the celebration of the victory lies the silent suffering of those who never chose the battle.'),
@@ -152,8 +165,23 @@ export const artworks: Artwork[] = [
   w('fanart', 'fanart-07', 'Fanart VII', 'portrait', 2025, '', '', 'available', ''),
 
   // Commissioned — painted to order, not for sale
-  w('commissioned', 'northern-light', 'Northern Light', 'landscape', 2026, 'Acrylic on canvas', '', 'commissioned',
-    'A commissioned landscape: a figure standing in a gold field under a green aurora, a lone tree to the left and a stone tower at the right edge. Later wrapped as the cover for Jay Pelchen’s Chronomad One novel, The World That Was.'),
+  {
+    ...w('commissioned', 'signalis-original-fanart', 'Signalis Original Fanart', 'portrait', 2026, '', '', 'commissioned',
+      'Signalis original fanart — a figure in black and red reaching toward a white-haired form in red light. Painted on commission, and listed with the fanart as well.'),
+    alsoIn: ['fanart'],
+  },
+  w('commissioned', 'happily-ever-after', 'Happily Ever After', 'landscape', 2026, '', '', 'commissioned',
+    'A wedding photograph painted as a kiss on a green hillside, the bride’s gown filling the foreground. Commissioned as a gift.'),
+  w('commissioned', 'soulmates', 'Soulmates', 'landscape', 2026, '', '', 'commissioned',
+    'Two hands reaching across a night sky, fingertips joined by constellation lines. Commissioned as a painting of two people finding each other.'),
+  w('cover-arts', 'cover-art', 'The World That Was', 'landscape', 2026, 'Acrylic on canvas', '', 'commissioned',
+    'Cover painting for Jay Pelchen’s Chronomad One novel, The World That Was — a figure in a gold wheat field under a green aurora, a lone tree to the left and a stone tower at the right edge.'),
+  {
+    ...w('cover-arts', 'embers-of-imperium', 'Embers of Imperium', 'square', 2026, '', '', 'commissioned',
+      'Album cover art for Hemiboreal — a field of fire and falling embers, with a lone figure in the burn.'),
+    file: '/art/cover-arts/embers-of-imperium-2.jpg',
+    gallery: ['/art/cover-arts/embers-of-imperium.jpg'],
+  },
   w('commissioned', 'album-art-quartet', 'Album Art Quartet', 'portrait', 2026, 'Acrylic on canvas', '', 'commissioned',
     'Four hand-painted album covers — Insomnium and Be’lakor — commissioned as a set for a music collector’s wall.'),
   w('commissioned', 'portrait-with-cat', 'Portrait with Cat', 'landscape', 2026, 'Acrylic on canvas', '', 'commissioned',
@@ -190,16 +218,14 @@ export const artworks: Artwork[] = [
     'A set of four mini canvases — bright, patterned fish in folk-art colour, each one its own little creature.'),
   w('commissioned', 'seaside-portrait-minis', 'Seaside Portrait & Minis', 'landscape', 2025, 'Acrylic on canvas', '', 'commissioned',
     'A couple painted against a sweeping sea, framed by four mini canvases of the places they love — a flowered Italian lane, a Florence basilica, a turquoise shoreline and the Eiffel Tower at dusk.'),
-
-  // Book covers
-  w('book-covers', 'the-world-that-was', 'The World That Was', 'landscape', 2026, 'Acrylic on canvas', '', 'commissioned',
-    'Full cover wrap for Jay Pelchen’s Chronomad One novel — Matilda standing in a gold wheat field under a green aurora, with Chronomad One and StoryPlot Studios on the boards.'),
 ];
 
 export const bySlug = (slug: string) => artworks.find((a) => a.slug === slug);
-export const byCollection = (id: string) => artworks.filter((a) => a.collection === id);
+export const byCollection = (id: string) =>
+  artworks.filter((a) => a.collection === id || a.alsoIn?.includes(id));
 export const featured = () =>
   [
+    'human-conflict-iv',
     'human-conflict-iii',
     'human-conflict-ii',
     'human-conflict-i',
@@ -211,7 +237,6 @@ export const featured = () =>
     .map((s) => bySlug(s)!)
     .filter(Boolean);
 
-/** Pre-typed WhatsApp enquiry for one painting. */
 /** Buy now: the same channel as an enquiry, but the message commits. */
 export const buyUrl = (a: Artwork) =>
   whatsappUrl(
@@ -219,8 +244,9 @@ export const buyUrl = (a: Artwork) =>
 https://artbeatify.com/artworks/${a.slug}/`,
   );
 
+/** Pre-typed WhatsApp enquiry for one painting. Work that is gone asks for something like it. */
 export const enquiryUrl = (a: Artwork) =>
   whatsappUrl(
-    `Hi Manamita! I'm interested in "${a.title}"${a.size ? ` (${a.size})` : ''}${a.price ? ` — ${usd(a.price)}` : ''}. Is it still available?
+    `Hi Manamita! I'm interested in ${a.status === 'available' ? '' : 'something similar to '}"${a.title}"${a.size ? ` (${a.size})` : ''}${a.price ? ` — ${usd(a.price)}` : ''}. ${a.status === 'available' ? 'Is it still available?' : 'Could you paint one for me?'}
 https://artbeatify.com/artworks/${a.slug}/`,
   );

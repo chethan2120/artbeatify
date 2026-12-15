@@ -60,7 +60,6 @@ export default function CollectorStoryVisual({
             width={1400}
             height={1800}
             sizes="96vw"
-            priority
           />
           {href && artTitle && (
             <Link className="link collector-lightbox-link" href={href} onClick={close}>

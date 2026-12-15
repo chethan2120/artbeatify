@@ -19,7 +19,7 @@ export default function FeaturedTrack() {
           <div>
             <p className="eyebrow">Selected works</p>
             <h2 id="selected">
-              Six paintings, <span className="script">up close.</span>
+              Eight paintings, <span className="script">up close.</span>
             </h2>
           </div>
           <p className="track-hint" aria-hidden="true">
@@ -53,7 +53,7 @@ export default function FeaturedTrack() {
           ))}
 
           <Link href="/artworks" className="track-end">
-            <span className="script">See all fifteen</span>
+            <span className="script">See all works</span>
             <span className="track-end-line" aria-hidden="true" />
           </Link>
         </div>

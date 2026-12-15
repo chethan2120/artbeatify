@@ -16,11 +16,13 @@ export default function ArtworkCarousel({
 }) {
   const [active, setActive] = useState(0);
 
+  // Keyed on `active`, so a photo picked by hand gets its full time on screen.
   useEffect(() => {
     if (images.length < 2) return;
-    const id = setInterval(() => setActive((i) => (i + 1) % images.length), ROTATE_MS);
-    return () => clearInterval(id);
-  }, [images.length]);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const id = setTimeout(() => setActive((active + 1) % images.length), ROTATE_MS);
+    return () => clearTimeout(id);
+  }, [active, images.length]);
 
   return (
     <div className="museum-carousel">
@@ -32,7 +34,7 @@ export default function ArtworkCarousel({
             alt={alt}
             width={Math.round(1400 * ratio)}
             height={1400}
-            priority={i === 0}
+            preload={i === 0}
             loading={i === 0 ? undefined : 'eager'}
             sizes="(max-width: 900px) 100vw, 60vw"
             className="museum-carousel-img"

@@ -19,7 +19,12 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  useEffect(() => setOpen(false), [pathname]);
+  // Close the menu on every route change, including the logo and Back.
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -45,6 +50,8 @@ export default function Header() {
             <Link
               key={href}
               href={href}
+              // The route does not change on the current page, so close here too.
+              onClick={() => setOpen(false)}
               aria-current={pathname.startsWith(href) ? 'page' : undefined}
             >
               {label}

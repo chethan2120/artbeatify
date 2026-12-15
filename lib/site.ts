@@ -11,6 +11,9 @@ export const INSTAGRAM_URL =
 export const whatsappUrl = (message: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
+/** Open Graph fields every page shares. Next replaces `openGraph` whole, so pages that set it spread this. */
+export const OPEN_GRAPH = { type: 'website', siteName: 'ARTbeatify', locale: 'en_IN' } as const;
+
 /** US dollars, no decimals: $18,000. */
 export const usd = (amount: number) =>
   new Intl.NumberFormat('en-US', {

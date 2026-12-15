@@ -1,6 +1,15 @@
 node_modules
 .next
 out
+out.zip
+artbeatify-hostinger.zip
 .env*.local
 next-env.d.ts
 *.tsbuildinfo
+
+# macOS — never ship these (Windows extract fails on ._* names)
+.DS_Store
+._*
+**/__MACOSX
+
+.vercel

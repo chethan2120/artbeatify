@@ -13,3 +13,16 @@ export function scrollToTop(animate = false) {
   }
   window.scrollTo({ top: 0, behavior: animate ? 'smooth' : 'auto' });
 }
+
+/** Jump to a `#hash` target, honouring its scroll-margin-top. Same smoother caveat as above. */
+export function scrollToHash(hash: string) {
+  const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+  if (!target) return;
+  const smoother = ScrollSmoother.get();
+  if (smoother) {
+    const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+    smoother.scrollTo(target, false, `top ${margin}px`);
+    return;
+  }
+  target.scrollIntoView();
+}

@@ -4,7 +4,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Motion from '@/components/Motion';
 import WhatsAppFab from '@/components/WhatsAppFab';
-import { EMAIL, INSTAGRAM_URL } from '@/lib/site';
+import { EMAIL, INSTAGRAM_URL, OPEN_GRAPH } from '@/lib/site';
 import './globals.css';
 
 const cormorant = Cormorant_Garamond({
@@ -28,7 +28,6 @@ export const metadata: Metadata = {
   },
   description:
     'Original paintings by Manamita Datta, made from memory, nature and the quiet emotions between moments. Collections, commissions and collector stories.',
-  alternates: { canonical: '/' },
   keywords: [
     'Manamita Datta',
     'ARTbeatify',
@@ -41,21 +40,10 @@ export const metadata: Metadata = {
     'commission a painting',
     'book cover art',
   ],
-  openGraph: {
-    title: 'ARTbeatify — paintings by Manamita Datta',
-    description:
-      'Heart beats ART. Semi-realism and contemporary painting in oil and acrylic, from a studio in Kolkata.',
-    type: 'website',
-    siteName: 'ARTbeatify',
-    locale: 'en_IN',
-    url: '/',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'ARTbeatify — paintings by Manamita Datta',
-    description:
-      'Original oil and acrylic paintings, collections, commissions and collector stories.',
-  },
+  // No title, description, url or canonical here: every page inherits this object,
+  // and would be shared and indexed as the home page. Home sets its own in page.tsx.
+  openGraph: OPEN_GRAPH,
+  twitter: { card: 'summary_large_image' },
   robots: {
     index: true,
     follow: true,

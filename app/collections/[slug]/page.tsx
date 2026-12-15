@@ -7,6 +7,7 @@ import { byCollection } from '@/lib/artworks';
 import ArtworkCard from '@/components/ArtworkCard';
 import Newsletter from '@/components/Newsletter';
 import Pulse from '@/components/Pulse';
+import { OPEN_GRAPH } from '@/lib/site';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: c.title,
     description: c.blurb,
     alternates: { canonical: `/collections/${c.id}/` },
-    openGraph: { images: [c.cover] },
+    openGraph: { ...OPEN_GRAPH, url: `/collections/${c.id}/`, images: [c.cover] },
   };
 }
 
