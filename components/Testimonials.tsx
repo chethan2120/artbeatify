@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import CollectorStoryVisual from '@/components/CollectorStoryVisual';
 import QuoteRow from '@/components/QuoteRow';
 import { testimonials } from '@/lib/testimonials';
@@ -59,11 +60,14 @@ export default function Testimonials({
 
   return (
     <QuoteRow columns={columns}>
-      {list.map((t) => (
+      {list.map((t, index) => (
         <figure className="quote" key={`${t.name}-${t.place}`}>
           <blockquote>“{t.quote}”</blockquote>
           <figcaption>
-            <strong>{t.name}</strong> · {t.place}
+            {/* Covers the whole card: opens this story, with its photo, on the stories page. */}
+            <Link className="quote-link" href={`/testimonials/#collector-${index + 1}`}>
+              <strong>{t.name}</strong> · {t.place}
+            </Link>
           </figcaption>
         </figure>
       ))}

@@ -767,8 +767,20 @@ p {
 }
 
 .quote {
+  position: relative;
   border-top: 1px solid var(--ink-12);
   padding-top: 1.5rem;
+}
+
+/* The name links to the story; its hit area stretches over the whole card. */
+.quote-link {
+  text-decoration: none;
+}
+
+.quote-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
 }
 
 /* Home stories: one row on desktop, two columns on tablets. */
