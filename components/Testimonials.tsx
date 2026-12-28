@@ -55,7 +55,7 @@ export default function Testimonials({
   }
 
   // Starting widths: longer quote, wider column. QuoteRow fine-tunes them in the browser.
-  const columns = list.map((t) => `minmax(0, ${t.quote.length}fr)`).join(' ');
+  const columns = list.map((t) => `minmax(min(14rem, 100%), ${t.quote.length}fr)`).join(' ');
 
   return (
     <QuoteRow columns={columns}>

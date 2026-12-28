@@ -5,8 +5,13 @@ import { useLayoutEffect, useRef, type ReactNode } from 'react';
 /**
  * The row of collector quotes. On desktop it sizes each column so every quote
  * runs to the same number of lines and they all end together. The words and
- * the type size never change — only how wide each column is.
+ * the type size never change — only how wide each column is. No column goes
+ * below a readable width: a far longer quote then runs a little further,
+ * and the names below still share one line.
  */
+/** Narrowest a column may get, in rem. Matches the fallback in Testimonials. */
+const MIN_COLUMN_REM = 14;
+
 export default function QuoteRow({ columns, children }: { columns: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -25,6 +30,8 @@ export default function QuoteRow({ columns, children }: { columns: string; child
       const lines = () => quotes.map((q) => Math.round(q.getBoundingClientRect().height / lineHeight));
       const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
       const room = row.clientWidth - gap * (quotes.length - 1);
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const floor = Math.min(MIN_COLUMN_REM * rem, room / quotes.length);
 
       // Narrowest width at which each quote still fits in `max` lines.
       const fit = (max: number) => {
@@ -42,7 +49,7 @@ export default function QuoteRow({ columns, children }: { columns: string; child
       const start = lines();
       const most = Math.max(...start);
       for (let max = Math.min(...start); max <= most; max++) {
-        const widths = fit(max);
+        const widths = fit(max).map((w) => Math.max(w, floor));
         if (widths.reduce((sum, w) => sum + w, 0) > room) continue;
         row.style.setProperty('--quote-columns', widths.map((w) => `${w}px`).join(' '));
         break;

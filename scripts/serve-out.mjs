@@ -1,6 +1,6 @@
 /**
  * Preview the production build locally. `next start` refuses to run with
- * `output: 'export'`, so this serves out/ the way the static host does.
+ * `output: 'export'`, so this serves dist/ the way the static host does.
  *
  *   npm run build && npm start          # http://localhost:3000
  *   PORT=4000 npm start
@@ -9,7 +9,7 @@ import { createServer } from 'node:http';
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { extname, join, resolve, sep } from 'node:path';
 
-const root = resolve(process.argv[2] ?? 'out');
+const root = resolve(process.argv[2] ?? 'dist');
 const port = Number(process.env.PORT) || 3000;
 
 const types = {

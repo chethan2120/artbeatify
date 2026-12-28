@@ -268,7 +268,7 @@ export default function Home() {
               More collector stories
             </Link>
           </div>
-          <Testimonials limit={4} />
+          <Testimonials limit={3} />
         </div>
       </section>
 

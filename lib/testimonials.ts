@@ -10,6 +10,28 @@ export type Testimonial = {
 export const testimonials: Testimonial[] = [
   {
     quote:
+      'Dear Manamita, Thank you so so much for this wonderful work of art!!! The whole process of working with you has been fantastic. From the outset your communication was great, discussing the intricacies of my requirements in great detail. I loved discussing colour theory, how you put in the extra effort to research medieval castles and your willingness to consider super small details like the positioning of the bag or the number of castle windows! The iterative development process really allowed us to zero in on exactly what was needed for the project and the end result is stunning! (I’ll send some better pictures once I find a better place to hang the painting!). I can’t wait to rerelease the book with its new cover and hope to work with you again soon!',
+    name: 'Jay',
+    place: 'Vienna',
+    artworkSlug: 'cover-art',
+    photo: '/collectors/jay-the-world-that-was.jpg',
+  },
+  {
+    quote:
+      'It was a gift for a friend - a little collection of some memories, and a few plans for the future. The reaction was “best gift ever”! ❤️ I loved the idea, but seeing it come to life so beautifully meant even more. It’s not just a set of pictures; there’s a little story behind every frame. And I absolutely love how it turned out!',
+    name: 'Shamayita',
+    place: 'Hyderabad',
+  },
+  {
+    quote:
+      'I commissioned a painting for an album cover and the end result was great! She was easy to work with, and was very engaged and passionate about the project. Great experience overall.',
+    name: 'Adrien',
+    place: 'USA',
+    artworkSlug: 'embers-of-imperium',
+    photo: '/collectors/adrien-embers-of-imperium.jpg',
+  },
+  {
+    quote:
       'I’d highly recommend Manamita for your painting needs! We hired her to paint one of our wedding photos as an anniversary gift and she did even better than expected! She was very communicative through the whole process, even reaching out when our package was delayed!',
     name: 'Sravya',
     place: 'Hyderabad',

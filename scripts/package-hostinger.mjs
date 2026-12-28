@@ -1,23 +1,23 @@
 /**
- * Build static export and zip only `out/` for Hostinger (Windows-safe archive).
+ * Build static export and zip only `dist/` for Hostinger (Windows-safe archive).
  *
  *   npm run package:hostinger
  *
  * Upload and extract artbeatify-hostinger.zip in Hostinger File Manager,
- * or upload the contents of out/ into public_html.
+ * or upload the contents of dist/ into public_html.
  */
 import { execFileSync, execSync } from 'node:child_process';
 import { existsSync, readdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 
 const root = process.cwd();
-const outDir = join(root, 'out');
+const outDir = join(root, 'dist');
 const zipPath = join(root, 'artbeatify-hostinger.zip');
 
 execSync('npm run build', { cwd: root, stdio: 'inherit', env: process.env });
 
 if (!existsSync(join(outDir, 'index.html'))) {
-  console.error('Build did not produce out/index.html — check next.config.mjs (output: export).');
+  console.error('Build did not produce dist/index.html — check next.config.mjs (output: export).');
   process.exit(1);
 }
 
