@@ -33,8 +33,8 @@ export const testimonials: Testimonial[] = [
   {
     quote:
       'I’d highly recommend Manamita for your painting needs! We hired her to paint one of our wedding photos as an anniversary gift and she did even better than expected! She was very communicative through the whole process, even reaching out when our package was delayed!',
-    name: 'Sravya',
-    place: 'Hyderabad',
+    name: 'Tana',
+    place: 'USA',
   },
   {
     quote:
